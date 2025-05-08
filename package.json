@@ -1,0 +1,22 @@
+{
+  "name": "one-healthcare",
+  "authors": "Rahil Vahora",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "install-server": "cd backend && npm install",
+    "start-server": "cd backend && node src/index.js",
+    "install-client": "cd frontend && npm install",
+    "build-client": "cd frontend && npm run build",
+    "start-client": "cd frontend && npm run dev"
+  },
+  "keywords": [],
+  "author": "Rahil Vahora",
+  "license": "MIT",
+  "description": "A healthcare application with a frontend and backend",
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "react-chartjs-2": "^5.2.0",
+    "react-toastify": "^11.0.5"
+  }
+}

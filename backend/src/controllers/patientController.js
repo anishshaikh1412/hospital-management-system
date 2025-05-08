@@ -1,0 +1,431 @@
+import Patient from "../models/PatientSchema.js";
+import Visit from "../models/VisitSchema.js";
+import User from "../models/UserSchema.js";
+import FeeConfig from "../models/FeeConfigSchema.js";
+import Payment from "../models/PaymentSchema.js";
+
+// register a new patient by receptionist or doctor
+export const registerPatient = async (req, res) => {
+
+    try {
+        const { name, phoneNumber, gender, dob, address, city, district, state, pinCode, bloodGroup } = req.body;
+        if (!name || !phoneNumber || !gender || !dob || !address || !pinCode || !bloodGroup) {
+            return res.status(400).json({ message: "Please fill all the fields" });
+        }
+
+        let patient = await Patient.findOne({ phoneNumber });
+        if (patient) {
+            return res.status(400).json({ message: "Patient already exists" });
+        }
+
+        patient = new Patient({ name, phoneNumber, gender, dob, address, city, district, state, pinCode, bloodGroup });
+        await patient.save();
+
+        const feeConfig = await FeeConfig.findOne({ name: "Registration" });
+        const charge = feeConfig?.amount ?? 1000;
+
+        const newVisit = new Visit({
+            patientId: patient._id,
+            doctorIds: [],
+            visitType: "Registration"
+        });
+        await newVisit.save();
+
+        const newPayment = new Payment({
+            patientId: patient._id,
+            visitId: newVisit._id,
+            amount: charge,
+            method: "Cash",
+        })
+        await newPayment.save();
+
+        patient.activeVisitId = newVisit._id;
+        await patient.save();
+
+        res.status(201).json({ message: "Patient registered successfully" });
+
+    } catch (error) {
+        res.status(500).json({ message: "Internal server error" });
+    }
+}
+
+// add new visit for patient
+export const addVisit = async (req, res) => {
+    try {
+        const { patientId, visitType } = req.query;
+
+        if (!patientId || !visitType) {
+            return res.status(400).json({ message: "Please fill all the fields" });
+        }
+
+        const patient = await Patient.findById(patientId);
+        if (!patient) {
+            return res.status(404).json({ message: "Patient not found" });
+        }
+
+        const feeConfig = await FeeConfig.findOne({ visitType });
+        const charge = feeConfig?.amount ?? 100;
+
+        const newVisit = new Visit({
+            patientId,
+            doctorIds: [],
+            visitType
+        });
+        await newVisit.save();
+
+        const newPayment = new Payment({
+            patientId,
+            visitId: newVisit._id,
+            amount: charge,
+            method: "Cash",
+        });
+        await newPayment.save();
+
+        patient.activeVisitId = newVisit._id;
+        await patient.save();
+
+        res.status(201).json({
+            success: true,
+            message: "New visit added successfully",
+            data: newVisit
+        });
+
+    } catch (error) {
+        console.error("Error adding visit:", error);
+        res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
+    }
+}
+
+// renew patient registration
+export const renewPatient = async (req, res) => {
+    try {
+        const { patientId, doctorIds } = req.body;
+
+        const patient = await Patient.findById(patientId);
+        if (!patient) {
+            return res.status(404).json({ success: false, message: "Patient not found" });
+        }
+
+        // Create a new renewal visit record
+        const renewalVisit = new Visit({
+            patientId,
+            doctorIds,
+            visitType: "Renewal",
+        });
+
+        await renewalVisit.save();
+
+        // Update patient's active visit ID & validUntil field
+        patient.activeVisitId = renewalVisit._id;
+        await patient.save();
+
+        res.status(200).json({ success: true, message: "Patient registration renewed successfully", visit: renewalVisit });
+
+    } catch (error) {
+        console.error("Error renewing patient registration:", error);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+};
+
+// update patient details
+export const updatePatientDetails = async (req, res) => {
+    try {
+        const patientId = req.params.id;
+        const updateData = req.body; // Take only provided fields
+
+        const updatedPatient = await Patient.findByIdAndUpdate(
+            patientId,
+            { $set: updateData },
+            { new: true, runValidators: true } // Return updated document & apply validation
+        );
+
+        if (!updatedPatient) {
+            return res.status(404).json({ success: false, message: "Patient not found" });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Patient details updated successfully",
+            data: updatedPatient
+        });
+    } catch (error) {
+        console.error("Error updating patient details:", error);
+        res.status(500).json({ success: false, message: "Internal server error" });
+    }
+};
+
+// add diagnosis for patient
+export const addDiagnosis = async (req, res) => {
+    try {
+
+        const doctorId = req.userId; 
+
+        const doctor = await User.findById(doctorId);
+        if (!doctor) {
+            return res.status(404).json({ message: "Doctor not found" });
+        }
+
+        const { visitId, symptoms, diagnosis, prescription, notes } = req.body;
+
+        if (!symptoms || !diagnosis || !prescription) {
+            return res.status(400).json({ message: "Please fill all the required fields" });
+        }
+
+        const visit = await Visit.findById(visitId);
+        if (!visit) {
+            return res.status(404).json({ message: "Visit record not found" });
+        }
+
+        visit.diagnoses.push({ doctorId, symptoms, diagnosis, prescription, notes });
+        await visit.save();
+
+        res.status(201).json({ message: "Diagnosis added successfully", visit });
+
+    } catch (error) {
+        console.error("Error adding diagnosis:", error);
+        res.status(500).json({ message: "Internal server error" });
+    }
+};
+
+// updated diagnosis for patient
+export const updateDiagnosis = async (req, res) => {
+    try {
+        const { visitId, diagnosisId } = req.query;
+
+        const doctorId = req.userId; // Get the doctor ID from the request
+
+        const updateData = req.body;
+
+        const visit = await Visit.findById(visitId);
+        if (!visit) {
+            return res.status(404).json({ success: false, message: "Visit not found" });
+        }
+
+        const diagnosis = visit.diagnoses.id(diagnosisId);
+        if (!diagnosis) {
+            return res.status(404).json({ success: false, message: "Diagnosis not found" });
+        }
+
+        if (diagnosis.doctorId.toString() !== doctorId) {
+            return res.status(403).json({ success: false, message: "You can only update your own diagnosis" });
+        }
+
+        Object.assign(diagnosis, updateData);
+        await visit.save();
+
+        res.status(200).json({ success: true, message: "Diagnosis updated successfully", visit });
+
+    } catch (error) {
+        console.error("Error updating diagnosis:", error);
+        res.status(500).json({ success: false, message: "Internal server error" });
+    }
+};
+
+// delete diagnosis for patient by the doctor who wrote it 
+export const deleteDiagnosis = async (req, res) => {
+    try {
+        const { visitId, diagnosisId } = req.query;
+
+        const doctorId = req.userId;
+
+        const visit = await Visit.findById(visitId);
+        if (!visit) {
+            return res.status(404).json({ success: false, message: "Visit not found" });
+        }
+
+        const diagnosis = visit.diagnoses.id(diagnosisId);
+        if (!diagnosis) {
+            return res.status(404).json({ success: false, message: "Diagnosis not found" });
+        }
+
+        if (diagnosis.doctorId.toString() !== doctorId) {
+            return res.status(403).json({ success: false, message: "You can only delete your own diagnosis" });
+        }
+
+        visit.diagnoses.pull(diagnosisId);
+        await visit.save();
+
+        res.status(200).json({ success: true, message: "Diagnosis deleted successfully", visit });
+
+    } catch (error) {
+        console.error("Error deleting diagnosis:", error);
+        res.status(500).json({ success: false, message: "Internal server error" });
+    }
+};
+
+// get Patient details
+export const getPatientDetails = async (req, res) => {
+    try {
+        const { id, phoneNumber, name } = req.query;
+
+        let patient;
+        if (id) {
+            patient = await Patient.findById(id);
+        } else if (phoneNumber) {
+            patient = await Patient.findOne({ phoneNumber });
+        } else if (name) {
+            patient = await Patient.findOne({ name: { $regex: new RegExp(name, "i") } });
+        } else {
+            return res.status(400).json({ message: "Please provide an ID, phone number, or name to search." });
+        }
+
+        if (!patient) {
+            return res.status(404).json({ message: "Patient not found" });
+        }
+
+        // Fetch visit history & diagnosis history
+        const visitHistory = await Visit.find({ patientId: patient._id }).sort({ visitDate: -1 }).lean();
+
+        const patientDetails = {
+            patient,
+            visitHistory,
+        };
+
+        res.status(200).json({ success: true, data: patientDetails });
+
+    } catch (error) {
+        console.error("Error fetching patient details:", error);
+        res.status(500).json({ success: false, message: "Internal server error" });
+    }
+};
+
+// get all patients with pagination and filtering
+export const getAllPatients = async (req, res) => {
+    try {
+        const { page = 1, limit = 10, name, phone, gender, doctorId, visitType, status, sortBy = "createdAt", order = "desc" } = req.query;
+
+        const skip = (parseInt(page) - 1) * parseInt(limit);
+        const sortOrder = order === "asc" ? 1 : -1;
+        const filter = {};
+
+        // 🔹 Filter by name (case-insensitive)
+        if (name) filter.name = { $regex: name, $options: "i" };
+
+        // 🔹 Filter by phone number
+        if (phone) filter.phoneNumber = phone;
+
+        // 🔹 Filter by gender
+        if (gender) filter.gender = gender;
+
+        // 🔹 Find patients by assigned doctor
+        if (doctorId) {
+            const patientIds = await Visit.distinct("patientId", { doctorIds: doctorId });
+            filter._id = { $in: patientIds };
+        }
+
+        // 🔹 Get patient IDs with specific visit type
+        if (visitType) {
+            const patientIds = await Visit.distinct("patientId", { visitType });
+            filter._id = { $in: patientIds };
+        }
+
+        // 🔹 Get patients based on renewal status
+        if (status) {
+            const now = new Date();
+            const activePatients = await Visit.distinct("patientId", { validUntil: { $gte: now } });
+            const expiredPatients = await Visit.distinct("patientId", { validUntil: { $lt: now } });
+
+            filter._id = { $in: status === "active" ? activePatients : expiredPatients };
+        }
+
+        // 🔹 Fetch patients with pagination & sorting
+        const patients = await Patient.find(filter)
+            .sort({ [sortBy]: sortOrder })
+            .skip(skip)
+            .limit(parseInt(limit))
+            .lean();
+
+        // 🔹 Count total patients (for pagination)
+        const totalPatients = await Patient.countDocuments(filter);
+
+        res.status(200).json({
+            success: true,
+            totalPatients,
+            totalPages: Math.ceil(totalPatients / limit),
+            currentPage: parseInt(page),
+            patients
+        });
+
+    } catch (error) {
+        console.error("Error fetching patients:", error);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+};
+
+// assign a doctor to patient visit
+export const assignDoctorToPatient = async (req, res) => {
+    try {
+        const { doctorId, visitId } = req.query;
+
+        if (!doctorId) {
+            return res.status(400).json({ message: "Please provide doctor ID" });
+        }
+
+        const visit = await Visit.findById(visitId);
+        if (!visit) {
+            return res.status(404).json({ success: false, message: "Visit not found" });
+        }
+
+        const doctor = await User.findOne({ _id: doctorId, role: "doctor" });
+        if (!doctor) {
+            return res.status(404).json({ success: false, message: "Doctor not found or invalid role" });
+        }
+
+        const doctorExists = visit.doctors.some(doc => doc.doctorId.toString() === doctorId);
+        if (!doctorExists) {
+            visit.doctors.push({ doctorId: doctor._id, doctorName: doctor.name });
+            await visit.save();
+        }
+
+        res.status(200).json({
+            success: true,
+            message: `Doctor assigned to visit successfully`,
+            visit
+        });
+
+    } catch (error) {
+        console.error("Error assigning doctor to visit:", error);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+};
+
+
+// unassign a doctor from patient visit
+export const unassignDoctorFromPatient = async (req, res) => {
+    try {
+        const { doctorId, visitId } = req.query;
+
+        if (!doctorId) {
+            return res.status(400).json({ message: "Please provide doctor ID" });
+        }
+
+        // Find the visit record
+        const visit = await Visit.findById(visitId);
+        if (!visit) {
+            return res.status(404).json({ success: false, message: "Visit not found" });
+        }
+
+        // Ensure the doctor exists and has a valid role
+        const doctor = await User.findOne({ _id: doctorId, role: "doctor" });
+        if (!doctor) {
+            return res.status(404).json({ success: false, message: "Doctor not found or invalid role" });
+        }
+        // // Check if doctor is assigned to the visit
+        if (!visit.doctors.map(_id => doctorId.toString()).includes(doctorId)) {
+            return res.status(400).json({ success: false, message: "Doctor not assigned to visit" });
+        }
+        // Remove the doctor from the visit
+        visit.doctors = visit.doctors.filter(doc => doc.doctorId.toString() !== doctorId);
+        await visit.save();
+
+        res.status(200).json({
+            success: true,
+            message: `Doctor ${doctor.name} unassigned from visit successfully`,
+            data: visit
+        });
+
+    } catch (error) {
+        console.error("Error un-assigning doctor:", error);
+        res.status(500).json({ success: false, message: "Internal Server Error" });
+    }
+};
