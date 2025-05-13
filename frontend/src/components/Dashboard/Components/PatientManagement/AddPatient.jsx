@@ -1,53 +1,53 @@
-import { useState } from "react";
-import { toast } from "react-hot-toast";
+import { useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 // eslint-disable-next-line react/prop-types
 const AddPatient = ({ onPatientAdded }) => {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
-    phoneNumber: "",
-    gender: "",
-    dob: "",
-    address: "",
-    city: "",
-    district: "",
-    state: "",
-    pinCode: "",
-    bloodGroup: "",
+    name: '',
+    phoneNumber: '',
+    gender: '',
+    dob: '',
+    address: '',
+    city: '',
+    district: '',
+    state: '',
+    pinCode: '',
+    bloodGroup: '',
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const response = await fetch(`${BASE_URL}/patients/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error("Failed to add patient");
+      if (!response.ok) throw new Error('Failed to add patient');
 
-      toast.success("Patient added successfully!");
+      toast.success('Patient added successfully!');
       setFormData({
-        name: "",
-        phoneNumber: "",
-        gender: "",
-        dob: "",
-        address: "",
-        city: "",
-        district: "",
-        state: "",
-        pinCode: "",
-        bloodGroup: "",
+        name: '',
+        phoneNumber: '',
+        gender: '',
+        dob: '',
+        address: '',
+        city: '',
+        district: '',
+        state: '',
+        pinCode: '',
+        bloodGroup: '',
       });
       setShowForm(false);
       onPatientAdded();
     } catch (error) {
-      toast.error("Error adding patient");
+      toast.error('Error adding patient');
     }
   };
 
@@ -55,7 +55,7 @@ const AddPatient = ({ onPatientAdded }) => {
     setShowForm(!showForm);
   };
 
-  const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+  const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
 
   return (
     <div className="w-full">

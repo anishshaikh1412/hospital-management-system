@@ -1,15 +1,15 @@
-import "react-calendar/dist/Calendar.css";
+import 'react-calendar/dist/Calendar.css';
 
-import PropTypes from "prop-types";
-import { useCallback,useContext, useEffect, useState } from "react";
-import Calendar from "react-calendar";
-import { toast } from "react-hot-toast";
-import { useNavigate , useParams } from "react-router-dom";
+import PropTypes from 'prop-types';
+import { useCallback, useContext, useEffect, useState } from 'react';
+import Calendar from 'react-calendar';
+import { toast } from 'react-hot-toast';
+import { useNavigate, useParams } from 'react-router-dom';
 
-import Error from "../../components/Error/Error";
-import Loading from "../../components/Loader/Loading";
-import { BASE_URL } from "../../config";
-import { authContext } from "../../context/AuthContext";
+import Error from '../../components/Error/Error';
+import Loading from '../../components/Loader/Loading';
+import { BASE_URL } from '../../config';
+import { authContext } from '../../context/AuthContext';
 
 const SidePanel = ({ ticketPrice = 0 }) => {
   const { user, token, role } = useContext(authContext);
@@ -20,66 +20,69 @@ const SidePanel = ({ ticketPrice = 0 }) => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [filteredSlots, setFilteredSlots] = useState([]);
   const [selectedSlot, setSelectedSlot] = useState(null);
-  const [comment, setComment] = useState(""); // State for the comment input
+  const [comment, setComment] = useState(''); // State for the comment input
   const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
   const { id } = useParams();
   const navigate = useNavigate();
-  
-  useEffect(() => {
-        const fetchDoctorDetails = async () => {
-            setLoading(true);
-            setError(null);
-            try {
-                const response = await fetch(`${BASE_URL}/doctors/doctor/${id}`);
-                if (!response.ok) throw new Error(`Error: ${response.status}`);
-                const data = await response.json();
-                setdoctordata(data.data);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setLoading(false);
-            }
-        };
 
-        fetchDoctorDetails();
-    }, [id]);    
+  useEffect(() => {
+    const fetchDoctorDetails = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(`${BASE_URL}/doctors/doctor/${id}`);
+        if (!response.ok) throw new Error(`Error: ${response.status}`);
+        const data = await response.json();
+        setdoctordata(data.data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDoctorDetails();
+  }, [id]);
 
   const userId = user ? user._id : null;
 
   const formatTime = useCallback((time) => {
-    return time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }, []);
 
-  const filterTimeSlots = useCallback((selectedDate, doctordata) => {
-    const selectedDay = new Date(selectedDate).toLocaleString("en-US", {
-      weekday: "long",
-    }).toLowerCase();
+  const filterTimeSlots = useCallback(
+    (selectedDate, doctordata) => {
+      const selectedDay = new Date(selectedDate)
+        .toLocaleString('en-US', {
+          weekday: 'long',
+        })
+        .toLowerCase();
 
-    const daySlot = doctordata?.timeSlots.find(
-      (slot) => slot.day === selectedDay
-    );
+      const daySlot = doctordata?.timeSlots.find((slot) => slot.day === selectedDay);
 
-    if (!daySlot) return [];
+      if (!daySlot) return [];
 
-    const startTime = new Date(`1970-01-01T${daySlot.startingTime}:00`);
-    const endTime = new Date(`1970-01-01T${daySlot.endingTime}:00`);
-    const slots = [];
+      const startTime = new Date(`1970-01-01T${daySlot.startingTime}:00`);
+      const endTime = new Date(`1970-01-01T${daySlot.endingTime}:00`);
+      const slots = [];
 
-    while (startTime < endTime) {
-      const slotStart = formatTime(startTime);
-      startTime.setMinutes(startTime.getMinutes() + 30);
-      const slotEnd = formatTime(startTime);
+      while (startTime < endTime) {
+        const slotStart = formatTime(startTime);
+        startTime.setMinutes(startTime.getMinutes() + 30);
+        const slotEnd = formatTime(startTime);
 
-      if (startTime <= endTime) {
-        slots.push({
-          start: slotStart,
-          end: slotEnd,
-        });
+        if (startTime <= endTime) {
+          slots.push({
+            start: slotStart,
+            end: slotEnd,
+          });
+        }
       }
-    }
 
-    return slots;
-  }, [formatTime]);
+      return slots;
+    },
+    [formatTime]
+  );
 
   useEffect(() => {
     if (doctordata && selectedDate) {
@@ -101,13 +104,13 @@ const SidePanel = ({ ticketPrice = 0 }) => {
 
   const handleBookAppointment = () => {
     if (!token) {
-      toast.warning("Please login to book an appointment.");
-      setTimeout(() => navigate("/auth/login", { state: { from: `/doctors/${id}` } }), 2000);
+      toast.warning('Please login to book an appointment.');
+      setTimeout(() => navigate('/auth/login', { state: { from: `/doctors/${id}` } }), 2000);
       return;
     }
 
-    if (role !== "user" && role !== "patient" && role !== "doctor") {
-      toast.error("Permission denied.");
+    if (role !== 'user' && role !== 'patient' && role !== 'doctor') {
+      toast.error('Permission denied.');
       return;
     }
 
@@ -116,21 +119,21 @@ const SidePanel = ({ ticketPrice = 0 }) => {
 
   const handleConfirmAppointment = async () => {
     if (!selectedSlot) {
-      toast.warning("Please select a time slot.");
+      toast.warning('Please select a time slot.');
       return;
     }
 
     if (!selectedDate) {
-      toast.warning("Please select a date.");
+      toast.warning('Please select a date.');
       return;
     }
 
     try {
       const response = await fetch(`${BASE_URL}/appointments/create-appointments`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`, // Ensure this matches your auth setup
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`, // Ensure this matches your auth setup
         },
         body: JSON.stringify({
           doctor: id, // Assuming `id` is the doctor's ID from `useParams()`
@@ -139,27 +142,29 @@ const SidePanel = ({ ticketPrice = 0 }) => {
           appointmentDate: selectedDate.toISOString(),
           timeSlot: selectedSlot,
           comments: comment, // Add the comment from the input field
-          paymentMethod: "cash", // Adjust based on your implementation
+          paymentMethod: 'cash', // Adjust based on your implementation
         }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to create the appointment");
+        throw new Error('Failed to create the appointment');
       }
 
       const data = await response.json();
 
       if (data.success) {
-        toast.success(`Appointment confirmed for ${selectedDate.toLocaleDateString()} at ${selectedSlot.start} - ${selectedSlot.end}`);
+        toast.success(
+          `Appointment confirmed for ${selectedDate.toLocaleDateString()} at ${selectedSlot.start} - ${selectedSlot.end}`
+        );
         setSelectedSlot(null); // Reset after successful appointment
-        setComment(""); // Clear the comment field
+        setComment(''); // Clear the comment field
         setIsModalOpen(false); // Close the modal
       } else {
-        toast.error(data.message || "Failed to create the appointment");
+        toast.error(data.message || 'Failed to create the appointment');
       }
     } catch (error) {
       // console.error("Error creating appointment:", error);
-      toast.error("An error occurred while creating the appointment.");
+      toast.error('An error occurred while creating the appointment.');
     }
   };
 
@@ -173,9 +178,7 @@ const SidePanel = ({ ticketPrice = 0 }) => {
         value={selectedDate}
         tileDisabled={({ date }) =>
           !doctordata?.timeSlots?.some(
-            (slot) =>
-              slot.day ===
-              date.toLocaleString("en-US", { weekday: "long" }).toLowerCase()
+            (slot) => slot.day === date.toLocaleString('en-US', { weekday: 'long' }).toLowerCase()
           )
         }
         className="mt-3 rounded-md w-full"
@@ -184,9 +187,7 @@ const SidePanel = ({ ticketPrice = 0 }) => {
     );
 
   const slotClasses = (slot) =>
-    selectedSlot === slot
-      ? "bg-blue-500 text-white shadow-lg"
-      : "bg-gray-100 hover:bg-gray-200";
+    selectedSlot === slot ? 'bg-blue-500 text-white shadow-lg' : 'bg-gray-100 hover:bg-gray-200';
 
   return (
     <div className="shadow-lg p-4 lg:p-5 rounded-md bg-white border border-gray-300">
@@ -247,7 +248,6 @@ const SidePanel = ({ ticketPrice = 0 }) => {
           </div>
         </div>
       )}
-
     </div>
   );
 };
@@ -255,7 +255,5 @@ const SidePanel = ({ ticketPrice = 0 }) => {
 SidePanel.propTypes = {
   ticketPrice: PropTypes.number,
 };
-
-
 
 export default SidePanel;

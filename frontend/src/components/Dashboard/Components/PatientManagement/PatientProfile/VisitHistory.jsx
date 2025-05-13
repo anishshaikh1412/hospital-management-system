@@ -1,12 +1,19 @@
 /* eslint-disable react/prop-types */
-import { useContext,useState } from "react";
-import { toast } from "react-hot-toast";
-import { FaExclamationTriangle, FaHistory, FaNotesMedical,FaRegCalendarCheck, FaUserMd, FaUserTimes } from "react-icons/fa";
+import { useContext, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import {
+  FaExclamationTriangle,
+  FaHistory,
+  FaNotesMedical,
+  FaRegCalendarCheck,
+  FaUserMd,
+  FaUserTimes,
+} from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../../config";
-import { authContext } from "../../../../../context/AuthContext";
+import { BASE_URL } from '../../../../../config';
+import { authContext } from '../../../../../context/AuthContext';
 
-import VisitForm from "./VisitForm";
+import VisitForm from './VisitForm';
 
 const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -21,15 +28,15 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
 
   // Helper functions
   const formatDate = (dateString) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return 'N/A';
     const date = new Date(dateString);
     return date.toLocaleDateString();
   };
 
   const formatTime = (dateString) => {
-    if (!dateString) return "";
+    if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
   const getDaysSinceVisit = (visitDate) => {
@@ -57,21 +64,24 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
   const handleUnassignDoctor = async (doctorId, visitId) => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${BASE_URL}/patients/unassign?doctorId=${doctorId}&visitId=${visitId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-      });
+      const response = await fetch(
+        `${BASE_URL}/patients/unassign?doctorId=${doctorId}&visitId=${visitId}`,
+        {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+        }
+      );
 
       if (!response.ok) {
-        toast.error("Failed to unassign doctor");
+        toast.error('Failed to unassign doctor');
         return false;
       }
 
-      toast.success("Doctor unassigned successfully!");
+      toast.success('Doctor unassigned successfully!');
       return true;
     } catch (error) {
-      toast.error("Error un-assigning doctor");
+      toast.error('Error un-assigning doctor');
       return false;
     } finally {
       setIsLoading(false);
@@ -113,26 +123,26 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
             <h2 className="text-xl font-bold text-gray-800 flex items-center">
               <FaHistory className="h-5 w-5 mr-2 text-primaryColor" />
               Patient Visit History
-              </h2>
-          
-              {role === "receptionist" && (
-                <div className="flex gap-3">
+            </h2>
+
+            {role === 'receptionist' && (
+              <div className="flex gap-3">
                 <button
                   onClick={handleNewVisit}
                   className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-sm font-medium transition-all inline-flex items-center shadow-sm hover:shadow"
                 >
                   <FaRegCalendarCheck className="mr-2" />
                   Schedule New Visit
-                  </button>
-                  <button 
+                </button>
+                <button
                   onClick={onAssignDoctor}
                   className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-sm font-medium transition-all inline-flex items-center shadow-sm hover:shadow"
-                  >
-                    <FaUserMd className="mr-2" />
-                    Assign Doctor
-                  </button>
-                </div>
-            )}         
+                >
+                  <FaUserMd className="mr-2" />
+                  Assign Doctor
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -154,19 +164,34 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Date & Time
                   </th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Visit Type
                   </th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Attending Doctor
                   </th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Diagnoses
                   </th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Actions
                   </th>
                 </tr>
@@ -175,7 +200,9 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                 {visitHistory.map((visit) => (
                   <tr key={visit._id} className="hover:bg-blue-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{formatDate(visit.visitDate)}</div>
+                      <div className="text-sm font-medium text-gray-900">
+                        {formatDate(visit.visitDate)}
+                      </div>
                       <div className="text-sm text-gray-500">{formatTime(visit.visitDate)}</div>
                       {getDaysSinceVisit(visit.visitDate) <= 7 && (
                         <span className="inline-flex items-center px-2 py-0.5 mt-1 rounded text-xs font-medium bg-green-100 text-green-800">
@@ -186,13 +213,13 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span
                         className={`px-3 py-1 text-xs rounded-full font-medium ${
-                          visit.visitType === "Registration"
-                            ? "bg-green-100 text-green-800"
-                            : visit.visitType === "Follow-up"
-                            ? "bg-blue-100 text-blue-800"
-                            : visit.visitType === "Emergency"
-                            ? "bg-red-100 text-red-800"
-                            : "bg-yellow-100 text-yellow-800"
+                          visit.visitType === 'Registration'
+                            ? 'bg-green-100 text-green-800'
+                            : visit.visitType === 'Follow-up'
+                              ? 'bg-blue-100 text-blue-800'
+                              : visit.visitType === 'Emergency'
+                                ? 'bg-red-100 text-red-800'
+                                : 'bg-yellow-100 text-yellow-800'
                         }`}
                       >
                         {visit.visitType}
@@ -230,7 +257,7 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                               onClick={() => openDiagnosisModal(diagnosis)}
                               className="px-2 py-1 text-xs bg-primaryColor/5 text-primaryColor border border-primaryColor/10 rounded-md hover:bg-primaryColor/10 transition-colors cursor-pointer"
                             >
-                              {diagnosis.diagnosis === "N/A" ? "View Details" : diagnosis.diagnosis}
+                              {diagnosis.diagnosis === 'N/A' ? 'View Details' : diagnosis.diagnosis}
                             </button>
                           ))}
                         </div>
@@ -245,7 +272,9 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                             {visit.doctors.map((doctor) => (
                               <button
                                 key={doctor.doctorId}
-                                onClick={() => openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)}
+                                onClick={() =>
+                                  openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)
+                                }
                                 className="inline-flex items-center px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-md font-medium transition-colors text-xs w-full justify-center border border-red-200"
                               >
                                 <FaUserTimes className="mr-1 h-3 w-3" />
@@ -278,9 +307,9 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
             </div>
             <div className="p-6">
               <p className="mb-6 text-gray-700">
-                Are you sure you want to unassign{" "}
-                <span className="font-semibold text-primaryColor">Dr. {selectedDoctor?.name}</span> from this visit?
-                This action cannot be undone.
+                Are you sure you want to unassign{' '}
+                <span className="font-semibold text-primaryColor">Dr. {selectedDoctor?.name}</span>{' '}
+                from this visit? This action cannot be undone.
               </p>
               <div className="flex justify-end gap-3">
                 <button
@@ -293,7 +322,7 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                   onClick={handleUnassignClick}
                   disabled={isLoading}
                   className={`px-4 py-2 bg-red-600 hover:bg-red-700 rounded-md text-white font-medium transition-all flex items-center ${
-                    isLoading ? "opacity-70 cursor-not-allowed" : ""
+                    isLoading ? 'opacity-70 cursor-not-allowed' : ''
                   }`}
                 >
                   {isLoading ? (
@@ -304,7 +333,14 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                         fill="none"
                         viewBox="0 0 24 24"
                       >
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
                         <path
                           className="opacity-75"
                           fill="currentColor"
@@ -345,30 +381,30 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
             <div className="p-6 space-y-4">
               <div>
                 <p className="text-sm font-medium text-gray-700">Diagnosis</p>
-                <p className="text-gray-900">{selectedDiagnosis.diagnosis || "N/A"}</p>
+                <p className="text-gray-900">{selectedDiagnosis.diagnosis || 'N/A'}</p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Symptoms</p>
-                <p className="text-gray-900">{selectedDiagnosis.symptoms || "N/A"}</p>
+                <p className="text-gray-900">{selectedDiagnosis.symptoms || 'N/A'}</p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Prescription</p>
-                <p className="text-gray-900">{selectedDiagnosis.prescription || "N/A"}</p>
+                <p className="text-gray-900">{selectedDiagnosis.prescription || 'N/A'}</p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Notes</p>
-                <p className="text-gray-900">{selectedDiagnosis.notes || "N/A"}</p>
+                <p className="text-gray-900">{selectedDiagnosis.notes || 'N/A'}</p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Diagnosed By</p>
-                <p className="text-gray-900">{selectedDiagnosis.doctorId || "Unknown Doctor"}</p>
+                <p className="text-gray-900">{selectedDiagnosis.doctorId || 'Unknown Doctor'}</p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Diagnosed At</p>
                 <p className="text-gray-900">
                   {selectedDiagnosis.diagnosedAt
                     ? new Date(selectedDiagnosis.diagnosedAt).toLocaleString()
-                    : "N/A"}
+                    : 'N/A'}
                 </p>
               </div>
             </div>

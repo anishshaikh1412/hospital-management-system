@@ -1,27 +1,43 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { useContext,useState } from "react";
-import { toast } from "react-hot-toast";
+import { useContext, useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
-import { authContext } from "../../../../context/AuthContext";
+import { BASE_URL } from '../../../../config';
+import { authContext } from '../../../../context/AuthContext';
 
-import AssignIssueModal from "./AssignIssueModal";
+import AssignIssueModal from './AssignIssueModal';
 
 const priorityColors = {
-  Low: "bg-green-100 text-green-700 border-green-200",
-  Medium: "bg-yellow-100 text-yellow-700 border-yellow-200",
-  High: "bg-orange-100 text-orange-700 border-orange-200",
-  Critical: "bg-red-100 text-red-700 border-red-200",
+  Low: 'bg-green-100 text-green-700 border-green-200',
+  Medium: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+  High: 'bg-orange-100 text-orange-700 border-orange-200',
+  Critical: 'bg-red-100 text-red-700 border-red-200',
 };
 
 const categories = [
-  "Technical", "HR", "Facility", "Patient Complaint", "Security", "Administration", "Finance",
-  "LabInventory", "PharmacyInventory", "OtherInventory", "Laboratory", "Doctor", "Pharmacy",
-  "OtherDepartment", "Reception", "Nurse", "Ward", "Billing", "Insurance"
+  'Technical',
+  'HR',
+  'Facility',
+  'Patient Complaint',
+  'Security',
+  'Administration',
+  'Finance',
+  'LabInventory',
+  'PharmacyInventory',
+  'OtherInventory',
+  'Laboratory',
+  'Doctor',
+  'Pharmacy',
+  'OtherDepartment',
+  'Reception',
+  'Nurse',
+  'Ward',
+  'Billing',
+  'Insurance',
 ];
 
-const roles = ["doctor", "receptionist", "pharmacist", "labtechnician", "admin"];
+const roles = ['doctor', 'receptionist', 'pharmacist', 'labtechnician', 'admin'];
 
 const IssueItem = ({ issue, onIssueUpdated }) => {
   const { role } = useContext(authContext);
@@ -29,33 +45,33 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [showAssignModal, setShowAssignModal] = useState(false);
-  const [assignedTo, setAssignedTo] = useState("");
-  const [assignedEmail, setAssignedEmail] = useState("");
-  const [assignedRole, setAssignedRole] = useState("");
+  const [assignedTo, setAssignedTo] = useState('');
+  const [assignedEmail, setAssignedEmail] = useState('');
+  const [assignedRole, setAssignedRole] = useState('');
   const [formData, setFormData] = useState({
-    assignedTo: issue.assignedTo || "",
-    priority: issue.priority || "Medium",
-    category: issue.category || "",
-    comment: ""
+    assignedTo: issue.assignedTo || '',
+    priority: issue.priority || 'Medium',
+    category: issue.category || '',
+    comment: '',
   });
 
   // Handle Issue Assignment
   const handleAssign = async () => {
     if (!assignedTo && !assignedEmail && !assignedRole) {
-      toast.error("Please enter at least one field (User ID, Email, or Role)");
+      toast.error('Please enter at least one field (User ID, Email, or Role)');
       return;
     }
     setLoading(true);
 
     try {
       const response = await fetch(`${BASE_URL}/issues/assign/${issue._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ assignedTo, assignedEmail, assignedRole }),
       });
 
-      if (!response.ok) throw new Error("Failed to assign issue");
+      if (!response.ok) throw new Error('Failed to assign issue');
 
       const result = await response.json();
       toast.success(result.message);
@@ -63,8 +79,8 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
       onIssueUpdated(); // Refresh parent component
       setShowAssignModal(false); // Close the modal
     } catch (error) {
-      toast.error("Error assigning issue");
-      console.error("Assign Error:", error);
+      toast.error('Error assigning issue');
+      console.error('Assign Error:', error);
     } finally {
       setLoading(false);
     }
@@ -74,18 +90,18 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
   const handleDelete = async () => {
     try {
       const response = await fetch(`${BASE_URL}/issues/${issue._id}`, {
-        method: "DELETE",
-        credentials: "include",
+        method: 'DELETE',
+        credentials: 'include',
       });
 
-      if (!response.ok) throw new Error("Failed to delete issue");
+      if (!response.ok) throw new Error('Failed to delete issue');
 
-      toast.success("Issue deleted successfully!");
+      toast.success('Issue deleted successfully!');
       setShowDeleteModal(false);
       onIssueUpdated();
     } catch (error) {
-      toast.error("Error deleting issue");
-      console.error("Delete Error:", error);
+      toast.error('Error deleting issue');
+      console.error('Delete Error:', error);
     }
   };
 
@@ -93,20 +109,20 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
   const handleUpdate = async () => {
     try {
       const response = await fetch(`${BASE_URL}/issues/${issue._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error("Failed to update issue");
+      if (!response.ok) throw new Error('Failed to update issue');
 
-      toast.success("Issue updated successfully!");
+      toast.success('Issue updated successfully!');
       setShowUpdateModal(false);
       onIssueUpdated();
     } catch (error) {
-      toast.error("Error updating issue");
-      console.error("Update Error:", error);
+      toast.error('Error updating issue');
+      console.error('Update Error:', error);
     }
   };
 
@@ -117,7 +133,7 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
         <h4 className="text-lg font-semibold text-gray-800">{issue.title}</h4>
         <span
           className={`px-3 py-1 text-xs font-semibold rounded-full border ${
-            priorityColors[issue.priority] || "bg-gray-100 text-gray-700 border-gray-200"
+            priorityColors[issue.priority] || 'bg-gray-100 text-gray-700 border-gray-200'
           }`}
         >
           {issue.priority}
@@ -133,7 +149,8 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
           Category: <span className="font-medium">{issue.category}</span>
         </span>
         <span className="bg-gray-50 px-2 py-1 rounded-md">
-          Created: <span className="font-medium">{new Date(issue.createdAt).toLocaleDateString()}</span>
+          Created:{' '}
+          <span className="font-medium">{new Date(issue.createdAt).toLocaleDateString()}</span>
         </span>
         {issue.assignedTo && (
           <span className="bg-gray-50 px-2 py-1 rounded-md">
@@ -142,14 +159,25 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
         )}
       </div>
 
-      {role === "admin" && (
+      {role === 'admin' && (
         <div className="mt-4 flex space-x-3">
           <button
             onClick={() => setShowUpdateModal(true)}
             className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors duration-300 flex items-center"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4 mr-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              />
             </svg>
             Update
           </button>
@@ -157,8 +185,19 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
             onClick={() => setShowDeleteModal(true)}
             className="bg-red-500 text-white px-4 py-2 rounded-md text-sm hover:bg-red-600 transition-colors duration-300 flex items-center"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4 mr-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
             </svg>
             Delete
           </button>
@@ -201,14 +240,24 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
                 onClick={() => setShowUpdateModal(false)}
                 className="text-gray-500 hover:text-gray-700"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
 
-            <div className="mt-4 space-y-4">                         
-
+            <div className="mt-4 space-y-4">
               {/* Priority Dropdown */}
               <div>
                 <label className="text-sm font-medium text-gray-700 block mb-1">Priority:</label>
@@ -259,8 +308,19 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
                   onClick={handleUpdate}
                   className="bg-primaryColor text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors duration-300 flex-1 flex justify-center items-center"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4 mr-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
                   </svg>
                   Update
                 </button>
@@ -270,7 +330,7 @@ const IssueItem = ({ issue, onIssueUpdated }) => {
                 >
                   Cancel
                 </button>
-                <button 
+                <button
                   onClick={() => {
                     setShowAssignModal(true);
                     setShowUpdateModal(false);

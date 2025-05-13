@@ -3,7 +3,7 @@ import Chart from 'chart.js/auto';
 import { useEffect, useRef, useState } from 'react';
 import { FaCalendar, FaChartBar, FaExclamationCircle } from 'react-icons/fa';
 
-import { BASE_URL } from '../../../../config';// Adjust the path according to your project structure
+import { BASE_URL } from '../../../../config'; // Adjust the path according to your project structure
 
 const StatsByMonth = () => {
   const chartRef = useRef(null);
@@ -24,13 +24,10 @@ const StatsByMonth = () => {
       setError(null);
       try {
         const response = await fetch(`${BASE_URL}/patients/stats/year?year=${selectedYear}`, {
-            method: 'GET',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include'
-        }
-          
-
-        );
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+        });
         if (!response.ok) {
           throw new Error('Failed to fetch statistics');
         }
@@ -59,23 +56,23 @@ const StatsByMonth = () => {
     chartInstance.current = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: statsData.monthlyStats.map(stat => stat.month),
+        labels: statsData.monthlyStats.map((stat) => stat.month),
         datasets: [
           {
             label: 'New Cases',
-            data: statsData.monthlyStats.map(stat => stat.newCases),
+            data: statsData.monthlyStats.map((stat) => stat.newCases),
             backgroundColor: 'rgba(0, 103, 255, 0.7)',
             borderColor: '#0067FF',
             borderWidth: 1,
           },
           {
             label: 'Follow-up Cases',
-            data: statsData.monthlyStats.map(stat => stat.oldCases),
+            data: statsData.monthlyStats.map((stat) => stat.oldCases),
             backgroundColor: 'rgba(151, 113, 255, 0.7)',
             borderColor: '#9771ff',
             borderWidth: 1,
-          }
-        ]
+          },
+        ],
       },
       options: {
         responsive: true,
@@ -86,31 +83,31 @@ const StatsByMonth = () => {
             title: {
               display: true,
               text: 'Number of Visits',
-              font: { size: 12, weight: 'bold' }
+              font: { size: 12, weight: 'bold' },
             },
-            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+            grid: { color: 'rgba(0, 0, 0, 0.1)' },
           },
           x: {
             title: {
               display: true,
               text: 'Months',
-              font: { size: 12, weight: 'bold' }
+              font: { size: 12, weight: 'bold' },
             },
-            grid: { display: false }
-          }
+            grid: { display: false },
+          },
         },
         plugins: {
           legend: {
             position: 'top',
-            labels: { boxWidth: 20, font: { size: 12 } }
+            labels: { boxWidth: 20, font: { size: 12 } },
           },
           tooltip: {
             backgroundColor: 'rgba(0, 0, 0, 0.8)',
             titleFont: { size: 14 },
-            bodyFont: { size: 12 }
-          }
-        }
-      }
+            bodyFont: { size: 12 },
+          },
+        },
+      },
     });
 
     return () => {
@@ -118,11 +115,11 @@ const StatsByMonth = () => {
         chartInstance.current.destroy();
       }
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statsData]);
 
   // Determine if data is valid and has any meaningful entries
-  const hasValidData = statsData?.monthlyStats.some(stat => stat.totalCases > 0);
+  const hasValidData = statsData?.monthlyStats.some((stat) => stat.totalCases > 0);
 
   // Calculate totals
   const totalCases = statsData?.monthlyStats.reduce((sum, stat) => sum + stat.totalCases, 0) || 0;
@@ -134,9 +131,7 @@ const StatsByMonth = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <FaChartBar className="text-primaryColor text-2xl" />
-          <h2 className="text-2xl font-bold text-headingColor">
-            Yearly Visits Statistics
-          </h2>
+          <h2 className="text-2xl font-bold text-headingColor">Yearly Visits Statistics</h2>
         </div>
         <div className="flex items-center gap-4">
           <select
@@ -144,13 +139,13 @@ const StatsByMonth = () => {
             onChange={(e) => setSelectedYear(e.target.value)}
             className="border border-primaryColor/20 rounded-lg p-2 text-textColor focus:outline-none focus:ring-2 focus:ring-primaryColor"
           >
-            {yearOptions.map(year => (
+            {yearOptions.map((year) => (
               <option key={year} value={year}>
                 {year}
               </option>
             ))}
           </select>
-          {(!hasValidData && !loading) && (
+          {!hasValidData && !loading && (
             <div className="flex items-center gap-2 bg-yellow-100 text-yellow-800 p-2 rounded-lg">
               <FaExclamationCircle className="text-yellow-600" />
               <span className="text-sm">No data available</span>

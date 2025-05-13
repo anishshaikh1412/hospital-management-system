@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
-import { debounce } from "lodash";
-import { useCallback,useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
+import { debounce } from 'lodash';
+import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
 import {
   FaCheckCircle,
   FaExclamationTriangle,
@@ -13,23 +13,23 @@ import {
   FaStethoscope,
   FaTimes,
   FaTrashAlt,
-} from "react-icons/fa";
+} from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   const [formData, setFormData] = useState({
-    visitId: visitId || "",
-    symptoms: "",
-    diagnosis: "",
-    prescription: "",
-    notes: "",
+    visitId: visitId || '',
+    symptoms: '',
+    diagnosis: '',
+    prescription: '',
+    notes: '',
   });
   const [loading, setLoading] = useState(false);
-  
+
   // Inventory search state
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
   const [showResults, setShowResults] = useState(false);
@@ -64,21 +64,21 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
 
       try {
         const query = new URLSearchParams({
-          search: debouncedSearchTerm,         
+          search: debouncedSearchTerm,
         }).toString();
 
         const response = await fetch(`${BASE_URL}/inventory?${query}`, {
-          credentials: "include",
+          credentials: 'include',
         });
 
         if (!response.ok) {
-          throw new Error("Failed to fetch inventory items");
+          throw new Error('Failed to fetch inventory items');
         }
 
         const data = await response.json();
         setSearchResults(data.data || []);
       } catch (error) {
-        console.error("Error searching inventory:", error);
+        console.error('Error searching inventory:', error);
         setSearchResults([]);
       }
     };
@@ -90,12 +90,12 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   const addItemToPrescription = (item) => {
     // Check if item is already selected
     if (!selectedItems.some((i) => i._id === item._id)) {
-      const newItem = { ...item, quantity: 1, instructions: "" };
+      const newItem = { ...item, quantity: 1, instructions: '' };
       setSelectedItems([...selectedItems, newItem]);
     }
-    
+
     // Clear search
-    setSearchTerm("");
+    setSearchTerm('');
     setSearchResults([]);
     setShowResults(false);
   };
@@ -117,9 +117,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   // Update item instructions
   const updateItemInstructions = (itemId, instructions) => {
     setSelectedItems(
-      selectedItems.map((item) =>
-        item._id === itemId ? { ...item, instructions } : item
-      )
+      selectedItems.map((item) => (item._id === itemId ? { ...item, instructions } : item))
     );
   };
 
@@ -129,15 +127,15 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
       const prescriptionText = selectedItems
         .map(
           (item) =>
-            `${item.name} (${item.quantity} ${item.quantity > 1 ? "units" : "unit"})${
-              item.instructions ? ` - ${item.instructions}` : ""
+            `${item.name} (${item.quantity} ${item.quantity > 1 ? 'units' : 'unit'})${
+              item.instructions ? ` - ${item.instructions}` : ''
             }`
         )
-        .join("\n");
-      
+        .join('\n');
+
       setFormData((prev) => ({ ...prev, prescription: prescriptionText }));
     } else {
-      setFormData((prev) => ({ ...prev, prescription: "" }));
+      setFormData((prev) => ({ ...prev, prescription: '' }));
     }
   }, [selectedItems]);
 
@@ -147,30 +145,30 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
 
     try {
       const response = await fetch(`${BASE_URL}/patients/diagnosis`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(formData),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Failed to add diagnosis");
+        throw new Error(result.message || 'Failed to add diagnosis');
       }
 
-      toast.success(result.message || "Diagnosis added successfully!");
+      toast.success(result.message || 'Diagnosis added successfully!');
       setFormData({
-        visitId: visitId || "",
-        symptoms: "",
-        diagnosis: "",
-        prescription: "",
-        notes: "",
+        visitId: visitId || '',
+        symptoms: '',
+        diagnosis: '',
+        prescription: '',
+        notes: '',
       });
       setSelectedItems([]);
       onDiagnosisAdded();
     } catch (error) {
-      toast.error(error.message || "Error adding diagnosis");
+      toast.error(error.message || 'Error adding diagnosis');
     } finally {
       setLoading(false);
     }
@@ -182,7 +180,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   };
 
   const setFieldToNA = (fieldName) => {
-    setFormData({ ...formData, [fieldName]: "N/A" });
+    setFormData({ ...formData, [fieldName]: 'N/A' });
   };
 
   return (
@@ -241,13 +239,11 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                   <div className="bg-primaryColor/10 p-1 sm:p-1.5 rounded-lg mr-2">
                     <FaListUl className="text-primaryColor text-sm sm:text-base" />
                   </div>
-                  <label className="font-medium text-gray-800 text-xs sm:text-sm">
-                    Symptoms 
-                  </label>
+                  <label className="font-medium text-gray-800 text-xs sm:text-sm">Symptoms</label>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFieldToNA("symptoms")}
+                  onClick={() => setFieldToNA('symptoms')}
                   className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full transition-colors"
                 >
                   N/A
@@ -257,7 +253,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                 name="symptoms"
                 placeholder="Describe symptoms"
                 value={formData.symptoms}
-                onChange={handleInputChange}                
+                onChange={handleInputChange}
                 className="block w-full p-2 sm:p-3 border border-gray-200 rounded-xl focus:ring-primaryColor focus:border-primaryColor transition-colors text-gray-700 placeholder:text-gray-400 resize-y h-20 sm:h-24 bg-gray-50/50 text-xs sm:text-sm"
               />
             </div>
@@ -275,7 +271,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFieldToNA("diagnosis")}
+                  onClick={() => setFieldToNA('diagnosis')}
                   className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full transition-colors"
                 >
                   N/A
@@ -304,13 +300,13 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFieldToNA("prescription")}
+                  onClick={() => setFieldToNA('prescription')}
                   className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full transition-colors"
                 >
                   N/A
                 </button>
               </div>
-              
+
               {/* Inventory Search */}
               <div className="relative mb-2 ">
                 <input
@@ -323,16 +319,32 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                 />
                 <div className="absolute right-4 top-2.5 text-gray-400">
                   {isSearching ? (
-                    <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    <svg
+                      className="animate-spin h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
                     </svg>
                   ) : (
                     <FaSearch className="h-4 w-4" />
                   )}
                 </div>
               </div>
-              
+
               {/* Search Results */}
               {showResults && searchResults.length > 0 && (
                 <div className="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden mb-3">
@@ -344,7 +356,9 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                         onClick={() => addItemToPrescription(item)}
                       >
                         <div>
-                          <p className="font-medium text-gray-800 text-xs sm:text-sm">{item.name}</p>
+                          <p className="font-medium text-gray-800 text-xs sm:text-sm">
+                            {item.name}
+                          </p>
                           <div className="flex gap-2 mt-1">
                             <span className="text-xs text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">
                               {item.type}
@@ -365,7 +379,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                   </ul>
                 </div>
               )}
-              
+
               {/* Selected Items */}
               {selectedItems.length > 0 ? (
                 <div className="space-y-2 mb-3">
@@ -377,7 +391,9 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
-                            <h4 className="font-medium text-gray-800 text-xs sm:text-sm">{item.name}</h4>
+                            <h4 className="font-medium text-gray-800 text-xs sm:text-sm">
+                              {item.name}
+                            </h4>
                             <button
                               type="button"
                               onClick={() => removeItem(item._id)}
@@ -396,7 +412,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                           </div>
                         </div>
                       </div>
-                      
+
                       <div className="mt-2 grid grid-cols-4 gap-2">
                         <div className="col-span-1">
                           <label className="block text-xs text-gray-600 mb-1">Quantity</label>
@@ -405,7 +421,9 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                             min="1"
                             max={item.stock}
                             value={item.quantity}
-                            onChange={(e) => updateItemQuantity(item._id, parseInt(e.target.value) || 1)}
+                            onChange={(e) =>
+                              updateItemQuantity(item._id, parseInt(e.target.value) || 1)
+                            }
                             className="w-full text-xs p-1.5 border border-gray-200 rounded-lg bg-white"
                           />
                         </div>
@@ -428,14 +446,9 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                   Search and select items from inventory for prescription
                 </div>
               )}
-              
+
               {/* Hidden textarea for form submission */}
-              <input 
-                type="hidden" 
-                name="prescription" 
-                value={formData.prescription} 
-                required
-              />
+              <input type="hidden" name="prescription" value={formData.prescription} required />
             </div>
 
             {/* Notes */}
@@ -449,7 +462,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFieldToNA("notes")}
+                  onClick={() => setFieldToNA('notes')}
                   className="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-1.5 py-0.5 sm:px-2 sm:py-1 rounded-full transition-colors"
                 >
                   N/A

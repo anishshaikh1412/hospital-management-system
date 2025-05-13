@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
-import { FaFlask,FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from "react-icons/fa";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaFlask, FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../../config";
+import { BASE_URL } from '../../../../../config';
 
 const UserStats = () => {
   const [stats, setStats] = useState({
@@ -23,18 +23,18 @@ const UserStats = () => {
     setIsLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/admin/users/stats`, {
-        method: "GET",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        method: 'GET',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error("Failed to fetch user stats");
+      if (!response.ok) throw new Error('Failed to fetch user stats');
 
       const data = await response.json();
       setStats(data);
     } catch (error) {
-      toast.error("Error fetching user statistics");
-      console.error("User Stats Error:", error);
+      toast.error('Error fetching user statistics');
+      console.error('User Stats Error:', error);
     } finally {
       setIsLoading(false);
     }
@@ -47,12 +47,27 @@ const UserStats = () => {
   };
 
   const statCards = [
-    { icon: <FaUsers size={24} />, label: "Total Users", count: stats.totalUsers, color: "blue" },
-    { icon: <FaUserMd size={24} />, label: "Doctors", count: stats.totalDoctors, color: "green" },
-    { icon: <FaUserShield size={24} />, label: "Admins", count: stats.totalAdmins, color: "red" },
-    { icon: <FaUserNurse size={24} />, label: "Receptionists", count: stats.totalReceptionists, color: "purple" },
-    { icon: <FaUserCog size={24} />, label: "Pharmacists", count: stats.totalPharmacists, color: "yellow" },
-    { icon: <FaFlask size={24} />, label: "Lab Technicians", count: stats.totalLabTechnicians, color: "indigo" },
+    { icon: <FaUsers size={24} />, label: 'Total Users', count: stats.totalUsers, color: 'blue' },
+    { icon: <FaUserMd size={24} />, label: 'Doctors', count: stats.totalDoctors, color: 'green' },
+    { icon: <FaUserShield size={24} />, label: 'Admins', count: stats.totalAdmins, color: 'red' },
+    {
+      icon: <FaUserNurse size={24} />,
+      label: 'Receptionists',
+      count: stats.totalReceptionists,
+      color: 'purple',
+    },
+    {
+      icon: <FaUserCog size={24} />,
+      label: 'Pharmacists',
+      count: stats.totalPharmacists,
+      color: 'yellow',
+    },
+    {
+      icon: <FaFlask size={24} />,
+      label: 'Lab Technicians',
+      count: stats.totalLabTechnicians,
+      color: 'indigo',
+    },
   ];
 
   return (
@@ -76,7 +91,9 @@ const UserStats = () => {
                 <FaUsers className="text-white" size={24} />
               </div>
               <div className="ml-4">
-                <h3 className="text-3xl font-bold text-gray-800">{stats.totalUsers.toLocaleString()}</h3>
+                <h3 className="text-3xl font-bold text-gray-800">
+                  {stats.totalUsers.toLocaleString()}
+                </h3>
                 <p className="text-gray-600">Total Registered Users</p>
               </div>
             </div>
@@ -88,8 +105,8 @@ const UserStats = () => {
           {/* Stats Grid for other roles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {statCards.slice(1).map((stat, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden"
               >
                 <div className={`bg-${stat.color}-100 p-4 flex items-center justify-between`}>
@@ -98,15 +115,19 @@ const UserStats = () => {
                       <div className="text-white">{stat.icon}</div>
                     </div>
                     <div className="ml-3">
-                      <h4 className="text-xl font-bold text-gray-800">{stat.count.toLocaleString()}</h4>
+                      <h4 className="text-xl font-bold text-gray-800">
+                        {stat.count.toLocaleString()}
+                      </h4>
                       <p className="text-gray-600">{stat.label}</p>
                     </div>
                   </div>
-                  <div className="text-2xl font-bold text-gray-900">{calculatePercentage(stat.count)}%</div>
+                  <div className="text-2xl font-bold text-gray-900">
+                    {calculatePercentage(stat.count)}%
+                  </div>
                 </div>
                 <div className="h-2 bg-gray-200">
-                  <div 
-                    className={`h-full bg-gray-800`} 
+                  <div
+                    className={`h-full bg-gray-800`}
                     style={{ width: `${calculatePercentage(stat.count)}%` }}
                   ></div>
                 </div>
@@ -116,12 +137,23 @@ const UserStats = () => {
 
           {/* Refresh Button */}
           <div className="mt-8 text-center">
-            <button 
+            <button
               onClick={fetchUserStats}
               className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-md font-medium transition-colors duration-300 flex items-center mx-auto"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4 mr-2"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
               </svg>
               Refresh Stats
             </button>

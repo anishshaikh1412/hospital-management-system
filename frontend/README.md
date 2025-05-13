@@ -4,16 +4,16 @@ A full-stack MERN (MongoDB, Express, React, Node.js) application that allows pat
 
 ## Features
 
-* Patients can book appointments with doctors
-* Doctors can manage their appointments and see the schedule
-* Dashboard for patients and doctors to see their appointments
-* Authentication and authorization for patients and doctors
+- Patients can book appointments with doctors
+- Doctors can manage their appointments and see the schedule
+- Dashboard for patients and doctors to see their appointments
+- Authentication and authorization for patients and doctors
 
 ## Technologies Used
 
-* Frontend: React, React Router, Tailwind CSS
-* Backend: Node.js, Express, MongoDB, Mongoose
-* Authentication: JSON Web Tokens
+- Frontend: React, React Router, Tailwind CSS
+- Backend: Node.js, Express, MongoDB, Mongoose
+- Authentication: JSON Web Tokens
 
 ## Screenshots
 

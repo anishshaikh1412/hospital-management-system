@@ -1,5 +1,5 @@
 /* eslint-disable sonarjs/cognitive-complexity */
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   FaCalendarAlt,
   FaChevronLeft,
@@ -11,10 +11,10 @@ import {
   FaSearch,
   FaSpinner,
   FaUserPlus,
-} from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+} from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 // eslint-disable-next-line react/prop-types
 const PatientList = ({ refresh }) => {
@@ -24,8 +24,8 @@ const PatientList = ({ refresh }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalPatients, setTotalPatients] = useState(0);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedGender, setSelectedGender] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedGender, setSelectedGender] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -36,16 +36,16 @@ const PatientList = ({ refresh }) => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/patients?page=${page}&limit=${limit}`, {
-        credentials: "include",
+        credentials: 'include',
       });
-      if (!response.ok) throw new Error("Failed to fetch patients");
+      if (!response.ok) throw new Error('Failed to fetch patients');
       const data = await response.json();
       setPatients(data.patients || []);
       setTotalPages(data.totalPages || 1);
       setTotalPatients(data.totalPatients || 0);
       setError(null);
     } catch (err) {
-      setError("Error loading patients. Please try again later.");
+      setError('Error loading patients. Please try again later.');
       setPatients([]);
     } finally {
       setLoading(false);
@@ -53,7 +53,7 @@ const PatientList = ({ refresh }) => {
   };
 
   const formatDate = (dateString) => {
-    if (!dateString) return "N/A";
+    if (!dateString) return 'N/A';
     return new Date(dateString).toLocaleDateString();
   };
 
@@ -73,9 +73,9 @@ const PatientList = ({ refresh }) => {
       let end = Math.min(totalPages - 1, currentPage + 1);
       if (currentPage <= 2) end = Math.min(totalPages - 1, 4);
       else if (currentPage >= totalPages - 1) start = Math.max(2, totalPages - 3);
-      if (start > 2) pages.push("...");
+      if (start > 2) pages.push('...');
       for (let i = start; i <= end; i++) pages.push(i);
-      if (end < totalPages - 1) pages.push("...");
+      if (end < totalPages - 1) pages.push('...');
       pages.push(totalPages);
     }
     return pages;
@@ -83,17 +83,17 @@ const PatientList = ({ refresh }) => {
 
   const filteredPatients = patients.filter((patient) => {
     const matchesSearch =
-      searchTerm === "" ||
+      searchTerm === '' ||
       patient.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       patient.phoneNumber.includes(searchTerm) ||
       (patient.city && patient.city.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesGender =
-      selectedGender === "" || patient.gender.toLowerCase() === selectedGender.toLowerCase();
+      selectedGender === '' || patient.gender.toLowerCase() === selectedGender.toLowerCase();
     return matchesSearch && matchesGender;
   });
 
   const calculateAge = (dob) => {
-    if (!dob) return "N/A";
+    if (!dob) return 'N/A';
     const birthDate = new Date(dob);
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
@@ -103,18 +103,18 @@ const PatientList = ({ refresh }) => {
   };
 
   const getBloodGroupColor = (bloodGroup) => {
-    if (!bloodGroup) return "bg-gray-100 text-gray-800";
+    if (!bloodGroup) return 'bg-gray-100 text-gray-800';
     const colors = {
-      "A+": "bg-red-100 text-red-800",
-      "A-": "bg-red-100 text-red-800",
-      "B+": "bg-blue-100 text-blue-800",
-      "B-": "bg-blue-100 text-blue-800",
-      "AB+": "bg-purple-100 text-purple-800",
-      "AB-": "bg-purple-100 text-purple-800",
-      "O+": "bg-green-100 text-green-800",
-      "O-": "bg-green-100 text-green-800",
+      'A+': 'bg-red-100 text-red-800',
+      'A-': 'bg-red-100 text-red-800',
+      'B+': 'bg-blue-100 text-blue-800',
+      'B-': 'bg-blue-100 text-blue-800',
+      'AB+': 'bg-purple-100 text-purple-800',
+      'AB-': 'bg-purple-100 text-purple-800',
+      'O+': 'bg-green-100 text-green-800',
+      'O-': 'bg-green-100 text-green-800',
     };
-    return colors[bloodGroup] || "bg-gray-100 text-gray-800";
+    return colors[bloodGroup] || 'bg-gray-100 text-gray-800';
   };
 
   return (
@@ -124,7 +124,7 @@ const PatientList = ({ refresh }) => {
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 gap-2">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-800">Patient Directory</h2>
           <span className="px-3 py-1 bg-primaryColor bg-opacity-10 text-primaryColor rounded-full text-xs sm:text-sm font-medium">
-            {totalPatients} Total Patient{totalPatients !== 1 ? "s" : ""}
+            {totalPatients} Total Patient{totalPatients !== 1 ? 's' : ''}
           </span>
         </div>
 
@@ -180,8 +180,8 @@ const PatientList = ({ refresh }) => {
               <p className="mt-1 text-sm sm:text-base">Try adjusting your search or filters</p>
               <button
                 onClick={() => {
-                  setSearchTerm("");
-                  setSelectedGender("");
+                  setSearchTerm('');
+                  setSelectedGender('');
                 }}
                 className="mt-4 px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md text-gray-800 text-sm"
               >
@@ -231,7 +231,12 @@ const PatientList = ({ refresh }) => {
                       <div className="flex items-center">
                         <div className="flex-shrink-0 h-10 w-10 bg-primaryColor bg-opacity-10 rounded-full flex items-center justify-center">
                           <span className="text-primaryColor font-medium">
-                            {patient.name.split(" ").map((n) => n[0]).join("").toUpperCase().substring(0, 2)}
+                            {patient.name
+                              .split(' ')
+                              .map((n) => n[0])
+                              .join('')
+                              .toUpperCase()
+                              .substring(0, 2)}
                           </span>
                         </div>
                         <div className="ml-4">
@@ -244,7 +249,7 @@ const PatientList = ({ refresh }) => {
                                 patient.bloodGroup
                               )}`}
                             >
-                              {patient.bloodGroup || "Unknown"}
+                              {patient.bloodGroup || 'Unknown'}
                             </span>
                           </div>
                         </div>
@@ -260,11 +265,11 @@ const PatientList = ({ refresh }) => {
                       <div className="flex items-center space-x-2">
                         <div
                           className={`w-2 h-2 rounded-full ${
-                            patient.gender === "male"
-                              ? "bg-blue-500"
-                              : patient.gender === "female"
-                              ? "bg-pink-500"
-                              : "bg-purple-500"
+                            patient.gender === 'male'
+                              ? 'bg-blue-500'
+                              : patient.gender === 'female'
+                                ? 'bg-pink-500'
+                                : 'bg-purple-500'
                           }`}
                         ></div>
                         <span className="text-sm text-gray-900">
@@ -279,10 +284,10 @@ const PatientList = ({ refresh }) => {
                     <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-900 flex items-center">
                         <FaMapMarkerAlt className="h-4 w-4 text-gray-400 mr-1" />
-                        {patient.city || "N/A"}
+                        {patient.city || 'N/A'}
                       </div>
                       <div className="text-sm text-gray-500 mt-1">
-                        {patient.state || "N/A"}, {patient.pinCode || "N/A"}
+                        {patient.state || 'N/A'}, {patient.pinCode || 'N/A'}
                       </div>
                     </td>
                     <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
@@ -308,7 +313,12 @@ const PatientList = ({ refresh }) => {
                 <div className="flex items-center mb-2">
                   <div className="flex-shrink-0 h-10 w-10 bg-primaryColor bg-opacity-10 rounded-full flex items-center justify-center">
                     <span className="text-primaryColor font-medium">
-                      {patient.name.split(" ").map((n) => n[0]).join("").toUpperCase().substring(0, 2)}
+                      {patient.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')
+                        .toUpperCase()
+                        .substring(0, 2)}
                     </span>
                   </div>
                   <div className="ml-3">
@@ -317,7 +327,7 @@ const PatientList = ({ refresh }) => {
                       <span
                         className={`px-2 py-0.5 text-xs rounded-full ${getBloodGroupColor(patient.bloodGroup)}`}
                       >
-                        {patient.bloodGroup || "Unknown"}
+                        {patient.bloodGroup || 'Unknown'}
                       </span>
                     </div>
                   </div>
@@ -329,12 +339,12 @@ const PatientList = ({ refresh }) => {
                   </p>
                   <p className="flex items-center">
                     <FaCalendarAlt className="h-4 w-4 text-gray-400 mr-1" />
-                    {patient.gender.charAt(0).toUpperCase() + patient.gender.slice(1)},{" "}
+                    {patient.gender.charAt(0).toUpperCase() + patient.gender.slice(1)},{' '}
                     {calculateAge(patient.dob)} yrs
                   </p>
                   <p className="flex items-center">
                     <FaMapMarkerAlt className="h-4 w-4 text-gray-400 mr-1" />
-                    {patient.city || "N/A"}, {patient.state || "N/A"}
+                    {patient.city || 'N/A'}, {patient.state || 'N/A'}
                   </p>
                   <p className="flex items-center">
                     <FaClock className="h-4 w-4 text-gray-400 mr-1" />
@@ -348,7 +358,7 @@ const PatientList = ({ refresh }) => {
           {/* Pagination */}
           <div className="px-4 py-4 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="text-xs sm:text-sm text-gray-500">
-              Showing {filteredPatients.length} of {totalPatients} patients (Page {currentPage} of{" "}
+              Showing {filteredPatients.length} of {totalPatients} patients (Page {currentPage} of{' '}
               {totalPages})
             </div>
             <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
@@ -357,8 +367,8 @@ const PatientList = ({ refresh }) => {
                 disabled={currentPage === 1}
                 className={`px-2 py-1 sm:px-3 sm:py-1 rounded-md text-xs sm:text-sm transition-colors ${
                   currentPage === 1
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
                 <span className="flex items-center">
@@ -368,14 +378,14 @@ const PatientList = ({ refresh }) => {
               </button>
               {getPaginationNumbers().map((page) => (
                 <button
-                  key={page === "..." ? `ellipsis-${Math.random()}` : `page-${page}`}
-                  onClick={() => typeof page === "number" && goToPage(page)}
+                  key={page === '...' ? `ellipsis-${Math.random()}` : `page-${page}`}
+                  onClick={() => typeof page === 'number' && goToPage(page)}
                   className={`px-2 py-1 sm:px-3 sm:py-1 rounded-md text-xs sm:text-sm transition-colors ${
-                    page === "..."
-                      ? "text-gray-700 cursor-default"
+                    page === '...'
+                      ? 'text-gray-700 cursor-default'
                       : page === currentPage
-                      ? "bg-primaryColor text-white font-medium"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? 'bg-primaryColor text-white font-medium'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
                   {page}
@@ -386,8 +396,8 @@ const PatientList = ({ refresh }) => {
                 disabled={currentPage === totalPages}
                 className={`px-2 py-1 sm:px-3 sm:py-1 rounded-md text-xs sm:text-sm transition-colors ${
                   currentPage === totalPages
-                    ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
                 <span className="flex items-center">

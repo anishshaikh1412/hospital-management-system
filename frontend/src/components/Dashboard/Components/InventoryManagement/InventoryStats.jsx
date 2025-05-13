@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const InventoryStats = ({ refresh }) => {
   const [stats, setStats] = useState(null);
@@ -16,18 +16,18 @@ const InventoryStats = ({ refresh }) => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/inventory/stats`, {
-        credentials: "include",
+        credentials: 'include',
       });
       const data = await response.json();
       if (data.success) {
         setStats(data.data || {});
       } else {
-        throw new Error("Failed to fetch inventory stats");
+        throw new Error('Failed to fetch inventory stats');
       }
     } catch (error) {
       setStats(null);
-      toast.error("Error fetching inventory stats");
-      console.error("Stats Fetch Error:", error);
+      toast.error('Error fetching inventory stats');
+      console.error('Stats Fetch Error:', error);
     } finally {
       setLoading(false);
     }
@@ -91,7 +91,9 @@ const InventoryStats = ({ refresh }) => {
               </div>
               <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
                 <p className="text-sm text-gray-500">Total Stock Value</p>
-                <p className="text-2xl font-bold text-blue-600">₹{(stats.totalStockValue || 0).toFixed(2)}</p>
+                <p className="text-2xl font-bold text-blue-600">
+                  ₹{(stats.totalStockValue || 0).toFixed(2)}
+                </p>
               </div>
               <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-100">
                 <p className="text-sm text-gray-500">Out of Stock</p>
@@ -121,7 +123,9 @@ const InventoryStats = ({ refresh }) => {
 
             {/* Recently Added */}
             <div>
-              <h4 className="text-md font-semibold text-gray-800 mb-3">Recently Added (Last 7 Days)</h4>
+              <h4 className="text-md font-semibold text-gray-800 mb-3">
+                Recently Added (Last 7 Days)
+              </h4>
               {stats.recentlyAdded && stats.recentlyAdded.length > 0 ? (
                 <div className="space-y-2">
                   {stats.recentlyAdded.map((entry) => (
@@ -129,7 +133,9 @@ const InventoryStats = ({ refresh }) => {
                       key={entry._id}
                       className="flex justify-between items-center bg-gray-50 p-3 rounded-md border border-gray-100"
                     >
-                      <span className="text-sm text-gray-700">{new Date(entry._id).toLocaleDateString()}</span>
+                      <span className="text-sm text-gray-700">
+                        {new Date(entry._id).toLocaleDateString()}
+                      </span>
                       <span className="text-sm font-medium text-gray-800">{entry.count} items</span>
                     </div>
                   ))}

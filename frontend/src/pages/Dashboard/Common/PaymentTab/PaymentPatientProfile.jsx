@@ -1,26 +1,27 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
-import { 
-  FaCalendarAlt, 
-  FaClock, 
-  FaCreditCard, 
-  FaDollarSign, 
-  FaFileAlt, 
-  FaMapPin, 
-  FaPhone, 
-  FaSync, 
-  FaTimes, 
-  FaUser, 
-  FaUserMd} from "react-icons/fa";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import {
+  FaCalendarAlt,
+  FaClock,
+  FaCreditCard,
+  FaDollarSign,
+  FaFileAlt,
+  FaMapPin,
+  FaPhone,
+  FaSync,
+  FaTimes,
+  FaUser,
+  FaUserMd,
+} from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const formatIndianRupee = (amount) => {
   // eslint-disable-next-line no-undef
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
   }).format(amount);
 };
 
@@ -38,14 +39,14 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
     setLoading(true);
     try {
       const res = await fetch(`${BASE_URL}/payments/id/${paymentId}`, {
-        method: "GET",
-        credentials: "include",
+        method: 'GET',
+        credentials: 'include',
       });
       const responseData = await res.json();
-      if (!res.ok) throw new Error(responseData.message || "Failed to fetch payment details");
+      if (!res.ok) throw new Error(responseData.message || 'Failed to fetch payment details');
       setPaymentData(responseData.data);
     } catch (err) {
-      toast.error(err.message || "Failed to load payment details");
+      toast.error(err.message || 'Failed to load payment details');
     } finally {
       setLoading(false);
     }
@@ -62,8 +63,8 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
             <FaCreditCard className="w-8 h-8" />
             Payment & Patient Details
           </h2>
-          <button 
-            onClick={onClose} 
+          <button
+            onClick={onClose}
             className="hover:bg-blue-700 p-2 rounded-full transition-colors"
           >
             <FaTimes className="w-6 h-6" />
@@ -90,25 +91,25 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
                   <FaUser className="w-5 h-5" /> Patient Information
                 </h3>
                 <div className="space-y-3">
-                  <DetailRow 
-                    icon={<FaUserMd className="w-5 h-5 text-blue-500" />} 
-                    label="Name" 
-                    value={paymentData.patientInfo.name} 
+                  <DetailRow
+                    icon={<FaUserMd className="w-5 h-5 text-blue-500" />}
+                    label="Name"
+                    value={paymentData.patientInfo.name}
                   />
-                  <DetailRow 
-                    icon={<FaPhone className="w-5 h-5 text-green-500" />} 
-                    label="Phone Number" 
-                    value={paymentData.patientInfo.phoneNumber} 
+                  <DetailRow
+                    icon={<FaPhone className="w-5 h-5 text-green-500" />}
+                    label="Phone Number"
+                    value={paymentData.patientInfo.phoneNumber}
                   />
-                  <DetailRow 
-                    icon={<FaCalendarAlt className="w-5 h-5 text-purple-500" />} 
-                    label="Date of Birth" 
-                    value={new Date(paymentData.patientInfo.dob).toLocaleDateString()} 
+                  <DetailRow
+                    icon={<FaCalendarAlt className="w-5 h-5 text-purple-500" />}
+                    label="Date of Birth"
+                    value={new Date(paymentData.patientInfo.dob).toLocaleDateString()}
                   />
-                  <DetailRow 
-                    icon={<FaMapPin className="w-5 h-5 text-red-500" />} 
-                    label="Address" 
-                    value={paymentData.patientInfo.address || "Not provided"} 
+                  <DetailRow
+                    icon={<FaMapPin className="w-5 h-5 text-red-500" />}
+                    label="Address"
+                    value={paymentData.patientInfo.address || 'Not provided'}
                   />
                 </div>
               </div>
@@ -121,20 +122,20 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
                     <FaCreditCard className="w-5 h-5" /> Payment Information
                   </h3>
                   <div className="space-y-3">
-                    <DetailRow 
-                      icon={<FaDollarSign className="w-5 h-5 text-green-600" />} 
-                      label="Amount" 
-                      value={formatIndianRupee(paymentData.paymentInfo.amount)} 
+                    <DetailRow
+                      icon={<FaDollarSign className="w-5 h-5 text-green-600" />}
+                      label="Amount"
+                      value={formatIndianRupee(paymentData.paymentInfo.amount)}
                     />
-                    <DetailRow 
-                      icon={<FaCreditCard className="w-5 h-5 text-blue-600" />} 
-                      label="Payment Method" 
-                      value={paymentData.paymentInfo.method} 
+                    <DetailRow
+                      icon={<FaCreditCard className="w-5 h-5 text-blue-600" />}
+                      label="Payment Method"
+                      value={paymentData.paymentInfo.method}
                     />
-                    <DetailRow 
-                      icon={<FaClock className="w-5 h-5 text-orange-500" />} 
-                      label="Paid At" 
-                      value={new Date(paymentData.paymentInfo.paidAt).toLocaleString()} 
+                    <DetailRow
+                      icon={<FaClock className="w-5 h-5 text-orange-500" />}
+                      label="Paid At"
+                      value={new Date(paymentData.paymentInfo.paidAt).toLocaleString()}
                     />
                   </div>
                 </div>
@@ -145,15 +146,15 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
                     <FaCalendarAlt className="w-5 h-5" /> Visit Information
                   </h3>
                   <div className="space-y-3">
-                    <DetailRow 
-                      icon={<FaFileAlt className="w-5 h-5 text-indigo-500" />} 
-                      label="Visit Type" 
-                      value={paymentData.visitInfo.visitType} 
+                    <DetailRow
+                      icon={<FaFileAlt className="w-5 h-5 text-indigo-500" />}
+                      label="Visit Type"
+                      value={paymentData.visitInfo.visitType}
                     />
-                    <DetailRow 
-                      icon={<FaCalendarAlt className="w-5 h-5 text-purple-500" />} 
-                      label="Visit Date" 
-                      value={new Date(paymentData.visitInfo.visitDate).toLocaleString()} 
+                    <DetailRow
+                      icon={<FaCalendarAlt className="w-5 h-5 text-purple-500" />}
+                      label="Visit Date"
+                      value={new Date(paymentData.visitInfo.visitDate).toLocaleString()}
                     />
                   </div>
                 </div>
@@ -166,11 +167,11 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
                 </h3>
                 {paymentData.doctorInfo.length > 0 ? (
                   paymentData.doctorInfo.map((doctor) => (
-                    <DetailRow 
+                    <DetailRow
                       key={doctor._id}
-                      icon={<FaUserMd className="w-5 h-5 text-teal-500" />} 
-                      label="Doctor Name" 
-                      value={doctor.name} 
+                      icon={<FaUserMd className="w-5 h-5 text-teal-500" />}
+                      label="Doctor Name"
+                      value={doctor.name}
                     />
                   ))
                 ) : (

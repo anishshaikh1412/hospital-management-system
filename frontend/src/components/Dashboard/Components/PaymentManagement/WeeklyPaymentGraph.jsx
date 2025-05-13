@@ -1,10 +1,18 @@
-import { BarElement, CategoryScale, Chart as ChartJS, Legend,LinearScale, Title, Tooltip } from "chart.js";
-import { useEffect, useState } from "react";
-import { Bar } from "react-chartjs-2";
-import { toast } from "react-hot-toast";
-import { FaCalendarAlt,FaChevronLeft, FaChevronRight, FaSync } from "react-icons/fa";
+import {
+  BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  Title,
+  Tooltip,
+} from 'chart.js';
+import { useEffect, useState } from 'react';
+import { Bar } from 'react-chartjs-2';
+import { toast } from 'react-hot-toast';
+import { FaCalendarAlt, FaChevronLeft, FaChevronRight, FaSync } from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -33,7 +41,7 @@ const WeeklyPaymentGraph = () => {
   }
 
   const formatDate = (date) => {
-    return date.toLocaleDateString("en-GB").replace(/\//g, "-"); // DD-MM-YY
+    return date.toLocaleDateString('en-GB').replace(/\//g, '-'); // DD-MM-YY
   };
 
   const getWeekNumberInYear = (date) => {
@@ -51,20 +59,24 @@ const WeeklyPaymentGraph = () => {
     setLoading(true);
     try {
       const url = `${BASE_URL}/payments/by-date?startDate=${formatDate(currentWeek.start)}&endDate=${formatDate(currentWeek.end)}`;
-      const res = await fetch(url, { credentials: "include" });
+      const res = await fetch(url, { credentials: 'include' });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Failed to fetch weekly payments");
+      if (!res.ok) throw new Error(data.message || 'Failed to fetch weekly payments');
 
-      const days = Array(7).fill(0).map((_, i) => {
-        const date = new Date(currentWeek.start);
-        date.setDate(date.getDate() + i);
-        return date.toLocaleDateString("en-US", { weekday: "short", day: "numeric" });
-      });
+      const days = Array(7)
+        .fill(0)
+        .map((_, i) => {
+          const date = new Date(currentWeek.start);
+          date.setDate(date.getDate() + i);
+          return date.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' });
+        });
 
       // Aggregate amounts by day
       const amounts = days.map((day) => {
-        const dailyPayments = data.data.filter((p) =>
-          new Date(p.paidAt).toLocaleDateString("en-US", { weekday: "short", day: "numeric" }) === day
+        const dailyPayments = data.data.filter(
+          (p) =>
+            new Date(p.paidAt).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }) ===
+            day
         );
         return dailyPayments.reduce((sum, p) => sum + p.amount, 0);
       });
@@ -73,14 +85,14 @@ const WeeklyPaymentGraph = () => {
         labels: days,
         datasets: [
           {
-            label: "Total Amount ($)",
+            label: 'Total Amount ($)',
             data: amounts,
-            backgroundColor: "rgba(59, 130, 246, 0.7)", // Softer blue
-            borderColor: "rgba(37, 99, 235, 1)",
+            backgroundColor: 'rgba(59, 130, 246, 0.7)', // Softer blue
+            borderColor: 'rgba(37, 99, 235, 1)',
             borderWidth: 2,
             borderRadius: 8,
-            hoverBackgroundColor: "rgba(59, 130, 246, 0.9)",
-            hoverBorderColor: "rgba(37, 99, 235, 1)",
+            hoverBackgroundColor: 'rgba(59, 130, 246, 0.9)',
+            hoverBorderColor: 'rgba(37, 99, 235, 1)',
             tension: 0.2,
           },
         ],
@@ -88,7 +100,7 @@ const WeeklyPaymentGraph = () => {
 
       setTotalAmount(data.totalAmount || 0);
     } catch (err) {
-      toast.error(err.message || "Failed to load weekly payments");
+      toast.error(err.message || 'Failed to load weekly payments');
     } finally {
       setLoading(false);
     }
@@ -96,7 +108,7 @@ const WeeklyPaymentGraph = () => {
 
   const handleWeekChange = (direction) => {
     const newStart = new Date(currentWeek.start);
-    newStart.setDate(newStart.getDate() + (direction === "prev" ? -7 : 7));
+    newStart.setDate(newStart.getDate() + (direction === 'prev' ? -7 : 7));
     setCurrentWeek({
       start: getWeekStartDate(newStart),
       end: getWeekEndDate(newStart),
@@ -108,27 +120,27 @@ const WeeklyPaymentGraph = () => {
     maintainAspectRatio: false,
     animation: {
       duration: 1500,
-      easing: "easeOutBounce",
+      easing: 'easeOutBounce',
     },
     plugins: {
       legend: {
-        position: "top",
+        position: 'top',
         labels: {
-          font: { size: 14, weight: "bold" },
-          color: "#374151", // gray-700
+          font: { size: 14, weight: 'bold' },
+          color: '#374151', // gray-700
           padding: 20,
         },
       },
       title: {
         display: true,
-        text: "Weekly Payment Trends",
-        font: { size: 20, weight: "bold" },
-        color: "#111827", // gray-900
+        text: 'Weekly Payment Trends',
+        font: { size: 20, weight: 'bold' },
+        color: '#111827', // gray-900
         padding: { top: 10, bottom: 20 },
       },
       tooltip: {
-        backgroundColor: "rgba(17, 24, 39, 0.9)", // gray-900
-        titleFont: { size: 14, weight: "bold" },
+        backgroundColor: 'rgba(17, 24, 39, 0.9)', // gray-900
+        titleFont: { size: 14, weight: 'bold' },
         bodyFont: { size: 12 },
         padding: 10,
         cornerRadius: 6,
@@ -142,30 +154,30 @@ const WeeklyPaymentGraph = () => {
         beginAtZero: true,
         title: {
           display: true,
-          text: "Amount ($)",
-          font: { size: 14, weight: "bold" },
-          color: "#374151", // gray-700
+          text: 'Amount ($)',
+          font: { size: 14, weight: 'bold' },
+          color: '#374151', // gray-700
         },
         grid: {
-          color: "rgba(59, 130, 246, 0.1)", // Softer grid lines
+          color: 'rgba(59, 130, 246, 0.1)', // Softer grid lines
           lineWidth: 1,
         },
         ticks: {
           font: { size: 12 },
-          color: "#4b5563", // gray-600
+          color: '#4b5563', // gray-600
           callback: (value) => `$${value.toLocaleString()}`,
         },
       },
       x: {
         grid: { display: false },
         ticks: {
-          font: { size: 12, weight: "500" },
-          color: "#4b5563", // gray-600
+          font: { size: 12, weight: '500' },
+          color: '#4b5563', // gray-600
         },
       },
     },
     hover: {
-      mode: "nearest",
+      mode: 'nearest',
       intersect: true,
       animationDuration: 400,
     },
@@ -191,14 +203,14 @@ const WeeklyPaymentGraph = () => {
       <div className="p-6">
         <div className="flex justify-end mb-6 space-x-3">
           <button
-            onClick={() => handleWeekChange("prev")}
+            onClick={() => handleWeekChange('prev')}
             className="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all duration-300 group shadow-md hover:shadow-lg"
           >
             <FaChevronLeft className="mr-2 group-hover:-translate-x-1 transition-transform" />
             Previous
           </button>
           <button
-            onClick={() => handleWeekChange("next")}
+            onClick={() => handleWeekChange('next')}
             className="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all duration-300 group shadow-md hover:shadow-lg"
           >
             Next

@@ -1,39 +1,39 @@
 /* eslint-disable react/prop-types */
-import { useEffect,useState } from "react";
-import { FaCheckCircle, FaExclamationTriangle,FaSpinner, FaTimes, FaUserMd } from "react-icons/fa";
+import { useEffect, useState } from 'react';
+import { FaCheckCircle, FaExclamationTriangle, FaSpinner, FaTimes, FaUserMd } from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../../config";
+import { BASE_URL } from '../../../../../config';
 
 // eslint-disable-next-line no-unused-vars
 const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
   const [doctors, setDoctors] = useState([]);
-  const [selectedDoctor, setSelectedDoctor] = useState("");
+  const [selectedDoctor, setSelectedDoctor] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     const fetchDoctors = async () => {
       setLoading(true);
       try {
         const response = await fetch(`${BASE_URL}/doctors`, {
-          credentials: "include",
+          credentials: 'include',
         });
 
         if (!response.ok) {
-          throw new Error("Failed to fetch doctors");
+          throw new Error('Failed to fetch doctors');
         }
 
         const data = await response.json();
         if (data.success) {
           setDoctors(data.data || []);
         } else {
-          throw new Error(data.message || "Failed to fetch doctors");
+          throw new Error(data.message || 'Failed to fetch doctors');
         }
       } catch (err) {
-        setError(err.message || "Error loading doctors. Please try again later.");
+        setError(err.message || 'Error loading doctors. Please try again later.');
       } finally {
         setLoading(false);
       }
@@ -46,12 +46,12 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
     e.preventDefault();
 
     if (!selectedDoctor) {
-      setError("Please select a doctor");
+      setError('Please select a doctor');
       return;
     }
 
     if (!visitId) {
-      setError("No visit record found to assign doctor. Please create a visit first.");
+      setError('No visit record found to assign doctor. Please create a visit first.');
       return;
     }
 
@@ -62,33 +62,32 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
       const response = await fetch(
         `${BASE_URL}/patients/assign?doctorId=${selectedDoctor}&visitId=${visitId}`,
         {
-          method: "PATCH",
-          credentials: "include",
+          method: 'PATCH',
+          credentials: 'include',
         }
       );
 
       if (!response.ok) {
-        throw new Error("Failed to assign doctor");
+        throw new Error('Failed to assign doctor');
       }
 
       const data = await response.json();
       if (data.success) {
         setSuccess(true);
-        if (typeof onSuccess === "function") {
+        if (typeof onSuccess === 'function') {
           onSuccess(selectedDoctor);
         }
         setTimeout(() => {
           onClose();
         }, 1500);
-         if (data.success) {
+        if (data.success) {
           window.location.reload();
         }
-       
       } else {
-        throw new Error(data.message || "Failed to assign doctor");
+        throw new Error(data.message || 'Failed to assign doctor');
       }
     } catch (err) {
-      setError(err.message || "Error assigning doctor. Please try again later.");
+      setError(err.message || 'Error assigning doctor. Please try again later.');
     } finally {
       setSubmitting(false);
     }
@@ -178,7 +177,9 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                           <div
                             key={doctor._id}
                             className={`p-2 sm:p-3 border-b last:border-b-0 cursor-pointer hover:bg-gray-50 transition-colors ${
-                              selectedDoctor === doctor._id ? "bg-primaryColor/10 border-primaryColor" : ""
+                              selectedDoctor === doctor._id
+                                ? 'bg-primaryColor/10 border-primaryColor'
+                                : ''
                             }`}
                             onClick={() => setSelectedDoctor(doctor._id)}
                           >
@@ -205,14 +206,20 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                   {/* Selected doctor card */}
                   {selectedDoctorObject && (
                     <div className="mt-3 sm:mt-4 p-2 sm:p-3 bg-primaryColor/5 border border-primaryColor/20 rounded-md">
-                      <p className="text-xs sm:text-sm font-medium text-gray-700">Selected Doctor:</p>
+                      <p className="text-xs sm:text-sm font-medium text-gray-700">
+                        Selected Doctor:
+                      </p>
                       <div className="flex items-center mt-1">
                         <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primaryColor text-white flex items-center justify-center mr-2">
                           <FaUserMd className="h-3 w-3 sm:h-4 sm:w-4" />
                         </div>
                         <div>
-                          <p className="font-medium text-xs sm:text-sm">Dr. {selectedDoctorObject.name}</p>
-                          <p className="text-xs text-gray-500">{selectedDoctorObject.specialization}</p>
+                          <p className="font-medium text-xs sm:text-sm">
+                            Dr. {selectedDoctorObject.name}
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            {selectedDoctorObject.specialization}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -233,8 +240,8 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                   disabled={loading || submitting || !selectedDoctor}
                   className={`px-3 py-1.5 sm:px-4 sm:py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-xs sm:text-sm flex items-center justify-center min-w-20 sm:min-w-24 transition-colors ${
                     !selectedDoctor || loading || submitting
-                      ? "opacity-70 cursor-not-allowed"
-                      : "shadow-sm hover:shadow"
+                      ? 'opacity-70 cursor-not-allowed'
+                      : 'shadow-sm hover:shadow'
                   }`}
                 >
                   {submitting ? (
@@ -243,7 +250,7 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                       Assigning...
                     </>
                   ) : (
-                    "Assign Doctor"
+                    'Assign Doctor'
                   )}
                 </button>
               </div>

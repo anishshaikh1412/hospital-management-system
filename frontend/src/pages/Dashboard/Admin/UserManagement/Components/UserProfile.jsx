@@ -1,9 +1,19 @@
-import { useEffect,useState } from "react";
-import { toast } from "react-hot-toast";
-import { FaCalendarAlt, FaCheck, FaEnvelope, FaIdCard, FaMapMarkerAlt, FaPhone, FaSync, FaTimes, FaTrash} from "react-icons/fa";
-import { useParams } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import {
+  FaCalendarAlt,
+  FaCheck,
+  FaEnvelope,
+  FaIdCard,
+  FaMapMarkerAlt,
+  FaPhone,
+  FaSync,
+  FaTimes,
+  FaTrash,
+} from 'react-icons/fa';
+import { useParams } from 'react-router-dom';
 
-import { BASE_URL } from "../../../../../config";
+import { BASE_URL } from '../../../../../config';
 
 const UserProfile = () => {
   const { id } = useParams();
@@ -13,33 +23,33 @@ const UserProfile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
-  const notProvided = "Not provided";
+  const notProvided = 'Not provided';
   useEffect(() => {
     fetchUserData();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchUserData = async () => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/admin/user/${id}`, {
-        method: "GET",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        method: 'GET',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error("Failed to fetch user data");
+      if (!response.ok) throw new Error('Failed to fetch user data');
 
       const data = await response.json();
       setUserData(data.user);
     } catch (error) {
-      toast.error("Error fetching user data");
-      console.error("Fetch Error:", error);
+      toast.error('Error fetching user data');
+      console.error('Fetch Error:', error);
     } finally {
       setLoading(false);
     }
   };
- 
+
   // Open modal for confirmation
   const openVerificationModal = () => {
     setIsModalOpen(true);
@@ -67,25 +77,24 @@ const UserProfile = () => {
   const handleUserDelete = async () => {
     await handleDelete();
   };
-  
 
-   const handleDelete = async () => {
+  const handleDelete = async () => {
     if (!userData) return;
 
     try {
       const response = await fetch(`${BASE_URL}/admin/user/${id}`, {
-        method: "DELETE",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        method: 'DELETE',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error("Failed to delete user");
+      if (!response.ok) throw new Error('Failed to delete user');
 
-      toast.success("User deleted successfully!");
+      toast.success('User deleted successfully!');
       window.history.back();
     } catch (error) {
-      toast.error("Error deleting user");
-      console.error("Delete Error:", error);
+      toast.error('Error deleting user');
+      console.error('Delete Error:', error);
     }
   };
 
@@ -95,27 +104,26 @@ const UserProfile = () => {
     setUpdateLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/admin/user/${id}/verify`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error("Failed to update verification status");
+      if (!response.ok) throw new Error('Failed to update verification status');
 
       const data = await response.json();
 
       // Update local state with the new verification status
-      setUserData(prev => ({
+      setUserData((prev) => ({
         ...prev,
-        isVerified: data.user.isVerified // Use API response for accuracy
+        isVerified: data.user.isVerified, // Use API response for accuracy
       }));
-      
-      toast.success(`User ${data.user.isVerified ? "verified" : "unverified"} successfully`);
-      setIsModalOpen(false);
 
+      toast.success(`User ${data.user.isVerified ? 'verified' : 'unverified'} successfully`);
+      setIsModalOpen(false);
     } catch (error) {
-      toast.error("Error updating verification status");
-      console.error("Update Error:", error);
+      toast.error('Error updating verification status');
+      console.error('Update Error:', error);
     } finally {
       setUpdateLoading(false);
     }
@@ -123,14 +131,16 @@ const UserProfile = () => {
 
   const getRoleBadge = (role) => {
     const roleColors = {
-      admin: "bg-red-100 text-red-800 border border-red-200",
-      doctor: "bg-blue-100 text-blue-800 border border-blue-200",
-      receptionist: "bg-green-100 text-green-800 border border-green-200",
-      pharmacist: "bg-yellow-100 text-yellow-800 border border-yellow-200",
-      labtechnician: "bg-purple-100 text-purple-800 border border-purple-200",
+      admin: 'bg-red-100 text-red-800 border border-red-200',
+      doctor: 'bg-blue-100 text-blue-800 border border-blue-200',
+      receptionist: 'bg-green-100 text-green-800 border border-green-200',
+      pharmacist: 'bg-yellow-100 text-yellow-800 border border-yellow-200',
+      labtechnician: 'bg-purple-100 text-purple-800 border border-purple-200',
     };
     return (
-      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${roleColors[role] || "bg-gray-100 text-gray-700 border border-gray-200"}`}>
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-semibold ${roleColors[role] || 'bg-gray-100 text-gray-700 border border-gray-200'}`}
+      >
         {role.charAt(0).toUpperCase() + role.slice(1)}
       </span>
     );
@@ -167,11 +177,22 @@ const UserProfile = () => {
     return (
       <div className="bg-white rounded-xl shadow-lg overflow-hidden p-8">
         <div className="flex flex-col items-center justify-center min-h-64">
-          <svg className="w-16 h-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          <svg
+            className="w-16 h-16 text-gray-300"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+            ></path>
           </svg>
           <p className="mt-4 text-gray-500">User not found</p>
-          <button 
+          <button
             className="mt-4 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100"
             onClick={() => window.history.back()}
           >
@@ -194,8 +215,8 @@ const UserProfile = () => {
               onClick={() => window.history.back()}
             >
               Go Back
-            </button>          
-           </div>  
+            </button>
+          </div>
         </div>
       </div>
 
@@ -220,8 +241,8 @@ const UserProfile = () => {
                 <button
                   className={`px-4 py-2 rounded-lg flex items-center space-x-2 ${
                     userData.isVerified
-                      ? "bg-red-600 text-white hover:bg-red-500"
-                      : "bg-green-600 text-white hover:bg-green-500"
+                      ? 'bg-red-600 text-white hover:bg-red-500'
+                      : 'bg-green-600 text-white hover:bg-green-500'
                   }`}
                   onClick={openVerificationModal}
                   disabled={updateLoading}
@@ -233,14 +254,14 @@ const UserProfile = () => {
                   ) : (
                     <FaCheck className="mr-2" />
                   )}
-                  <span>{userData.isVerified ? "Unverify User" : "Verify User"}</span>
+                  <span>{userData.isVerified ? 'Unverify User' : 'Verify User'}</span>
                 </button>
               </div>
               <div className="mt-4 md:mt-0">
-                 <button
+                <button
                   className="bg-red-600 bg-opacity-100 text-white px-4 py-2 rounded-lg hover:bg-opacity-80 transition duration-200 flex items-center space-x-2"
                   onClick={openDeleteModal}
-                 >
+                >
                   <FaTrash />
                   <span>Delete User</span>
                 </button>
@@ -255,12 +276,15 @@ const UserProfile = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg p-6 max-w-md w-full mx-4">
             <h2 className="text-lg font-semibold mb-4">
-              {userData.isVerified ? "Unverify User" : "Verify User"}
+              {userData.isVerified ? 'Unverify User' : 'Verify User'}
             </h2>
             <p className="mb-4">
-              Are you sure you want to {userData.isVerified ? "unverify" : "verify"} this user?
+              Are you sure you want to {userData.isVerified ? 'unverify' : 'verify'} this user?
               <p className="text-sm text-gray-500 mt-2">
-                This action will {userData.isVerified ? "unverify and prevent them from accessing the system " : "verify and allow them to access the system"}
+                This action will{' '}
+                {userData.isVerified
+                  ? 'unverify and prevent them from accessing the system '
+                  : 'verify and allow them to access the system'}
               </p>
             </p>
             <div className="flex justify-end gap-3">
@@ -272,17 +296,19 @@ const UserProfile = () => {
               </button>
               <button
                 className={`px-4 py-2 rounded-lg text-white ${
-                  userData.isVerified 
-                    ? "bg-red-600 hover:bg-red-500" 
-                    : "bg-green-600 hover:bg-green-500"
+                  userData.isVerified
+                    ? 'bg-red-600 hover:bg-red-500'
+                    : 'bg-green-600 hover:bg-green-500'
                 }`}
                 onClick={verifyUser}
                 disabled={updateLoading}
               >
                 {updateLoading ? (
                   <FaSync className="animate-spin mx-auto" />
+                ) : userData.isVerified ? (
+                  'Unverify'
                 ) : (
-                  userData.isVerified ? "Unverify" : "Verify"
+                  'Verify'
                 )}
               </button>
             </div>
@@ -350,7 +376,11 @@ const UserProfile = () => {
                 <FaIdCard className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Gender</p>
-                  <p className="text-gray-700">{userData.gender ? userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1) : notProvided}</p>
+                  <p className="text-gray-700">
+                    {userData.gender
+                      ? userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1)
+                      : notProvided}
+                  </p>
                 </div>
               </div>
             </div>
@@ -393,30 +423,28 @@ const UserProfile = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Professional Information */}
-          {userData.role === "doctor" && (
+          {userData.role === 'doctor' && (
             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden md:col-span-2">
               <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
                 <h3 className="text-lg font-semibold text-gray-700">Professional Information</h3>
               </div>
-              <div className="p-4 space-y-4">
-                {/* Content remains the same */}
-              </div>
+              <div className="p-4 space-y-4">{/* Content remains the same */}</div>
             </div>
           )}
-          
+
           {/* Bio */}
           <div className="bg-white rounded-xl border border-gray-200 overflow-hidden md:col-span-2">
             <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
               <h3 className="text-lg font-semibold text-gray-700">Bio</h3>
             </div>
             <div className="p-4">
-              <p className="text-gray-700">{userData.bio || "No bio information provided."}</p>
+              <p className="text-gray-700">{userData.bio || 'No bio information provided.'}</p>
             </div>
           </div>
         </div>
-      </div>      
+      </div>
     </div>
   );
 };

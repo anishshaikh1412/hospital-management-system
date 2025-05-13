@@ -1,10 +1,7 @@
-import { 
-  FaCog, 
-  FaLock, 
-  FaUserCog} from "react-icons/fa";
+import { FaCog, FaLock, FaUserCog } from 'react-icons/fa';
 
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader"
-import FeeManagement from "./Components/FeeManagement";
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import FeeManagement from './Components/FeeManagement';
 
 const SettingsCard = ({ icon: Icon, title, description, children }) => {
   return (
@@ -18,9 +15,7 @@ const SettingsCard = ({ icon: Icon, title, description, children }) => {
           <p className="text-sm text-gray-500">{description}</p>
         </div>
       </div>
-      <div className="p-6">
-        {children}
-      </div>
+      <div className="p-6">{children}</div>
     </div>
   );
 };
@@ -28,18 +23,17 @@ const SettingsCard = ({ icon: Icon, title, description, children }) => {
 const Settings = () => {
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-      <TabHeader 
-        title="Settings" 
-        description="Manage system settings and configurations" 
+      <TabHeader
+        title="Settings"
+        description="Manage system settings and configurations"
         icon={<FaCog className="text-white" />}
       />
-      
+
       <div className="p-6 space-y-6">
-         <FeeManagement />
-       
+        <FeeManagement />
 
         <div className="grid md:grid-cols-2 gap-6">
-          <SettingsCard 
+          <SettingsCard
             icon={FaUserCog}
             title="User Management"
             description="Configure user roles and permissions"
@@ -47,7 +41,7 @@ const Settings = () => {
             <p className="text-gray-500">Coming soon...</p>
           </SettingsCard>
 
-          <SettingsCard 
+          <SettingsCard
             icon={FaLock}
             title="Security Settings"
             description="Manage security and access controls"
@@ -58,6 +52,6 @@ const Settings = () => {
       </div>
     </div>
   );
-}
+};
 
 export default Settings;

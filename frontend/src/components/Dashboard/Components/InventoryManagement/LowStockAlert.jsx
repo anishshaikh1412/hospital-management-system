@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const LowStockAlert = () => {
   const [items, setItems] = useState([]);
@@ -19,20 +19,20 @@ const LowStockAlert = () => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/inventory/low-stock?threshold=${threshold}`, {
-        credentials: "include",
+        credentials: 'include',
       });
       const data = await response.json();
       if (data.success) {
         setItems(data.data || []);
         setCount(data.count || 0);
       } else {
-        throw new Error("Failed to fetch low stock items");
+        throw new Error('Failed to fetch low stock items');
       }
     } catch (error) {
       setItems([]);
       setCount(0);
-      toast.error("Error fetching low stock items");
-      console.error("Low Stock Error:", error);
+      toast.error('Error fetching low stock items');
+      console.error('Low Stock Error:', error);
     } finally {
       setLoading(false);
     }
@@ -69,7 +69,7 @@ const LowStockAlert = () => {
             Low Stock Alerts
           </h3>
           <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-1 rounded-full">
-            {count} {count === 1 ? "item" : "items"}
+            {count} {count === 1 ? 'item' : 'items'}
           </span>
         </div>
         <div className="mt-4 flex items-center gap-3">
@@ -121,9 +121,7 @@ const LowStockAlert = () => {
               >
                 <div className="flex justify-between items-center">
                   <h4 className="text-lg font-semibold text-gray-800">{item.name}</h4>
-                  <span
-                    className="px-3 py-1 text-xs font-semibold rounded-full border bg-red-100 text-red-700 border-red-200"
-                  >
+                  <span className="px-3 py-1 text-xs font-semibold rounded-full border bg-red-100 text-red-700 border-red-200">
                     Stock: {item.stock}
                   </span>
                 </div>
@@ -132,7 +130,7 @@ const LowStockAlert = () => {
                     Type: <span className="font-medium">{item.type}</span>
                   </span>
                   <span className="bg-gray-50 px-2 py-1 rounded-md">
-                    Brand: <span className="font-medium">{item.brand || "N/A"}</span>
+                    Brand: <span className="font-medium">{item.brand || 'N/A'}</span>
                   </span>
                   <span className="bg-gray-50 px-2 py-1 rounded-md">
                     Unit: <span className="font-medium">{item.unit}</span>
@@ -141,10 +139,13 @@ const LowStockAlert = () => {
                     Price/Unit: <span className="font-medium">₹{item.pricePerUnit.toFixed(2)}</span>
                   </span>
                   <span className="bg-gray-50 px-2 py-1 rounded-md">
-                    Supplier: <span className="font-medium">{item.supplier || "N/A"}</span>
+                    Supplier: <span className="font-medium">{item.supplier || 'N/A'}</span>
                   </span>
                   <span className="bg-gray-50 px-2 py-1 rounded-md">
-                    Expiry: <span className="font-medium">{new Date(item.expiryDate).toLocaleDateString()}</span>
+                    Expiry:{' '}
+                    <span className="font-medium">
+                      {new Date(item.expiryDate).toLocaleDateString()}
+                    </span>
                   </span>
                 </div>
               </div>

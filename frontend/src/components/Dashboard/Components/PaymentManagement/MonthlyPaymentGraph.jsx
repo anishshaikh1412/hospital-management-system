@@ -1,33 +1,27 @@
-import { 
-  BarElement, 
-  CategoryScale, 
-  Chart as ChartJS, 
-  Legend, 
-  LinearScale, 
-  Title, 
-  Tooltip} from "chart.js";
-import { useEffect, useState } from "react";
-import { Bar } from "react-chartjs-2";
-import { toast } from "react-hot-toast";
-import { 
-  FaArrowLeft, 
+import {
+  BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  Title,
+  Tooltip,
+} from 'chart.js';
+import { useEffect, useState } from 'react';
+import { Bar } from 'react-chartjs-2';
+import { toast } from 'react-hot-toast';
+import {
+  FaArrowLeft,
   FaArrowRight,
-  FaCalendar, 
-  FaChartBar, 
-  FaMoneyBillWave, 
-  FaSpinner
-} from "react-icons/fa";
+  FaCalendar,
+  FaChartBar,
+  FaMoneyBillWave,
+  FaSpinner,
+} from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
-ChartJS.register(
-  CategoryScale, 
-  LinearScale, 
-  BarElement, 
-  Title, 
-  Tooltip, 
-  Legend
-);
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
 const MonthlyPaymentSummary = () => {
   const [summaryData, setSummaryData] = useState(null);
@@ -36,44 +30,44 @@ const MonthlyPaymentSummary = () => {
 
   useEffect(() => {
     fetchMonthlySummary();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year]);
 
   const fetchMonthlySummary = async () => {
     setLoading(true);
     try {
       const url = `${BASE_URL}/payments/by-year?year=${year}`;
-      const res = await fetch(url, { credentials: "include" });
+      const res = await fetch(url, { credentials: 'include' });
       const data = await res.json();
-      
-      if (!res.ok) throw new Error(data.message || "Failed to fetch monthly summary");
-      
+
+      if (!res.ok) throw new Error(data.message || 'Failed to fetch monthly summary');
+
       setSummaryData(data);
     } catch (err) {
-      toast.error(err.message || "Failed to load monthly summary");
+      toast.error(err.message || 'Failed to load monthly summary');
     } finally {
       setLoading(false);
     }
   };
 
   const handleYearChange = (direction) => {
-    setYear(prevYear => prevYear + (direction === "prev" ? -1 : 1));
+    setYear((prevYear) => prevYear + (direction === 'prev' ? -1 : 1));
   };
 
   // Prepare chart data
   const chartData = {
-    labels: summaryData?.data?.map(item => item.month) || [],
+    labels: summaryData?.data?.map((item) => item.month) || [],
     datasets: [
       {
-        label: "Total Amount ($)",
-        data: summaryData?.data?.map(item => item.totalAmount) || [],
-        backgroundColor: "rgba(37, 99, 235, 0.7)",
-        borderColor: "rgba(37, 99, 235, 1)",
+        label: 'Total Amount ($)',
+        data: summaryData?.data?.map((item) => item.totalAmount) || [],
+        backgroundColor: 'rgba(37, 99, 235, 0.7)',
+        borderColor: 'rgba(37, 99, 235, 1)',
         borderWidth: 1,
         borderRadius: 5,
-        hoverBackgroundColor: "rgba(37, 99, 235, 0.9)",
-      }
-    ]
+        hoverBackgroundColor: 'rgba(37, 99, 235, 0.9)',
+      },
+    ],
   };
 
   const options = {
@@ -81,49 +75,49 @@ const MonthlyPaymentSummary = () => {
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: "top",
+        position: 'top',
         labels: {
-          color: "#374151",
-          font: { weight: 'bold' }
-        }
+          color: '#374151',
+          font: { weight: 'bold' },
+        },
       },
       title: {
         display: true,
         text: `Payment Summary - ${year}`,
-        color: "#1F2937",
+        color: '#1F2937',
         font: {
           size: 16,
-          weight: 'bold'
-        }
-      }
+          weight: 'bold',
+        },
+      },
     },
     scales: {
       y: {
         beginAtZero: true,
         title: {
           display: true,
-          text: "Total Amount ($)",
-          color: "#4B5563",
-          font: { weight: 'bold' }
+          text: 'Total Amount ($)',
+          color: '#4B5563',
+          font: { weight: 'bold' },
         },
         ticks: {
-          color: "#6B7280",
-          font: { weight: 'bold' }
+          color: '#6B7280',
+          font: { weight: 'bold' },
         },
         grid: {
-          color: "rgba(55, 65, 81, 0.1)",
-        }
+          color: 'rgba(55, 65, 81, 0.1)',
+        },
       },
       x: {
         ticks: {
-          color: "#6B7280",
-          font: { weight: 'bold' }
+          color: '#6B7280',
+          font: { weight: 'bold' },
         },
         grid: {
-          display: false
-        }
-      }
-    }
+          display: false,
+        },
+      },
+    },
   };
 
   // Calculate total statistics
@@ -144,14 +138,14 @@ const MonthlyPaymentSummary = () => {
         </div>
         <div className="flex space-x-2">
           <button
-            onClick={() => handleYearChange("prev")}
+            onClick={() => handleYearChange('prev')}
             className="p-2 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition-colors"
             aria-label="Previous Year"
           >
             <FaArrowLeft className="w-5 h-5" />
           </button>
           <button
-            onClick={() => handleYearChange("next")}
+            onClick={() => handleYearChange('next')}
             className="p-2 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition-colors"
             aria-label="Next Year"
           >

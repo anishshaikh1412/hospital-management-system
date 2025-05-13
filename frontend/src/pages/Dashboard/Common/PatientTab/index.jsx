@@ -1,12 +1,12 @@
-import { useContext, useState } from "react";
-import { FaUserCheck } from "react-icons/fa";
+import { useContext, useState } from 'react';
+import { FaUserCheck } from 'react-icons/fa';
 
-import AddPatient from "../../../../components/Dashboard/Components/PatientManagement/AddPatient";
-import PatientList from "../../../../components/Dashboard/Components/PatientManagement/PatientList";
-import StatsByDate from "../../../../components/Dashboard/Components/PatientManagement/StatsByDate";
-import StatsByMonth from "../../../../components/Dashboard/Components/PatientManagement/StatsByMonth";
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
-import { authContext } from "../../../../context/AuthContext";
+import AddPatient from '../../../../components/Dashboard/Components/PatientManagement/AddPatient';
+import PatientList from '../../../../components/Dashboard/Components/PatientManagement/PatientList';
+import StatsByDate from '../../../../components/Dashboard/Components/PatientManagement/StatsByDate';
+import StatsByMonth from '../../../../components/Dashboard/Components/PatientManagement/StatsByMonth';
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import { authContext } from '../../../../context/AuthContext';
 
 const PatientTab = () => {
   const { role } = useContext(authContext);
@@ -19,20 +19,19 @@ const PatientTab = () => {
         subtitle="Manage Patients and their medical records."
         icon={<FaUserCheck />}
       />
-      {role === "receptionist" && (
+      {role === 'receptionist' && (
         <div className="p-2 space-y-4">
-           <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
+          <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
         </div>
       )}
       <PatientList refresh={refresh} />
 
-      {role === "admin" && (
-        <div className="p-4 space-y-4" >
+      {role === 'admin' && (
+        <div className="p-4 space-y-4">
           <StatsByMonth />
           <StatsByDate />
         </div>
       )}
-
     </div>
   );
 };

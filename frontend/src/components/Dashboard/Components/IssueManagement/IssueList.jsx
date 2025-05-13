@@ -1,36 +1,36 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 // eslint-disable-next-line no-unused-vars
 
 const priorityColors = {
-  Low: "bg-green-100 text-green-700 border-green-200",
-  Medium: "bg-yellow-100 text-yellow-700 border-yellow-200",
-  High: "bg-orange-100 text-orange-700 border-orange-200",
-  Critical: "bg-red-100 text-red-700 border-red-200",
+  Low: 'bg-green-100 text-green-700 border-green-200',
+  Medium: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+  High: 'bg-orange-100 text-orange-700 border-orange-200',
+  Critical: 'bg-red-100 text-red-700 border-red-200',
 };
 
 const statusColors = {
-  Open: "bg-blue-100 text-blue-700 border-blue-200",  
-  Resolved: "bg-green-100 text-green-700 border-green-200",
+  Open: 'bg-blue-100 text-blue-700 border-blue-200',
+  Resolved: 'bg-green-100 text-green-700 border-green-200',
 };
 
 const IssueList = ({ refresh }) => {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filterPriority, setFilterPriority] = useState("");
-  const [filterCategory, setFilterCategory] = useState("");
-  const [filterStatus, setFilterStatus] = useState("");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [sortOrder, setSortOrder] = useState("desc");
+  const [filterPriority, setFilterPriority] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
+  const [filterStatus, setFilterStatus] = useState('');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [sortOrder, setSortOrder] = useState('desc');
   const [stats, setStats] = useState({});
 
   useEffect(() => {
     setLoading(true);
-    fetch(`${BASE_URL}/issues`, { credentials: "include" })
+    fetch(`${BASE_URL}/issues`, { credentials: 'include' })
       .then((res) => res.json())
       .then((data) => {
         setIssues(data.data || []);
@@ -44,50 +44,52 @@ const IssueList = ({ refresh }) => {
   }, [refresh]);
 
   // Get unique categories from issues
-  const categories = [...new Set(issues.map(issue => issue.category))].filter(Boolean);
+  const categories = [...new Set(issues.map((issue) => issue.category))].filter(Boolean);
 
   // Filter and sort issues
   const filteredIssues = issues
-    .filter(issue => {
+    .filter((issue) => {
       // eslint-disable-next-line no-unused-vars
-      const status = issue.isResolved ? "Resolved" : "Open";
+      const status = issue.isResolved ? 'Resolved' : 'Open';
       return (
-        (filterPriority === "" || issue.priority === filterPriority) &&
-        (filterCategory === "" || issue.category === filterCategory) &&
-        (filterStatus === "" || (filterStatus === "Resolved" && issue.isResolved) || (filterStatus === "Open" && !issue.isResolved)) &&
-        (searchTerm === "" || 
+        (filterPriority === '' || issue.priority === filterPriority) &&
+        (filterCategory === '' || issue.category === filterCategory) &&
+        (filterStatus === '' ||
+          (filterStatus === 'Resolved' && issue.isResolved) ||
+          (filterStatus === 'Open' && !issue.isResolved)) &&
+        (searchTerm === '' ||
           issue.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
           issue.description.toLowerCase().includes(searchTerm.toLowerCase()))
       );
     })
     .sort((a, b) => {
       // Handle different sort fields
-      if (sortBy === "priority") {
-        const priorityOrder = { "Critical": 0, "High": 1, "Medium": 2, "Low": 3 };
-        return sortOrder === "asc" 
+      if (sortBy === 'priority') {
+        const priorityOrder = { Critical: 0, High: 1, Medium: 2, Low: 3 };
+        return sortOrder === 'asc'
           ? priorityOrder[a.priority] - priorityOrder[b.priority]
           : priorityOrder[b.priority] - priorityOrder[a.priority];
       }
-      
-      if (sortBy === "title") {
-        return sortOrder === "asc"
+
+      if (sortBy === 'title') {
+        return sortOrder === 'asc'
           ? a.title.localeCompare(b.title)
           : b.title.localeCompare(a.title);
       }
-      
+
       // Default: sort by date
-      return sortOrder === "asc"
+      return sortOrder === 'asc'
         ? new Date(a.createdAt) - new Date(b.createdAt)
         : new Date(b.createdAt) - new Date(a.createdAt);
     });
 
   const clearFilters = () => {
-    setFilterPriority("");
-    setFilterCategory("");
-    setFilterStatus("");
-    setSearchTerm("");
-    setSortBy("createdAt");
-    setSortOrder("desc");
+    setFilterPriority('');
+    setFilterCategory('');
+    setFilterStatus('');
+    setSearchTerm('');
+    setSortBy('createdAt');
+    setSortOrder('desc');
   };
 
   return (
@@ -109,7 +111,6 @@ const IssueList = ({ refresh }) => {
               <p className="text-sm text-gray-500">Resolved Issues</p>
               <p className="text-2xl font-bold text-green-600">{stats.resolved || 0}</p>
             </div>
-           
           </div>
         </div>
       )}
@@ -118,8 +119,19 @@ const IssueList = ({ refresh }) => {
       <div className="p-5 bg-blue-50 border-b border-gray-200">
         <div className="flex justify-between items-center">
           <h3 className="text-lg font-bold text-gray-800 flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-primaryColor" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5 mr-2 text-primaryColor"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
             </svg>
             My Issues
           </h3>
@@ -132,21 +144,32 @@ const IssueList = ({ refresh }) => {
         <div className="mt-4 grid grid-cols-1 md:grid-cols-5 gap-3">
           <div>
             <div className="relative">
-              <input 
-                type="text" 
-                placeholder="Search issues..." 
+              <input
+                type="text"
+                placeholder="Search issues..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="w-full px-3 py-2 pl-9 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
               />
               <div className="absolute left-3 top-2.5 text-gray-400">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
                 </svg>
               </div>
             </div>
           </div>
-          
+
           <div>
             <select
               value={filterPriority}
@@ -154,12 +177,14 @@ const IssueList = ({ refresh }) => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
             >
               <option value="">All Priorities</option>
-              {Object.keys(priorityColors).map(priority => (
-                <option key={priority} value={priority}>{priority}</option>
+              {Object.keys(priorityColors).map((priority) => (
+                <option key={priority} value={priority}>
+                  {priority}
+                </option>
               ))}
             </select>
           </div>
-          
+
           <div>
             <select
               value={filterCategory}
@@ -167,12 +192,14 @@ const IssueList = ({ refresh }) => {
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
             >
               <option value="">All Categories</option>
-              {categories.map(category => (
-                <option key={category} value={category}>{category}</option>
+              {categories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
           </div>
-          
+
           <div>
             <select
               value={filterStatus}
@@ -184,7 +211,7 @@ const IssueList = ({ refresh }) => {
               <option value="Resolved">Resolved</option>
             </select>
           </div>
-          
+
           <div className="flex gap-1">
             <select
               value={`${sortBy}-${sortOrder}`}
@@ -207,8 +234,19 @@ const IssueList = ({ refresh }) => {
               className="px-3 py-2 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 transition-colors"
               title="Clear Filters"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-5 w-5 text-gray-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
           </div>
@@ -223,17 +261,28 @@ const IssueList = ({ refresh }) => {
           </div>
         ) : filteredIssues.length === 0 ? (
           <div className="bg-gray-50 rounded-lg p-8 text-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 mx-auto text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-12 w-12 mx-auto text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              />
             </svg>
             <p className="text-gray-600 mt-4 text-lg">No issues found</p>
             <p className="text-gray-500 text-sm mt-1">
-              {searchTerm || filterPriority || filterCategory || filterStatus ? 
-                "Try adjusting your filters or search criteria" : 
-                "Create your first issue to get started"}
+              {searchTerm || filterPriority || filterCategory || filterStatus
+                ? 'Try adjusting your filters or search criteria'
+                : 'Create your first issue to get started'}
             </p>
             {(searchTerm || filterPriority || filterCategory || filterStatus) && (
-              <button 
+              <button
                 onClick={clearFilters}
                 className="mt-4 px-4 py-2 bg-blue-100 text-blue-700 rounded-md hover:bg-blue-200 transition-colors"
               >
@@ -254,14 +303,16 @@ const IssueList = ({ refresh }) => {
                   <div className="flex space-x-2">
                     <span
                       className={`px-3 py-1 text-xs font-semibold rounded-full border ${
-                        statusColors[issue.isResolved ? "Resolved" : "Open"] || "bg-gray-100 text-gray-700 border-gray-200"
+                        statusColors[issue.isResolved ? 'Resolved' : 'Open'] ||
+                        'bg-gray-100 text-gray-700 border-gray-200'
                       }`}
                     >
-                      {issue.isResolved ? "Resolved" : "Open"}
+                      {issue.isResolved ? 'Resolved' : 'Open'}
                     </span>
                     <span
                       className={`px-3 py-1 text-xs font-semibold rounded-full border ${
-                        priorityColors[issue.priority] || "bg-gray-100 text-gray-700 border-gray-200"
+                        priorityColors[issue.priority] ||
+                        'bg-gray-100 text-gray-700 border-gray-200'
                       }`}
                     >
                       {issue.priority}
@@ -278,7 +329,10 @@ const IssueList = ({ refresh }) => {
                     Category: <span className="font-medium">{issue.category}</span>
                   </span>
                   <span className="bg-gray-50 px-2 py-1 rounded-md">
-                    Created: <span className="font-medium">{new Date(issue.createdAt).toLocaleDateString()}</span>
+                    Created:{' '}
+                    <span className="font-medium">
+                      {new Date(issue.createdAt).toLocaleDateString()}
+                    </span>
                   </span>
                   {issue.assignedTo && (
                     <span className="bg-gray-50 px-2 py-1 rounded-md">
@@ -287,7 +341,10 @@ const IssueList = ({ refresh }) => {
                   )}
                   {issue.isResolved && issue.resolvedAt && (
                     <span className="bg-gray-50 px-2 py-1 rounded-md">
-                      Resolved: <span className="font-medium">{new Date(issue.resolvedAt).toLocaleDateString()}</span>
+                      Resolved:{' '}
+                      <span className="font-medium">
+                        {new Date(issue.resolvedAt).toLocaleDateString()}
+                      </span>
                     </span>
                   )}
                 </div>

@@ -1,26 +1,26 @@
-import { useContext,useEffect, useRef } from "react";
-import { BiMenu } from "react-icons/bi";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useContext, useEffect, useRef } from 'react';
+import { BiMenu } from 'react-icons/bi';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 
-import logo from "../../assets/images/logo.png";
-import { authContext } from "../../context/AuthContext";
+import logo from '../../assets/images/logo.png';
+import { authContext } from '../../context/AuthContext';
 
 const navLinks = [
   {
-    path: "/home",
-    display: "Home",
+    path: '/home',
+    display: 'Home',
   },
   {
-    path: "/doctors",
-    display: "Find a doctor",
+    path: '/doctors',
+    display: 'Find a doctor',
   },
   {
-    path: "/services",
-    display: "Services",
+    path: '/services',
+    display: 'Services',
   },
   {
-    path: "/contact",
-    display: "Contact",
+    path: '/contact',
+    display: 'Contact',
   },
 ];
 
@@ -31,34 +31,30 @@ function Header() {
   const navigate = useNavigate();
 
   useEffect(() => {
-  const handleStickyHeader = () => {
-    if (headerRef.current) {
-      if (
-        document.body.scrollTop > 80 ||
-        document.documentElement.scrollTop > 80
-      ) {
-        headerRef.current.classList.add("sticky__header");
-      } else {
-        headerRef.current.classList.remove("sticky__header");
+    const handleStickyHeader = () => {
+      if (headerRef.current) {
+        if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
+          headerRef.current.classList.add('sticky__header');
+        } else {
+          headerRef.current.classList.remove('sticky__header');
+        }
       }
-    }
-  };
+    };
 
-  window.addEventListener("scroll", handleStickyHeader);
+    window.addEventListener('scroll', handleStickyHeader);
 
-  return () => {
-    window.removeEventListener("scroll", handleStickyHeader);
-  };
-}, []); // Empty dependency array ensures this runs only once on mount.
+    return () => {
+      window.removeEventListener('scroll', handleStickyHeader);
+    };
+  }, []); // Empty dependency array ensures this runs only once on mount.
 
-
-  const toggleMenu = () => menuRef.current.classList.toggle("show__menu");
+  const toggleMenu = () => menuRef.current.classList.toggle('show__menu');
 
   const handleScrollToTop = (path) => {
     navigate(path);
     window.scrollTo({
       top: 0,
-      behavior: "smooth", // Smooth scrolling
+      behavior: 'smooth', // Smooth scrolling
     });
   };
 
@@ -67,7 +63,7 @@ function Header() {
       <div className="container">
         <div className="flex items-center justify-between">
           {/* ----------- Logo ----------- */}
-          <div onClick={() => handleScrollToTop("/home")} className="cursor-pointer">
+          <div onClick={() => handleScrollToTop('/home')} className="cursor-pointer">
             <img src={logo} alt="logo" />
           </div>
 
@@ -76,16 +72,13 @@ function Header() {
             <ul className="menu flex items-center gap-[2.7rem]">
               {navLinks.map((link, index) => (
                 <li key={index}>
-                  <span
-                    onClick={() => handleScrollToTop(link.path)}
-                    className="cursor-pointer"
-                  >
+                  <span onClick={() => handleScrollToTop(link.path)} className="cursor-pointer">
                     <NavLink
                       to={link.path}
                       className={(navClass) =>
                         navClass.isActive
-                          ? "text-primaryColor text-[16px] leading-7 font-[600]"
-                          : "text-textColor text-[16px] leading-7 font-[500] hover:text-primaryColor"
+                          ? 'text-primaryColor text-[16px] leading-7 font-[600]'
+                          : 'text-textColor text-[16px] leading-7 font-[500] hover:text-primaryColor'
                       }
                     >
                       {link.display}
@@ -101,14 +94,14 @@ function Header() {
             {token && user ? (
               <div>
                 <Link
-                    to={`${
-                      role === "doctor"
-                        ? "/doctors/profile/me"
-                        : role === "admin"
-                        ? "/admin/dashboard" 
-                        : "users/profile/me"
-                    }`}
-                  >
+                  to={`${
+                    role === 'doctor'
+                      ? '/doctors/profile/me'
+                      : role === 'admin'
+                        ? '/admin/dashboard'
+                        : 'users/profile/me'
+                  }`}
+                >
                   <figure className="w-[35px] h-[35px] rounded-full cursor-pointer">
                     <img
                       src={user?.photo}

@@ -1,5 +1,5 @@
-import { useEffect,useState } from "react";
-import { toast } from "react-hot-toast";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
 import {
   FaBriefcase,
   FaBuilding,
@@ -15,35 +15,35 @@ import {
   FaUniversity,
   FaUserTie,
   FaVenusMars,
-} from "react-icons/fa";
-import HashLoader from "react-spinners/HashLoader";
+} from 'react-icons/fa';
+import HashLoader from 'react-spinners/HashLoader';
 
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
-import { BASE_URL } from "../../../../config";
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import { BASE_URL } from '../../../../config';
 
 const Profile = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [activeSection, setActiveSection] = useState("basic");
+  const [activeSection, setActiveSection] = useState('basic');
 
   useEffect(() => {
     const fetchProfile = async () => {
       try {
         const res = await fetch(`${BASE_URL}/users/me/full`, {
-          method: "GET",
-          credentials: "include",
+          method: 'GET',
+          credentials: 'include',
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
         });
 
-        if (!res.ok) throw new Error("Failed to fetch user profile");
+        if (!res.ok) throw new Error('Failed to fetch user profile');
 
         const data = await res.json();
         setUser(data.data);
         setLoading(false);
       } catch (err) {
-        toast.error(err.message || "Error fetching profile");
+        toast.error(err.message || 'Error fetching profile');
         setLoading(false);
       }
     };
@@ -53,21 +53,21 @@ const Profile = () => {
 
   // Default values for user data
   const mockUser = {
-    id: user?._id || "No Id",
-    name: user?.name || "No Name",
-    email: user?.email || "No Email",
-    phoneNumber: user?.phoneNumber || "No Phone Number",
-    role: user?.role || "No Role",
-    gender: user?.gender || "No Gender",
-    dob: user?.dob || "No Date of Birth",
-    address: user?.address || "No Address",
-    city: user?.city || "No City",
-    district: user?.district || "No District",
-    state: user?.state || "No State",
-    pinCode: user?.pinCode || "No Pincode",
-    specialization: user?.specialization || "No Specialization",
-    department: user?.department || "No Department",
-    bio: user?.bio || "No Bio",
+    id: user?._id || 'No Id',
+    name: user?.name || 'No Name',
+    email: user?.email || 'No Email',
+    phoneNumber: user?.phoneNumber || 'No Phone Number',
+    role: user?.role || 'No Role',
+    gender: user?.gender || 'No Gender',
+    dob: user?.dob || 'No Date of Birth',
+    address: user?.address || 'No Address',
+    city: user?.city || 'No City',
+    district: user?.district || 'No District',
+    state: user?.state || 'No State',
+    pinCode: user?.pinCode || 'No Pincode',
+    specialization: user?.specialization || 'No Specialization',
+    department: user?.department || 'No Department',
+    bio: user?.bio || 'No Bio',
     photo: user?.photo || null,
     education: user?.education || [],
     experience: user?.experience || [],
@@ -76,15 +76,19 @@ const Profile = () => {
   const combinedUser = user ? { ...mockUser, ...user } : mockUser;
 
   const sections = [
-    { id: "basic", label: "Basic Info", icon: <FaIdCard /> },
-    { id: "location", label: "Location", icon: <FaMapMarked /> },
-    { id: "education", label: "Education", icon: <FaGraduationCap /> },
-    { id: "experience", label: "Experience", icon: <FaBriefcase /> },
+    { id: 'basic', label: 'Basic Info', icon: <FaIdCard /> },
+    { id: 'location', label: 'Location', icon: <FaMapMarked /> },
+    { id: 'education', label: 'Education', icon: <FaGraduationCap /> },
+    { id: 'experience', label: 'Experience', icon: <FaBriefcase /> },
   ];
 
   return (
     <section className="pb-0 pt-0 bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen">
-      <TabHeader title="Profile Management" subtitle="Manage and maintain your profile" icon={<FaUserTie size={20} />} />
+      <TabHeader
+        title="Profile Management"
+        subtitle="Manage and maintain your profile"
+        icon={<FaUserTie size={20} />}
+      />
       <div className="max-w-[90%] sm:max-w-3xl md:max-w-6xl mx-auto px-2 sm:px-4 pt-6 sm:pt-10">
         {loading ? (
           <div className="flex justify-center py-12 sm:py-20">
@@ -107,7 +111,7 @@ const Profile = () => {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          combinedUser?.name?.charAt(0) || "U"
+                          combinedUser?.name?.charAt(0) || 'U'
                         )}
                       </div>
                     </div>
@@ -141,8 +145,8 @@ const Profile = () => {
                   onClick={() => setActiveSection(section.id)}
                   className={`flex-shrink-0 px-3 py-2 sm:px-5 sm:py-3 rounded-xl font-medium flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm transition-all ${
                     activeSection === section.id
-                      ? "bg-primaryColor text-white shadow-md"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? 'bg-primaryColor text-white shadow-md'
+                      : 'bg-white text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   <span>{section.icon}</span>
@@ -154,7 +158,7 @@ const Profile = () => {
             {/* Section Content */}
             <div className="bg-white rounded-3xl shadow-xl p-4 sm:p-6">
               {/* Basic Info Section */}
-              {activeSection === "basic" && (
+              {activeSection === 'basic' && (
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-gray-200">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center">
@@ -193,7 +197,9 @@ const Profile = () => {
                         <FaEnvelope className="text-lg sm:text-xl" />
                       </div>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">Email Address</h3>
+                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">
+                          Email Address
+                        </h3>
                         <p className="text-gray-800 font-medium break-all text-sm sm:text-base">
                           {combinedUser.email}
                         </p>
@@ -205,7 +211,9 @@ const Profile = () => {
                         <FaPhone className="text-lg sm:text-xl" />
                       </div>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">Phone Number</h3>
+                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">
+                          Phone Number
+                        </h3>
                         <p className="text-gray-800 font-medium text-sm sm:text-base">
                           {combinedUser.phoneNumber}
                         </p>
@@ -217,7 +225,9 @@ const Profile = () => {
                         <FaCalendarAlt className="text-lg sm:text-xl" />
                       </div>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">Date of Birth</h3>
+                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">
+                          Date of Birth
+                        </h3>
                         <p className="text-gray-800 font-medium text-sm sm:text-base">
                           {combinedUser.dob}
                         </p>
@@ -240,7 +250,7 @@ const Profile = () => {
               )}
 
               {/* Location Section */}
-              {activeSection === "location" && (
+              {activeSection === 'location' && (
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-gray-200">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center">
@@ -255,7 +265,9 @@ const Profile = () => {
                         <FaMapMarkerAlt className="text-lg sm:text-xl" />
                       </div>
                       <div>
-                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">Full Address</h3>
+                        <h3 className="text-xs sm:text-sm font-medium text-gray-500">
+                          Full Address
+                        </h3>
                         <p className="text-gray-800 font-medium text-sm sm:text-base">
                           {combinedUser.address}
                         </p>
@@ -314,7 +326,7 @@ const Profile = () => {
               )}
 
               {/* Education Section */}
-              {activeSection === "education" && (
+              {activeSection === 'education' && (
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-gray-200">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center">
@@ -379,7 +391,7 @@ const Profile = () => {
               )}
 
               {/* Experience Section */}
-              {activeSection === "experience" && (
+              {activeSection === 'experience' && (
                 <div className="space-y-4 sm:space-y-6">
                   <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-gray-200">
                     <h2 className="text-xl sm:text-2xl font-bold text-gray-800 flex items-center">
@@ -400,7 +412,7 @@ const Profile = () => {
                           >
                             <div className="md:w-40 sm:md:w-48 mb-3 sm:mb-4 md:mb-0 flex-shrink-0 flex flex-col items-center md:text-right">
                               <div className="text-xs sm:text-sm font-semibold text-gray-600">
-                                {exp.years || `${exp.startDate} - ${exp.endDate || "Present"}`}
+                                {exp.years || `${exp.startDate} - ${exp.endDate || 'Present'}`}
                               </div>
                               <div className="hidden md:block absolute w-2 h-2 sm:w-3 sm:h-3 bg-primaryColor rounded-full left-20 sm:left-24 transform -translate-x-1/2 mt-1 sm:mt-1.5"></div>
                             </div>
@@ -469,7 +481,8 @@ const Profile = () => {
                 Profile Not Found
               </h2>
               <p className="text-gray-600 max-w-sm sm:max-w-md mx-auto mb-4 sm:mb-6 text-sm sm:text-base">
-                We couldn't load your profile information. Please try refreshing the page or contact support if the issue persists.
+                We couldn't load your profile information. Please try refreshing the page or contact
+                support if the issue persists.
               </p>
               <button className="px-4 sm:px-6 py-2 sm:py-3 bg-primaryColor text-white font-medium rounded-xl shadow-md hover:bg-blue-700 transition-all text-sm sm:text-base">
                 Refresh Page

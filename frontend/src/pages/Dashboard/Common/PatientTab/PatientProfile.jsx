@@ -1,15 +1,14 @@
 /* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
-import { useContext, useEffect, useState } from "react";
-import { useNavigate,useParams } from "react-router-dom";
+import { useContext, useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
-import DiagnosisForm from "../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm";
-import AssignDoctorModal from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor";
-import PatientCard from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard";
-import VisitHistory from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory";
-import { BASE_URL } from "../../../../config";
-import {authContext} from "../../../../context/AuthContext";
-
+import DiagnosisForm from '../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm';
+import AssignDoctorModal from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor';
+import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
+import VisitHistory from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory';
+import { BASE_URL } from '../../../../config';
+import { authContext } from '../../../../context/AuthContext';
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
 const PatientProfile = () => {
@@ -22,18 +21,17 @@ const PatientProfile = () => {
   const [visitHistory, setVisitHistory] = useState([]);
   const [isAssignDoctorOpen, setIsAssignDoctorOpen] = useState(false);
   const [isDiagnosisFormOpen, setIsDiagnosisFormOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("patientDetails");
-
+  const [activeTab, setActiveTab] = useState('patientDetails');
 
   const fetchPatientDetails = async () => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/patients/details?id=${id}`, {
-        credentials: "include",
+        credentials: 'include',
       });
 
       if (!response.ok) {
-        throw new Error("Failed to fetch patient details");
+        throw new Error('Failed to fetch patient details');
       }
 
       const data = await response.json();
@@ -41,10 +39,10 @@ const PatientProfile = () => {
         setPatient(data.data.patient);
         setVisitHistory(data.data.visitHistory || []);
       } else {
-        throw new Error(data.message || "Failed to fetch patient details");
+        throw new Error(data.message || 'Failed to fetch patient details');
       }
     } catch (err) {
-      setError(err.message || "Error loading patient details. Please try again later.");
+      setError(err.message || 'Error loading patient details. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -54,23 +52,23 @@ const PatientProfile = () => {
     if (id) {
       fetchPatientDetails();
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const handleEditPatient = async (updatedPatient) => {
     try {
       setLoading(true);
       const response = await fetch(`${BASE_URL}/patients/update/${id}`, {
-        method: "PATCH",
+        method: 'PATCH',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
-        credentials: "include",
+        credentials: 'include',
         body: JSON.stringify(updatedPatient),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to update patient");
+        throw new Error('Failed to update patient');
       }
 
       const data = await response.json();
@@ -79,10 +77,10 @@ const PatientProfile = () => {
         setPatient(data.data || updatedPatient);
         return { success: true, data: data.data || updatedPatient };
       } else {
-        throw new Error(data.message || "Failed to update patient");
+        throw new Error(data.message || 'Failed to update patient');
       }
     } catch (error) {
-      console.error("Error updating patient:", error);
+      console.error('Error updating patient:', error);
       return { success: false, error: error.message };
     } finally {
       setLoading(false);
@@ -101,7 +99,7 @@ const PatientProfile = () => {
   return (
     <div className="space-y-4 sm:space-y-6 max-w-[90%] sm:max-w-7xl mx-auto px-2 sm:px-4">
       {/* Add Diagnosis Button */}
-      {patient && ( role === "doctor") && ( 
+      {patient && role === 'doctor' && (
         <div className="flex justify-end -mb-8 sm:-mb-20">
           <button
             onClick={() => setIsDiagnosisFormOpen(true)}
@@ -131,23 +129,26 @@ const PatientProfile = () => {
         <>
           {/* Tab Navigation */}
           <div className="border-b border-gray-200">
-            <nav className="-mb-px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6" aria-label="Tabs">
+            <nav
+              className="-mb-px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
+              aria-label="Tabs"
+            >
               <button
-                onClick={() => setActiveTab("patientDetails")}
+                onClick={() => setActiveTab('patientDetails')}
                 className={`${
-                  activeTab === "patientDetails"
-                    ? "border-primaryColor text-primaryColor"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  activeTab === 'patientDetails'
+                    ? 'border-primaryColor text-primaryColor'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 } whitespace-nowrap py-2 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm`}
               >
                 Patient Details
               </button>
               <button
-                onClick={() => setActiveTab("visitHistory")}
+                onClick={() => setActiveTab('visitHistory')}
                 className={`${
-                  activeTab === "visitHistory"
-                    ? "border-primaryColor text-primaryColor"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                  activeTab === 'visitHistory'
+                    ? 'border-primaryColor text-primaryColor'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
                 } whitespace-nowrap py-2 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm`}
               >
                 Visit History
@@ -157,14 +158,15 @@ const PatientProfile = () => {
 
           {/* Tab Content */}
           <div className="mt-3 sm:mt-6">
-            {activeTab === "patientDetails" && (
-              <PatientCard
-                patient={patient}
-                onUpdatePatient={handleEditPatient}                
-              />
+            {activeTab === 'patientDetails' && (
+              <PatientCard patient={patient} onUpdatePatient={handleEditPatient} />
             )}
-            {activeTab === "visitHistory" && (
-              <VisitHistory visitHistory={visitHistory} patientId={id} onAssignDoctor={handleAssignDoctor} />
+            {activeTab === 'visitHistory' && (
+              <VisitHistory
+                visitHistory={visitHistory}
+                patientId={id}
+                onAssignDoctor={handleAssignDoctor}
+              />
             )}
           </div>
         </>

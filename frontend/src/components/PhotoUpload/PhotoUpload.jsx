@@ -2,7 +2,13 @@
 import { FaCamera, FaCheck } from 'react-icons/fa';
 
 import Loading from '../Loader/Loading';
-const PhotoUpload = ({ photoUploading, previewURL, handleFileInputChange, uploadStatus, selectedFile }) => (
+const PhotoUpload = ({
+  photoUploading,
+  previewURL,
+  handleFileInputChange,
+  uploadStatus,
+  selectedFile,
+}) => (
   <div className="mb-5 flex items-center gap-3">
     {selectedFile && (
       <div className="relative group">
@@ -33,7 +39,7 @@ const PhotoUpload = ({ photoUploading, previewURL, handleFileInputChange, upload
         ) : (
           <>
             {uploadStatus === 'success' ? <FaCheck className="text-green-500" /> : <FaCamera />}
-            {selectedFile ? "Change Photo" : "Upload Photo"}
+            {selectedFile ? 'Change Photo' : 'Upload Photo'}
           </>
         )}
       </label>

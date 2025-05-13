@@ -1,12 +1,8 @@
-
 const AdminDashboard = () => {
-
   return (
-    <div className="min-h-screen flex bg-gray-100">     
+    <div className="min-h-screen flex bg-gray-100">
       {/* Main Content */}
-      <div className="flex-1 p-6">
-       
-      </div>
+      <div className="flex-1 p-6"></div>
     </div>
   );
 };

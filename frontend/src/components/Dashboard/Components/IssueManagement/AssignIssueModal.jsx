@@ -1,20 +1,20 @@
 /* eslint-disable react/prop-types */
-import { useState } from "react";
-import { toast } from "react-hot-toast";
+import { useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
-  const [assignedTo, setAssignedTo] = useState("");
-  const [assignedEmail, setAssignedEmail] = useState("");
-  const [assignedRole, setAssignedRole] = useState("");
+  const [assignedTo, setAssignedTo] = useState('');
+  const [assignedEmail, setAssignedEmail] = useState('');
+  const [assignedRole, setAssignedRole] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const roles = ["doctor", "receptionist", "pharmacist", "labtechnician", "admin"];
+  const roles = ['doctor', 'receptionist', 'pharmacist', 'labtechnician', 'admin'];
 
   const handleAssign = async () => {
     if (!assignedTo && !assignedEmail && !assignedRole) {
-      toast.error("Please enter at least one field (User ID, Email, or Role)");
+      toast.error('Please enter at least one field (User ID, Email, or Role)');
       return;
     }
 
@@ -22,13 +22,13 @@ const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
 
     try {
       const response = await fetch(`${BASE_URL}/issues/assign/${issueId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify({ assignedTo, assignedEmail, assignedRole }),
       });
 
-      if (!response.ok) throw new Error("Failed to assign issue");
+      if (!response.ok) throw new Error('Failed to assign issue');
 
       const result = await response.json();
       toast.success(result.message);
@@ -36,8 +36,8 @@ const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
       onIssueUpdated(); // Refresh parent component
       onClose(); // Close the modal
     } catch (error) {
-      toast.error("Error assigning issue");
-      console.error("Assign Error:", error);
+      toast.error('Error assigning issue');
+      console.error('Assign Error:', error);
     } finally {
       setLoading(false);
     }
@@ -94,7 +94,7 @@ const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
             disabled={loading}
             className="bg-primaryColor text-white px-4 py-2 rounded-lg hover:bg-primaryColor/90 transition"
           >
-            {loading ? "Assigning..." : "Assign"}
+            {loading ? 'Assigning...' : 'Assign'}
           </button>
           <button
             onClick={onClose}

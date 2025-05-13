@@ -1,19 +1,19 @@
-import { useEffect,useState } from "react";
-import { toast } from "react-hot-toast";
-import { FaChevronLeft, FaChevronRight,FaFilter, FaSearch, FaSort, FaSync } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaChevronLeft, FaChevronRight, FaFilter, FaSearch, FaSort, FaSync } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
-import { BASE_URL } from "../../../../../config";
+import { BASE_URL } from '../../../../../config';
 
 const UserTable = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [roleFilter, setRoleFilter] = useState('');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [order, setOrder] = useState("desc");
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [order, setOrder] = useState('desc');
   const [limit, setLimit] = useState(10);
   const [showFilters, setShowFilters] = useState(true);
 
@@ -34,38 +34,40 @@ const UserTable = () => {
       }).toString();
 
       const response = await fetch(`${BASE_URL}/admin/users?${queryParams}`, {
-        method: "GET",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        method: 'GET',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error("Failed to fetch users");
+      if (!response.ok) throw new Error('Failed to fetch users');
 
       const data = await response.json();
       setUsers(data.users);
       setTotalPages(data.totalPages);
     } catch (error) {
-      toast.error("Error fetching users");
-      console.error("Fetch Error:", error);
+      toast.error('Error fetching users');
+      console.error('Fetch Error:', error);
     }
     setLoading(false);
   };
-   
+
   const handleSort = (field) => {
     setSortBy(field);
-    setOrder(order === "asc" ? "desc" : "asc");
+    setOrder(order === 'asc' ? 'desc' : 'asc');
   };
 
   const getRoleBadge = (role) => {
     const roleColors = {
-      admin: "bg-red-100 text-red-800 border border-red-200",
-      doctor: "bg-blue-100 text-blue-800 border border-blue-200",
-      receptionist: "bg-green-100 text-green-800 border border-green-200",
-      pharmacist: "bg-yellow-100 text-yellow-800 border border-yellow-200",
-      labtechnician: "bg-purple-100 text-purple-800 border border-purple-200",
+      admin: 'bg-red-100 text-red-800 border border-red-200',
+      doctor: 'bg-blue-100 text-blue-800 border border-blue-200',
+      receptionist: 'bg-green-100 text-green-800 border border-green-200',
+      pharmacist: 'bg-yellow-100 text-yellow-800 border border-yellow-200',
+      labtechnician: 'bg-purple-100 text-purple-800 border border-purple-200',
     };
     return (
-      <span className={`px-3 py-1 rounded-full text-xs font-semibold ${roleColors[role] || "bg-gray-100 text-gray-700 border border-gray-200"}`}>
+      <span
+        className={`px-3 py-1 rounded-full text-xs font-semibold ${roleColors[role] || 'bg-gray-100 text-gray-700 border border-gray-200'}`}
+      >
         {role.charAt(0).toUpperCase() + role.slice(1)}
       </span>
     );
@@ -89,7 +91,7 @@ const UserTable = () => {
               className="bg-white bg-opacity-20 text-white px-3 py-2 rounded-lg hover:bg-opacity-30 transition duration-200 flex items-center space-x-2"
               onClick={fetchUsers}
             >
-              <FaSync className={loading ? "animate-spin" : ""} />
+              <FaSync className={loading ? 'animate-spin' : ''} />
               <span className="hidden md:inline">Refresh</span>
             </button>
           </div>
@@ -111,7 +113,9 @@ const UserTable = () => {
       </div>
 
       {/* Filters Panel */}
-      <div className={`bg-gray-50 border-b border-gray-200 transition-all duration-300 ${showFilters ? 'max-h-20 py-4' : 'max-h-0 py-0 overflow-hidden'}`}>
+      <div
+        className={`bg-gray-50 border-b border-gray-200 transition-all duration-300 ${showFilters ? 'max-h-20 py-4' : 'max-h-0 py-0 overflow-hidden'}`}
+      >
         <div className="px-6 flex flex-wrap items-center gap-4">
           <div className="flex items-center">
             <label className="text-sm font-medium text-gray-600 mr-2">Role:</label>
@@ -149,28 +153,33 @@ const UserTable = () => {
         <table className="w-full">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">#</th>
-              <th 
-                className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" 
-                onClick={() => handleSort("name")}
+              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                #
+              </th>
+              <th
+                className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+                onClick={() => handleSort('name')}
               >
                 <div className="flex items-center">
                   Name
                   <FaSort className="ml-1 text-gray-400" />
                 </div>
               </th>
-              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
-              <th 
-                className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer" 
-                onClick={() => handleSort("role")}
+              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Email
+              </th>
+              <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Phone
+              </th>
+              <th
+                className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer"
+                onClick={() => handleSort('role')}
               >
                 <div className="flex items-center">
                   Role
                   <FaSort className="ml-1 text-gray-400" />
                 </div>
-              </th>             
-              
+              </th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
@@ -190,15 +199,26 @@ const UserTable = () => {
               <tr>
                 <td colSpan="6" className="px-6 py-8 text-center text-gray-500">
                   <div className="flex flex-col items-center">
-                    <svg className="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    <svg
+                      className="w-12 h-12 text-gray-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+                      ></path>
                     </svg>
                     <p className="mt-2 text-sm">No users found</p>
-                    <button 
+                    <button
                       className="mt-3 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 text-sm"
                       onClick={() => {
-                        setSearchQuery("");
-                        setRoleFilter("");
+                        setSearchQuery('');
+                        setRoleFilter('');
                         fetchUsers();
                       }}
                     >
@@ -212,16 +232,20 @@ const UserTable = () => {
                 <tr key={user._id} className="hover:bg-gray-50 transition duration-150">
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{index + 1}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <Link to={`/admin/dashboard/user/${user._id}`} className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline">
+                    <Link
+                      to={`/admin/dashboard/user/${user._id}`}
+                      className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline"
+                    >
                       {user.name}
                     </Link>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-700">{user.email}</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{user.phoneNumber}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{getRoleBadge(user.role)}</td>                 
-                 
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                    {user.phoneNumber}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">{getRoleBadge(user.role)}</td>
                 </tr>
               ))
             )}
@@ -234,8 +258,13 @@ const UserTable = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center">
             <span className="text-sm text-gray-700">
-              Showing <span className="font-medium">{users.length > 0 ? (page - 1) * limit + 1 : 0}</span> to <span className="font-medium">{Math.min(page * limit, (totalPages - 1) * limit + users.length)}</span> of{" "}
-              <span className="font-medium">{totalPages * limit}</span> users
+              Showing{' '}
+              <span className="font-medium">{users.length > 0 ? (page - 1) * limit + 1 : 0}</span>{' '}
+              to{' '}
+              <span className="font-medium">
+                {Math.min(page * limit, (totalPages - 1) * limit + users.length)}
+              </span>{' '}
+              of <span className="font-medium">{totalPages * limit}</span> users
             </span>
           </div>
           <div className="flex items-center space-x-2">
@@ -254,9 +283,7 @@ const UserTable = () => {
                   <button
                     key={pageNum}
                     className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      pageNum === page
-                        ? 'bg-blue-600 text-white'
-                        : 'text-gray-700 hover:bg-gray-50'
+                      pageNum === page ? 'bg-blue-600 text-white' : 'text-gray-700 hover:bg-gray-50'
                     }`}
                     onClick={() => setPage(pageNum)}
                   >

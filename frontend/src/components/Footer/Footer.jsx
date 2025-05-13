@@ -1,86 +1,82 @@
 /*eslint-disable*/
-import { Link } from "react-router-dom";
-import logo from "../../assets/images/logo.png";
+import { Link } from 'react-router-dom';
+import logo from '../../assets/images/logo.png';
 import {
   RiLinkedinFill,
   RiYoutubeFill,
   RiGithubFill,
   RiInstagramFill,
   RiTwitterFill,
-} from "react-icons/ri";
-import React from "react";
+} from 'react-icons/ri';
+import React from 'react';
 
 const socialLinks = [
   {
-    path: "https://x.com/theonebranding",
-    icon: <RiTwitterFill className="group-hover:text-white w-4 h-5"/>,
+    path: 'https://x.com/theonebranding',
+    icon: <RiTwitterFill className="group-hover:text-white w-4 h-5" />,
   },
   {
-    path: "https://github.com/",
+    path: 'https://github.com/',
     icon: <RiGithubFill className="group-hover:text-white w-4 h-5" />,
   },
   {
-    path: "https://www.instagram.com/theonebranding/",
+    path: 'https://www.instagram.com/theonebranding/',
     icon: <RiInstagramFill className="group-hover:text-white w-4 h-5" />,
   },
   {
-    path: "https://www.linkedin.com/company/theonebranding/",
+    path: 'https://www.linkedin.com/company/theonebranding/',
     icon: <RiLinkedinFill className="group-hover:text-white w-4 h-5" />,
   },
 ];
 
 const quickLinks01 = [
   {
-    path: "/home",
-    display: "Home",
+    path: '/home',
+    display: 'Home',
   },
   {
-    path: "/",
-    display: "About Us",
+    path: '/',
+    display: 'About Us',
   },
   {
-    path: "/services",
-    display: "Services",
+    path: '/services',
+    display: 'Services',
   },
   {
-    path: "/",
-    display: "Blog",
+    path: '/',
+    display: 'Blog',
   },
 ];
 
 const quickLinks02 = [
   {
-    path: "/doctors",
-    display: "Find a Doctor",
-    
+    path: '/doctors',
+    display: 'Find a Doctor',
   },
   {
-    path: "/auth/login",
-    display: "Request an Appointment",
-       
+    path: '/auth/login',
+    display: 'Request an Appointment',
   },
   {
-    path: "/doctors",
-    display: "Find a Location",
+    path: '/doctors',
+    display: 'Find a Location',
   },
   {
-    path: "/doctors",
-    display: "Get a Opinion",
+    path: '/doctors',
+    display: 'Get a Opinion',
   },
 ];
 
 const quickLinks03 = [
-  
   {
-    path: "/contact",
-    display: "Contact Us",
+    path: '/contact',
+    display: 'Contact Us',
   },
 ];
 
 const year = new Date().getFullYear();
 
 function Footer() {
-  
   return (
     <footer className="pb-16 pt-10">
       <div className="container">
@@ -88,7 +84,7 @@ function Footer() {
           <div>
             <img src={logo} alt="logo image" />
             <p className="text-[16px] leading-7 font-[400] text-textColor mt-4">
-              Copyright &copy; {year} developed by{" "}
+              Copyright &copy; {year} developed by{' '}
               <a
                 href="https://theonebranding.com/"
                 className="text-blue-500 underline"
@@ -128,7 +124,7 @@ function Footer() {
                     onClick={() => {
                       window.scrollTo({
                         top: 0,
-                        behavior: "smooth",
+                        behavior: 'smooth',
                       });
                     }}
                     className="text-[16px] leading-7 font-[400] text-textColor"
@@ -153,8 +149,8 @@ function Footer() {
                     onClick={() => {
                       window.scrollTo({
                         top: 0,
-                        behavior: "smooth",
-                        });
+                        behavior: 'smooth',
+                      });
                     }}
                     className="text-[16px] leading-7 font-[400] text-textColor"
                   >
@@ -178,7 +174,7 @@ function Footer() {
                     onClick={() => {
                       window.scrollTo({
                         top: 0,
-                        behavior: "smooth",
+                        behavior: 'smooth',
                       });
                     }}
                     className="text-[16px] leading-7 font-[400] text-textColor"

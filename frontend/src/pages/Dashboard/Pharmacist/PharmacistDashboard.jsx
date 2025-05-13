@@ -1,4 +1,3 @@
-
 const PharmacistDashboard = () => (
   <div className="min-h-screen flex bg-gray-100">
     {/* Main Content */}

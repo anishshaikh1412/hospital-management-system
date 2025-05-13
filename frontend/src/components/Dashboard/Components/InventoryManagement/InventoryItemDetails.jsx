@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
   const [item, setItem] = useState(null);
@@ -10,8 +10,8 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
   const [editFormData, setEditFormData] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const itemTypes = ["Medical Supply", "Equipment", "Pharmaceutical", "Other"];
-  const brands = ["Generic", "Brand A", "Brand B", "Brand C"];
+  const itemTypes = ['Medical Supply', 'Equipment', 'Pharmaceutical', 'Other'];
+  const brands = ['Generic', 'Brand A', 'Brand B', 'Brand C'];
 
   useEffect(() => {
     fetchItemDetails();
@@ -21,13 +21,13 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
     setLoading(true);
     try {
       const response = await fetch(`${BASE_URL}/inventory/${itemId}`, {
-        credentials: "include",
+        credentials: 'include',
       });
       const data = await response.json();
       setItem(data.data);
       setEditFormData(data.data);
     } catch (error) {
-      toast.error("Error fetching item details");
+      toast.error('Error fetching item details');
     } finally {
       setLoading(false);
     }
@@ -37,13 +37,13 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
     e.preventDefault();
     try {
       const response = await fetch(`${BASE_URL}/inventory/${itemId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
         body: JSON.stringify(editFormData),
       });
 
-      if (!response.ok) throw new Error("Failed to update item");
+      if (!response.ok) throw new Error('Failed to update item');
 
       const result = await response.json();
       toast.success(result.message);
@@ -51,7 +51,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
       setItem(result.data);
       onItemUpdated();
     } catch (error) {
-      toast.error("Error updating item");
+      toast.error('Error updating item');
     }
   };
 
@@ -106,7 +106,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               <label className="text-sm font-medium text-gray-700 block mb-1">Item Name:</label>
               <input
                 type="text"
-                value={editFormData.name || ""}
+                value={editFormData.name || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
@@ -114,7 +114,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
             <div>
               <label className="text-sm font-medium text-gray-700 block mb-1">Type:</label>
               <select
-                value={editFormData.type || ""}
+                value={editFormData.type || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, type: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
@@ -131,7 +131,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
             <div>
               <label className="text-sm font-medium text-gray-700 block mb-1">Brand:</label>
               <select
-                value={editFormData.brand || ""}
+                value={editFormData.brand || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, brand: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
@@ -144,10 +144,12 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               </select>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Stock Quantity:</label>
+              <label className="text-sm font-medium text-gray-700 block mb-1">
+                Stock Quantity:
+              </label>
               <input
                 type="number"
-                value={editFormData.stock || ""}
+                value={editFormData.stock || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, stock: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
@@ -155,10 +157,12 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Price per Unit:</label>
+              <label className="text-sm font-medium text-gray-700 block mb-1">
+                Price per Unit:
+              </label>
               <input
                 type="number"
-                value={editFormData.pricePerUnit || ""}
+                value={editFormData.pricePerUnit || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, pricePerUnit: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
@@ -167,7 +171,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               <label className="text-sm font-medium text-gray-700 block mb-1">Purchase Date:</label>
               <input
                 type="date"
-                value={editFormData.purchaseDate?.split("T")[0] || ""}
+                value={editFormData.purchaseDate?.split('T')[0] || ''}
                 onChange={(e) => setEditFormData({ ...editFormData, purchaseDate: e.target.value })}
                 className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
@@ -176,7 +180,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
           <div>
             <label className="text-sm font-medium text-gray-700 block mb-1">Description:</label>
             <textarea
-              value={editFormData.description || ""}
+              value={editFormData.description || ''}
               onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
               className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px]"
             />
@@ -213,7 +217,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               <strong>Type:</strong> {item.type}
             </p>
             <p>
-              <strong>Brand:</strong> {item.brand || "N/A"}
+              <strong>Brand:</strong> {item.brand || 'N/A'}
             </p>
             <p>
               <strong>Stock:</strong> {item.stock}
@@ -228,7 +232,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               <strong>Purchase Date:</strong> {new Date(item.purchaseDate).toLocaleDateString()}
             </p>
             <p>
-              <strong>Description:</strong> {item.description || "No description available"}
+              <strong>Description:</strong> {item.description || 'No description available'}
             </p>
             <p>
               <strong>Added By:</strong> {item.addedBy}

@@ -1,68 +1,68 @@
 /* eslint-disable react/prop-types */
-import { useEffect,useState } from "react";
-import { toast } from "react-hot-toast";
-import { FaArrowLeft, FaNotesMedical,FaRegCalendarCheck, FaUserMd } from "react-icons/fa";
-import { useLocation,useNavigate } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaArrowLeft, FaNotesMedical, FaRegCalendarCheck, FaUserMd } from 'react-icons/fa';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { BASE_URL } from "../../../../../config";
+import { BASE_URL } from '../../../../../config';
 
 const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  const initialPatientId = propPatientId || queryParams.get("patientId");
-  
+  const initialPatientId = propPatientId || queryParams.get('patientId');
+
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
-    visitType: "",
-    visitDate: new Date().toISOString().split("T")[0], // Default to today
-    visitNotes: "",
+    visitType: '',
+    visitDate: new Date().toISOString().split('T')[0], // Default to today
+    visitNotes: '',
   });
   const [patientInfo, setPatientInfo] = useState(null);
   const [needsRenewal, setNeedsRenewal] = useState(false);
 
-  const visitTypes = ["Checkup", "Emergency", "Follow-up", "Registration", "Renewal"];
+  const visitTypes = ['Checkup', 'Emergency', 'Follow-up', 'Registration', 'Renewal'];
 
   useEffect(() => {
     const fetchPatientInfo = async () => {
       if (!initialPatientId) return;
-      
+
       try {
         const response = await fetch(`${BASE_URL}/patients/details?id=${initialPatientId}`, {
-          credentials: "include",
+          credentials: 'include',
         });
-        
+
         if (response.ok) {
           const result = await response.json();
           setPatientInfo(result.data.patient);
-          
+
           const visitHistory = result.data.visitHistory || [];
           const registrationOrRenewalVisits = visitHistory.filter(
-            visit => visit.visitType === "Registration" || visit.visitType === "Renewal"
+            (visit) => visit.visitType === 'Registration' || visit.visitType === 'Renewal'
           );
-          
+
           if (registrationOrRenewalVisits.length > 0) {
             const latestVisit = registrationOrRenewalVisits.sort(
               (a, b) => new Date(b.visitDate) - new Date(a.visitDate)
             )[0];
-            
+
             const visitDate = new Date(latestVisit.visitDate);
-            const today = new Date("2025-03-24");
+            const today = new Date('2025-03-24');
             const sixMonthsLater = new Date(visitDate);
             sixMonthsLater.setMonth(visitDate.getMonth() + 6);
-            
+
             if (today > sixMonthsLater) {
               setNeedsRenewal(true);
             }
           }
         } else {
-          toast.error("Failed to fetch patient information");
+          toast.error('Failed to fetch patient information');
         }
       } catch (error) {
-        toast.error("Error loading patient data");
+        toast.error('Error loading patient data');
       }
     };
-    
+
     fetchPatientInfo();
   }, [initialPatientId]);
 
@@ -76,53 +76,52 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!formData.visitType) {
-      toast.error("Please select a visit type");
+      toast.error('Please select a visit type');
       return;
     }
-    
+
     setIsLoading(true);
-    
+
     try {
       const response = await fetch(
         `${BASE_URL}/patients/addVisit?patientId=${patientInfo?._id}&visitType=${formData.visitType}`,
         {
-          method: "POST",
+          method: 'POST',
           headers: {
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json',
           },
-          credentials: "include",
+          credentials: 'include',
           body: JSON.stringify({
             visitDate: new Date(formData.visitDate).toISOString(),
             notes: formData.visitNotes,
           }),
         }
       );
-      
+
       if (!response.ok) {
         const errorData = await response.json();
-        toast.error(errorData.message || "Failed to schedule visit");
+        toast.error(errorData.message || 'Failed to schedule visit');
         setIsLoading(false);
         return;
       }
-      
-      toast.success("Visit scheduled successfully!");
+
+      toast.success('Visit scheduled successfully!');
       if (onSuccess) {
         onSuccess();
       } else {
         navigate(`/patients/details/${patientInfo?._id}`);
       }
-      
     } catch (error) {
-      toast.error("Error scheduling visit");
+      toast.error('Error scheduling visit');
       console.error(error);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date().toISOString().split('T')[0];
 
   const handleCancel = () => {
     if (onCancel) {
@@ -149,36 +148,30 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
           </button>
         </div>
       </div>
-      
+
       <div className="p-6 border-b border-gray-200">
         <h3 className="text-lg font-semibold text-gray-800 mb-2">Patient Information</h3>
         {needsRenewal && (
           <div className="mb-4 p-3 bg-red-500 border border-yellow-200 rounded-md">
             <p className="text-sm text-white">
-              Warning: This patient's last Registration/Renewal was over 6 months ago. 
-              Consider scheduling a Renewal visit.
+              Warning: This patient's last Registration/Renewal was over 6 months ago. Consider
+              scheduling a Renewal visit.
             </p>
           </div>
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Patient ID
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Patient ID</label>
             <p className="text-sm text-gray-600">{patientInfo?._id}</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Full Name
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
             <p className="text-sm text-gray-600">{patientInfo?.name}</p>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Phone Number 
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
             <p className="text-sm text-gray-600">{patientInfo?.phoneNumber}</p>
-          </div>          
+          </div>
         </div>
       </div>
 
@@ -208,11 +201,9 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
               </select>
             </div>
           </div>
-          
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Visit Date
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Visit Date</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <FaRegCalendarCheck className="h-5 w-5 text-gray-400" />
@@ -227,11 +218,9 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
               />
             </div>
           </div>
-          
+
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Assign Doctor
-            </label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Assign Doctor</label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <FaUserMd className="h-5 w-5 text-gray-400" />
@@ -248,11 +237,9 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
             </p>
           </div>
         </div>
-        
+
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Visit Notes
-          </label>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Visit Notes</label>
           <textarea
             name="visitNotes"
             value={formData.visitNotes}
@@ -262,7 +249,7 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
             placeholder="Enter any preliminary notes about this visit..."
           />
         </div>
-        
+
         <div className="flex justify-end space-x-3 pt-4 border-t border-gray-100">
           <button
             type="button"
@@ -278,9 +265,25 @@ const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
           >
             {isLoading ? (
               <>
-                <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                <svg
+                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline-block"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  ></circle>
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  ></path>
                 </svg>
                 Scheduling...
               </>

@@ -1,21 +1,22 @@
-import { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
-import { 
-  FaCalendarAlt, 
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import {
+  FaCalendarAlt,
   FaChevronLeft,
   FaChevronRight,
-  FaFilter, 
-  FaMoneyBillWave, 
+  FaFilter,
+  FaMoneyBillWave,
   FaSearch,
-  FaSync} from "react-icons/fa";
+  FaSync,
+} from 'react-icons/fa';
 
-import { BASE_URL } from "../../../../config";
+import { BASE_URL } from '../../../../config';
 
 const formatIndianRupee = (amount) => {
   // eslint-disable-next-line no-undef
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
   }).format(amount);
 };
 
@@ -26,9 +27,9 @@ const PaymentList = ({ onPaymentSelect }) => {
   const [totalPages, setTotalPages] = useState(1);
   const [filters, setFilters] = useState({});
   const [showFilters, setShowFilters] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const visitTypes = ["Registration", "Checkup", "Follow-up", "Emergency", "Renewal"];
+  const visitTypes = ['Registration', 'Checkup', 'Follow-up', 'Emergency', 'Renewal'];
 
   const fetchPayments = async (page = 1) => {
     setLoading(true);
@@ -44,18 +45,18 @@ const PaymentList = ({ onPaymentSelect }) => {
       });
 
       const res = await fetch(`${BASE_URL}/payments/?${queryParams}`, {
-        method: "GET",
-        credentials: "include",
+        method: 'GET',
+        credentials: 'include',
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Failed to fetch payments");
+      if (!res.ok) throw new Error(data.message || 'Failed to fetch payments');
 
       setPayments(data.data || []);
       setTotalPages(data.totalPages || 1);
       setCurrentPage(data.currentPage || page);
     } catch (err) {
-      toast.error(err.message || "Failed to load payments");
+      toast.error(err.message || 'Failed to load payments');
     } finally {
       setLoading(false);
     }
@@ -63,7 +64,7 @@ const PaymentList = ({ onPaymentSelect }) => {
 
   useEffect(() => {
     fetchPayments();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, searchQuery]);
 
   const handleNextPage = () => {
@@ -84,7 +85,7 @@ const PaymentList = ({ onPaymentSelect }) => {
         <label className="block text-sm font-semibold text-gray-700">Visit Type</label>
         <div className="relative">
           <select
-            value={filters.visitType || ""}
+            value={filters.visitType || ''}
             onChange={(e) => setFilters((prev) => ({ ...prev, visitType: e.target.value }))}
             className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none appearance-none transition-all duration-300 hover:border-emerald-400"
           >
@@ -96,7 +97,11 @@ const PaymentList = ({ onPaymentSelect }) => {
             ))}
           </select>
           <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
-            <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <svg
+              className="fill-current h-4 w-4"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+            >
               <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
             </svg>
           </div>
@@ -110,8 +115,10 @@ const PaymentList = ({ onPaymentSelect }) => {
             <input
               type="number"
               placeholder="Min Amount"
-              value={filters.minAmount || ""}
-              onChange={(e) => setFilters((prev) => ({ ...prev, minAmount: Number(e.target.value) }))}
+              value={filters.minAmount || ''}
+              onChange={(e) =>
+                setFilters((prev) => ({ ...prev, minAmount: Number(e.target.value) }))
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all duration-300 hover:border-emerald-400"
             />
           </div>
@@ -119,8 +126,10 @@ const PaymentList = ({ onPaymentSelect }) => {
             <input
               type="number"
               placeholder="Max Amount"
-              value={filters.maxAmount || ""}
-              onChange={(e) => setFilters((prev) => ({ ...prev, maxAmount: Number(e.target.value) }))}
+              value={filters.maxAmount || ''}
+              onChange={(e) =>
+                setFilters((prev) => ({ ...prev, maxAmount: Number(e.target.value) }))
+              }
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all duration-300 hover:border-emerald-400"
             />
           </div>
@@ -131,7 +140,7 @@ const PaymentList = ({ onPaymentSelect }) => {
         <label className="block text-sm font-semibold text-gray-700">From Date</label>
         <input
           type="date"
-          value={filters.dateFrom || ""}
+          value={filters.dateFrom || ''}
           onChange={(e) => setFilters((prev) => ({ ...prev, dateFrom: e.target.value }))}
           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all duration-300 hover:border-emerald-400"
         />
@@ -141,7 +150,7 @@ const PaymentList = ({ onPaymentSelect }) => {
         <label className="block text-sm font-semibold text-gray-700">To Date</label>
         <input
           type="date"
-          value={filters.dateTo || ""}
+          value={filters.dateTo || ''}
           onChange={(e) => setFilters((prev) => ({ ...prev, dateTo: e.target.value }))}
           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all duration-300 hover:border-emerald-400"
         />
@@ -156,14 +165,12 @@ const PaymentList = ({ onPaymentSelect }) => {
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <div>
             <h2 className="text-3xl font-bold text-emerald-900 mb-2">Payment Transactions</h2>
-            <p className="text-sm text-emerald-700">
-              {payments.length} transactions found
-            </p>
+            <p className="text-sm text-emerald-700">{payments.length} transactions found</p>
           </div>
-          
+
           <div className="flex items-center space-x-4 w-full md:w-auto">
             <div className="relative flex-grow">
-              <input 
+              <input
                 type="text"
                 placeholder="Search payments..."
                 value={searchQuery}
@@ -177,7 +184,9 @@ const PaymentList = ({ onPaymentSelect }) => {
               className="flex items-center space-x-2 px-4 py-3 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors"
             >
               <FaFilter />
-              <span className="hidden md:inline">{showFilters ? "Hide Filters" : "Show Filters"}</span>
+              <span className="hidden md:inline">
+                {showFilters ? 'Hide Filters' : 'Show Filters'}
+              </span>
             </button>
           </div>
         </div>

@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import Chart from 'chart.js/auto';
 import { useEffect, useRef, useState } from 'react';
-import { FaCalendarAlt, FaExclamationCircle,FaUserCheck, FaUserPlus } from 'react-icons/fa';
+import { FaCalendarAlt, FaExclamationCircle, FaUserCheck, FaUserPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 
@@ -9,20 +9,23 @@ const StatsByDate = () => {
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
   const [statsData, setStatsData] = useState(null);
-  
+
   // Set default dates to last 30 days
   const today = new Date();
-  const defaultEndDate = today.toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  }).replace(/\//g, '-');
+  const defaultEndDate = today
+    .toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    })
+    .replace(/\//g, '-');
   const defaultStartDate = new Date(today.setDate(today.getDate() - 29))
     .toLocaleDateString('en-GB', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
-    }).replace(/\//g, '-');
+      year: 'numeric',
+    })
+    .replace(/\//g, '-');
 
   const [startDate, setStartDate] = useState(defaultStartDate);
   const [endDate, setEndDate] = useState(defaultEndDate);
@@ -40,7 +43,7 @@ const StatsByDate = () => {
           {
             method: 'GET',
             headers: { 'Content-Type': 'application/json' },
-            credentials: 'include'
+            credentials: 'include',
           }
         );
         if (!response.ok) {
@@ -72,13 +75,15 @@ const StatsByDate = () => {
       type: 'bar',
       data: {
         labels: ['New Cases', 'Follow-up Cases'],
-        datasets: [{
-          label: 'Patient Visits',
-          data: [statsData?.newCases.total, statsData?.oldCases.total],
-          backgroundColor: ['#0067FF', '#9771ff'],
-          borderColor: ['#0067FF', '#9771ff'],
-          borderWidth: 1,
-        }]
+        datasets: [
+          {
+            label: 'Patient Visits',
+            data: [statsData?.newCases.total, statsData?.oldCases.total],
+            backgroundColor: ['#0067FF', '#9771ff'],
+            borderColor: ['#0067FF', '#9771ff'],
+            borderWidth: 1,
+          },
+        ],
       },
       options: {
         responsive: true,
@@ -89,20 +94,20 @@ const StatsByDate = () => {
             title: {
               display: true,
               text: 'Number of Visits',
-              font: { size: 12, weight: 'bold' }
+              font: { size: 12, weight: 'bold' },
             },
-            grid: { color: 'rgba(0, 0, 0, 0.1)' }
-          }
+            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+          },
         },
         plugins: {
           legend: { display: false },
           tooltip: {
             backgroundColor: 'rgba(0, 0, 0, 0.8)',
             titleFont: { size: 14 },
-            bodyFont: { size: 12 }
-          }
-        }
-      }
+            bodyFont: { size: 12 },
+          },
+        },
+      },
     });
 
     return () => {
@@ -123,9 +128,7 @@ const StatsByDate = () => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <FaCalendarAlt className="text-primaryColor text-2xl" />
-          <h2 className="text-2xl font-bold text-headingColor">
-            Visits Statistics (Date Range)
-          </h2>
+          <h2 className="text-2xl font-bold text-headingColor">Visits Statistics (Date Range)</h2>
         </div>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
@@ -152,7 +155,7 @@ const StatsByDate = () => {
               className="border border-primaryColor/20 rounded-lg p-2 text-textColor focus:outline-none focus:ring-2 focus:ring-primaryColor"
             />
           </div>
-          {(!statsData?.success && !loading) && (
+          {!statsData?.success && !loading && (
             <div className="flex items-center gap-2 bg-yellow-100 text-yellow-800 p-2 rounded-lg">
               <FaExclamationCircle className="text-yellow-600" />
               <span className="text-sm">No data available</span>

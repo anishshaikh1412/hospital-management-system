@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
-import { BsArrowRight } from "react-icons/bs";
-import { Link } from "react-router-dom";
+import { BsArrowRight } from 'react-icons/bs';
+import { Link } from 'react-router-dom';
 
-import starIcon from "../../assets/images/Star.png";
+import starIcon from '../../assets/images/Star.png';
 
 const DoctorCard = ({ doctor }) => {
   const { name, avgRating, totalRating, photo, specialization, experiences } = doctor;
@@ -21,9 +21,7 @@ const DoctorCard = ({ doctor }) => {
       {/* Content Section */}
       <div className="mt-4">
         {/* Name and Specialization */}
-        <h2 className="text-[20px] lg:text-[24px] font-bold text-headingColor truncate">
-          {name}
-        </h2>
+        <h2 className="text-[20px] lg:text-[24px] font-bold text-headingColor truncate">{name}</h2>
         <span className="inline-block bg-[#e0f7fa] text-primaryColor text-[14px] font-semibold rounded-full px-3 py-1 mt-2">
           {specialization}
         </span>
@@ -37,7 +35,10 @@ const DoctorCard = ({ doctor }) => {
             </span>
           </div>
           <p className="text-[14px] text-gray-500">
-            At <span className="font-medium text-headingColor">{experiences?.[0]?.hospital || "Unknown"}</span>
+            At{' '}
+            <span className="font-medium text-headingColor">
+              {experiences?.[0]?.hospital || 'Unknown'}
+            </span>
           </p>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { execSync } from "child_process";
 import chalk from "chalk";
+import figlet from "figlet";
 
 console.clear();
-console.log(chalk.blue.bold("\n🚀 Running Lint & Format Checks...\n"));
+
 
 try {
+  console.log(chalk.green.bold(figlet.textSync("Running eslint", { font: "Slant" })));
   console.log(chalk.green.bold("📦 Linting Backend..."));
   execSync("npm --prefix backend run lint", { stdio: "inherit" });
   console.log(chalk.green.bold("📦 Linting Backend is completed"));
@@ -13,6 +15,7 @@ try {
   execSync("npm --prefix frontend run lint", { stdio: "inherit" });
   console.log(chalk.green.bold("👨‍💻 Linting Frontend is completed"));
 
+  console.log(chalk.yellow.bold(figlet.textSync("Running prettier", { font: "Slant" })));
   console.log(chalk.yellow.bold("\n✨ Formatting Backend..."));
   execSync("npm --prefix backend run format", { stdio: "inherit" });
   console.log(chalk.yellow.bold("✨ Formatting Backend is completed"));

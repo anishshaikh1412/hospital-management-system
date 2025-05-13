@@ -1,36 +1,30 @@
-import { useEffect,useState } from 'react';
-import { 
-  FaArrowLeft, 
-  FaEnvelope, 
-  FaExclamationTriangle, 
-  FaHome,  
-} from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { FaArrowLeft, FaEnvelope, FaExclamationTriangle, FaHome } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const NotFound = () => {
-
   const [isAnimated, setIsAnimated] = useState(false);
-  
+
   useEffect(() => {
     // Start animation after component mounts
     setIsAnimated(true);
-    
+
     // Add page shake effect
     const timer = setTimeout(() => {
       const element = document.getElementById('notfound-container');
       element.classList.add('animate-shake');
-      
+
       setTimeout(() => {
         element.classList.remove('animate-shake');
       }, 1000);
     }, 500);
-    
+
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <section className="min-h-screen flex items-center justify-center px-4 py-16 bg-gradient-to-b from-gray-50 to-gray-100">
-      <div 
+      <div
         id="notfound-container"
         className={`container max-w-3xl mx-auto bg-white rounded-xl shadow-2xl overflow-hidden transform transition-all duration-700 ${isAnimated ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
       >
@@ -42,17 +36,16 @@ const NotFound = () => {
               <FaExclamationTriangle className="text-5xl text-yellow-500 animate-pulse" />
             </div>
           </div>
-          
+
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800 text-center mb-6">
             Page Not Found
           </h1>
-          
+
           <p className="text-lg text-gray-600 max-w-xl text-center mb-8">
-            Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved or the URL is incorrect.
+            Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved
+            or the URL is incorrect.
           </p>
-         
-         
-          
+
           {/* Action Buttons with Hover Effects */}
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link
@@ -77,9 +70,9 @@ const NotFound = () => {
               </span>
             </Link>
           </div>
-          
+
           {/* Back Button */}
-          <button 
+          <button
             onClick={() => window.history.back()}
             className="mt-8 flex items-center gap-2 text-blue-600 hover:text-blue-800 transition-colors duration-300"
           >
@@ -87,7 +80,7 @@ const NotFound = () => {
             <span>Go Back</span>
           </button>
         </div>
-        
+
         {/* Animated Bottom Border */}
         <div className="h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
       </div>
