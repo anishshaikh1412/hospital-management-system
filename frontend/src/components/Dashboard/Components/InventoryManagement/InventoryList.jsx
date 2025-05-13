@@ -1,10 +1,12 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState, useCallback, useRef } from "react";
+import debounce from "lodash/debounce";
+import { useCallback, useEffect, useRef,useState } from "react";
 import { toast } from "react-hot-toast";
+
 import { BASE_URL } from "../../../../config";
 import InventoryItemDetails from "./InventoryItemDetails";
-import debounce from "lodash/debounce";
 
+// eslint-disable-next-line sonarjs/cognitive-complexity
 const InventoryList = ({ refresh }) => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -47,6 +49,7 @@ const InventoryList = ({ refresh }) => {
 
   useEffect(() => {
     fetchInventory();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refresh, debouncedSearchTerm, filterType, filterBrand, sortBy, sortOrder, page, itemsPerPage]);
 
   const fetchInventory = async () => {

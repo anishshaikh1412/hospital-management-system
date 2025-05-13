@@ -38,7 +38,7 @@ export const validateHeaders = (schema) => (req, res, next) => {
   } catch (err) {
     handleZodError(err, res);
   }
-}
+};
 
 // For req.cookies
 export const validateCookies = (schema) => (req, res, next) => {
@@ -48,7 +48,7 @@ export const validateCookies = (schema) => (req, res, next) => {
   } catch (err) {
     handleZodError(err, res);
   }
-}
+};
 
 const handleZodError = (err, res) => {
   if (err instanceof ZodError) {
@@ -61,5 +61,7 @@ const handleZodError = (err, res) => {
       })),
     });
   }
-  return res.status(500).json({ success: false, message: "Internal server error" });
+  return res
+    .status(500)
+    .json({ success: false, message: "Internal server error" });
 };

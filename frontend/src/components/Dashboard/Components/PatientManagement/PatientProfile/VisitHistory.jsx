@@ -1,9 +1,11 @@
 /* eslint-disable react/prop-types */
-import { useState,  useContext } from "react";
-import { FaHistory, FaRegCalendarCheck, FaUserMd, FaUserTimes, FaExclamationTriangle, FaNotesMedical } from "react-icons/fa";
-import { BASE_URL } from "../../../../../config";
+import { useContext,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaExclamationTriangle, FaHistory, FaNotesMedical,FaRegCalendarCheck, FaUserMd, FaUserTimes } from "react-icons/fa";
+
+import { BASE_URL } from "../../../../../config";
 import { authContext } from "../../../../../context/AuthContext";
+
 import VisitForm from "./VisitForm";
 
 const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {

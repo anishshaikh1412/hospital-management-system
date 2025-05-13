@@ -1,9 +1,11 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { useState, useContext } from "react";
-import { authContext } from "../../../../context/AuthContext";
+import { useContext,useState } from "react";
 import { toast } from "react-hot-toast";
+
 import { BASE_URL } from "../../../../config";
+import { authContext } from "../../../../context/AuthContext";
+
 import AssignIssueModal from "./AssignIssueModal";
 
 const priorityColors = {

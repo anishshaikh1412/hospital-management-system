@@ -1,13 +1,14 @@
 /* eslint-disable no-unused-vars */
-import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from "react-router-dom";
-import { FaEye, FaEyeSlash, FaCamera } from 'react-icons/fa';
-import HashLoader from 'react-spinners/HashLoader';
-import { toast } from 'react-hot-toast';
 import {jwtDecode} from "jwt-decode";
+import { useEffect, useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaCamera,FaEye, FaEyeSlash } from 'react-icons/fa';
+import { useLocation,useNavigate } from "react-router-dom";
+import HashLoader from 'react-spinners/HashLoader';
+
 import signupImg from '../../assets/images/signup.gif';
-import uploadImageToCloudinary from '../../utils/uploadCloudinary.js';
 import { BASE_URL } from '../../config.js';
+import uploadImageToCloudinary from '../../utils/uploadCloudinary.js';
 
 const SignUp = () => {
     const [formData, setFormData] = useState({
@@ -88,6 +89,7 @@ const SignUp = () => {
         const file = event.target.files[0];
         if (!file) return;
 
+        // eslint-disable-next-line no-undef
         const reader = new FileReader();
         reader.onloadend = () => setPreviewURL(reader.result);
         reader.readAsDataURL(file);

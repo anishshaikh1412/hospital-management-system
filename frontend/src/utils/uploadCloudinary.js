@@ -1,13 +1,14 @@
-const upload_preset = import.meta.env.VITE_UPLOAD_PRESET;
-const cloud_name = import.meta.env.VITE_CLOUD_NAME;
+const uploadPreset = import.meta.env.VITE_UPLOAD_PRESET;
+const cloudName = import.meta.env.VITE_CLOUD_NAME;
 
 const uploadImageToCloudinary = async (file) => {
+  // eslint-disable-next-line no-undef
   const uploadData = new FormData();
   uploadData.append("file", file);
-  uploadData.append("upload_preset", upload_preset);
+  uploadData.append("uploadPreset", uploadPreset);
 
   const res = await fetch(
-    `https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`,
+    `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
     {
       method: "POST",
       body: uploadData,

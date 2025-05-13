@@ -1,12 +1,14 @@
 import { Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
+
 import DashboardLayout from "../layout/DashboardLayout";
-import LabTechnicianDashboard from "../pages/Dashboard/LabTechnician/LabTechnicianDashboard";
-import Profile from "../pages/Dashboard/Common/ProfileTab";
+import InventoryTab from "../pages/Dashboard/Common/InventoryTab";
 import IssueTab from "../pages/Dashboard/Common/IssueTab";
 import PatientTab from "../pages/Dashboard/Common/PatientTab";
 import PatientProfile from "../pages/Dashboard/Common/PatientTab/PatientProfile";
-import InventoryTab from "../pages/Dashboard/Common/InventoryTab";
+import Profile from "../pages/Dashboard/Common/ProfileTab";
+import LabTechnicianDashboard from "../pages/Dashboard/LabTechnician/LabTechnicianDashboard";
+
+import ProtectedRoute from "./ProtectedRoute";
 
 
 

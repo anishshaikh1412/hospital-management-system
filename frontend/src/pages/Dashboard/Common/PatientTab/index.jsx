@@ -1,11 +1,12 @@
 import { useContext, useState } from "react";
+import { FaUserCheck } from "react-icons/fa";
+
 import AddPatient from "../../../../components/Dashboard/Components/PatientManagement/AddPatient";
 import PatientList from "../../../../components/Dashboard/Components/PatientManagement/PatientList";
 import StatsByDate from "../../../../components/Dashboard/Components/PatientManagement/StatsByDate";
 import StatsByMonth from "../../../../components/Dashboard/Components/PatientManagement/StatsByMonth";
-import { authContext } from "../../../../context/AuthContext";
 import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
-import { FaUserCheck } from "react-icons/fa";
+import { authContext } from "../../../../context/AuthContext";
 
 const PatientTab = () => {
   const { role } = useContext(authContext);

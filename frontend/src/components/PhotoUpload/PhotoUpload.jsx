@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { FaCamera, FaCheck } from 'react-icons/fa';
+
 import Loading from '../Loader/Loading';
 const PhotoUpload = ({ photoUploading, previewURL, handleFileInputChange, uploadStatus, selectedFile }) => (
   <div className="mb-5 flex items-center gap-3">

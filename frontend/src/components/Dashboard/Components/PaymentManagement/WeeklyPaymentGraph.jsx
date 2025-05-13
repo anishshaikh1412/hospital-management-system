@@ -1,9 +1,10 @@
+import { BarElement, CategoryScale, Chart as ChartJS, Legend,LinearScale, Title, Tooltip } from "chart.js";
 import { useEffect, useState } from "react";
-import { FaSync, FaChevronLeft, FaChevronRight, FaCalendarAlt } from "react-icons/fa";
-import { toast } from "react-hot-toast";
-import { BASE_URL } from "../../../../config";
 import { Bar } from "react-chartjs-2";
-import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from "chart.js";
+import { toast } from "react-hot-toast";
+import { FaCalendarAlt,FaChevronLeft, FaChevronRight, FaSync } from "react-icons/fa";
+
+import { BASE_URL } from "../../../../config";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 

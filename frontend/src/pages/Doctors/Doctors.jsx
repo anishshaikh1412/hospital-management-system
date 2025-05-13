@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect,useState } from "react";
 import {
         FaSearch as Search,
         FaStar as Star,       
@@ -6,10 +6,10 @@ import {
 import { FaX as X} from "react-icons/fa6";
 
 import DoctorCard from "../../components/Doctors/DoctorCard";
+import Error from "../../components/Error/Error";
+import Loader from "../../components/Loader/Loading";
 import Testimonial from "../../components/Testimonial/Testimonial";
 import { BASE_URL } from "../../config";
-import Loader from "../../components/Loader/Loading";
-import Error from "../../components/Error/Error";
 
 const Doctors = () => {
     const [query, setQuery] = useState("");

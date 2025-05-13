@@ -1,14 +1,17 @@
+/* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
 import { useContext, useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { BASE_URL } from "../../../../config";
+import { useNavigate,useParams } from "react-router-dom";
+
+import DiagnosisForm from "../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm";
+import AssignDoctorModal from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor";
 import PatientCard from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard";
 import VisitHistory from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory";
-import AssignDoctorModal from "../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor";
-import DiagnosisForm from "../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm";
+import { BASE_URL } from "../../../../config";
 import {authContext} from "../../../../context/AuthContext";
 
 
+// eslint-disable-next-line sonarjs/cognitive-complexity
 const PatientProfile = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -51,6 +54,7 @@ const PatientProfile = () => {
     if (id) {
       fetchPatientDetails();
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const handleEditPatient = async (updatedPatient) => {

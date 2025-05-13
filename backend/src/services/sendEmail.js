@@ -1,4 +1,4 @@
-import Nodemailer from 'nodemailer';
+import Nodemailer from "nodemailer";
 
 const sendEmail = async (email, subject, htmlContent) => {
   try {
@@ -14,25 +14,24 @@ const sendEmail = async (email, subject, htmlContent) => {
         rejectUnauthorized: false, // Allow self-signed certificates
       },
       debug: true, // Show debug logs in console
-       connectionTimeout: 30000, // Extend timeout to 30 seconds
-       socketTimeout: 30000, // Add socket timeout
+      connectionTimeout: 30000, // Extend timeout to 30 seconds
+      socketTimeout: 30000, // Add socket timeout
     });
-        transporter.on('log', (info) => {
-        console.log(info.message);
-      });
+    //   transporter.on('log', (info) => {
+
+    // });
 
     const mailOptions = {
       from: `"The One Healthcare" <no-reply@theonebranding.com>`, // Better email formatting
       to: email,
       subject: subject,
-      html: htmlContent    
+      html: htmlContent,
     };
 
+    // eslint-disable-next-line no-unused-vars
     const info = await transporter.sendMail(mailOptions);
-    
   } catch (error) {
-    
-    throw new Error('Email could not be sent');
+    throw new Error("Email could not be sent", error.message);
   }
 };
 

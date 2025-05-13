@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+
 import { BASE_URL } from "../../../../config";
 
 const InventoryStats = ({ refresh }) => {

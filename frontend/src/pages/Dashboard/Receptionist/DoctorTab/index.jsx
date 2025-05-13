@@ -1,18 +1,19 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { 
-  FaSearch, 
-  FaEnvelope,  
-  FaHospital,    
   FaChevronLeft, 
   FaChevronRight, 
+  FaEnvelope,  
   FaExclamationTriangle, 
-  FaUserPlus, 
-  FaSpinner
-} from "react-icons/fa";
-import { BASE_URL } from "../../../../config";
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
+  FaHospital,    
+  FaSearch, 
+  FaSpinner,
+  FaUserPlus} from "react-icons/fa";
 
+import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
+import { BASE_URL } from "../../../../config";
+
+// eslint-disable-next-line sonarjs/cognitive-complexity
 const DoctorTab = ({ refresh }) => {
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);

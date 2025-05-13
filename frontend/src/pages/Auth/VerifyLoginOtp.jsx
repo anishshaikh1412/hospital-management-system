@@ -1,10 +1,11 @@
-import { useState, useEffect, useContext } from "react";
+import { useContext,useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
+import { FaKey,FaUserCircle } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
+import HashLoader from "react-spinners/HashLoader";
+
 import { BASE_URL } from "../../config.js";
 import { authContext } from "../../context/AuthContext.jsx";
-import { toast } from "react-hot-toast";
-import HashLoader from "react-spinners/HashLoader";
-import { FaUserCircle, FaKey } from "react-icons/fa";
 
 const VerifyLoginOtp = () => {
     const [otp, setOtp] = useState("");

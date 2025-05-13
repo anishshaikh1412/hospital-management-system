@@ -1,11 +1,13 @@
 import { Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
+
 import DashboardLayout from "../layout/DashboardLayout";
-import DoctorDashboard from "../pages/Dashboard/Doctor/DoctorDashboard";
-import Profile from "../pages/Dashboard/Common/ProfileTab";
 import IssueTab from "../pages/Dashboard/Common/IssueTab";
 import PatientTab from "../pages/Dashboard/Common/PatientTab";
 import PatientProfile from "../pages/Dashboard/Common/PatientTab/PatientProfile";
+import Profile from "../pages/Dashboard/Common/ProfileTab";
+import DoctorDashboard from "../pages/Dashboard/Doctor/DoctorDashboard";
+
+import ProtectedRoute from "./ProtectedRoute";
 
 const DoctorRoutes = () => {
     return (

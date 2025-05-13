@@ -1,10 +1,11 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect } from "react";
-import { FaTimes, FaSpinner, FaUserMd, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
+import { useEffect,useState } from "react";
+import { FaCheckCircle, FaExclamationTriangle,FaSpinner, FaTimes, FaUserMd } from "react-icons/fa";
+
 import { BASE_URL } from "../../../../../config";
 
 // eslint-disable-next-line no-unused-vars
-const AssignDoctorModal = ({ patientId, visitId, onClose, onSuccess }) => {
+const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
   const [doctors, setDoctors] = useState([]);
   const [selectedDoctor, setSelectedDoctor] = useState("");
   const [loading, setLoading] = useState(false);

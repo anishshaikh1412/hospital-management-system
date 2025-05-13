@@ -1,11 +1,13 @@
-import { useState, useContext } from "react";
+import { useContext,useState } from "react";
 import { FaMoneyCheckAlt } from "react-icons/fa";
-import PaymentList from "../../../../components/Dashboard/Components/PaymentManagement/PaymentList";
-import PaymentPatientProfile from "./PaymentPatientProfile";
-import WeeklyPaymentGraph from "../../../../components/Dashboard/Components/PaymentManagement/WeeklyPaymentGraph";
+
 import MonthlyPaymentGraph from "../../../../components/Dashboard/Components/PaymentManagement/MonthlyPaymentGraph";
+import PaymentList from "../../../../components/Dashboard/Components/PaymentManagement/PaymentList";
+import WeeklyPaymentGraph from "../../../../components/Dashboard/Components/PaymentManagement/WeeklyPaymentGraph";
 import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
 import { authContext } from "../../../../context/AuthContext";
+
+import PaymentPatientProfile from "./PaymentPatientProfile";
 
 const PaymentDashboard = () => {
   const [selectedPaymentId, setSelectedPaymentId] = useState(null);

@@ -1,10 +1,11 @@
 import { useContext, useState } from "react";
+import { FaExclamationCircle } from "react-icons/fa";
+
+import AdminIssueList from "../../../../components/Dashboard/Components/IssueManagement/AdminIssueList";
 import IssueCreate from "../../../../components/Dashboard/Components/IssueManagement/IssueCreate";
 import IssueList from "../../../../components/Dashboard/Components/IssueManagement/IssueList";
-import AdminIssueList from "../../../../components/Dashboard/Components/IssueManagement/AdminIssueList";
-import { authContext } from "../../../../context/AuthContext";
 import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
-import { FaExclamationCircle } from "react-icons/fa";
+import { authContext } from "../../../../context/AuthContext";
 
 const IssueTab = () => {
   const { role } = useContext(authContext);

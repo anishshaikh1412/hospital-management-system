@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 /* eslint-disable no-unused-vars */
-import { Link } from 'react-router-dom'
 import { BsArrowRight } from 'react-icons/bs';
+import { Link } from 'react-router-dom'
 
 const ServiceCard = ({ item, index }) => {
     const { name, desc, bgColor, textColor } = item;

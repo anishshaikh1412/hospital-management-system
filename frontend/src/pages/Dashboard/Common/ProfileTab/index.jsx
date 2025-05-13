@@ -1,24 +1,25 @@
-import { useState, useEffect } from "react";
-import { BASE_URL } from "../../../../config";
-import {
-  FaEnvelope,
-  FaPhone,
-  FaMapMarkerAlt,
-  FaCalendarAlt,
-  FaUniversity,
-  FaGraduationCap,
-  FaBriefcase,
-  FaVenusMars,
-  FaIdCard,
-  FaBuilding,
-  FaCity,
-  FaMapMarked,
-  FaUserTie,
-  FaMapPin,
-} from "react-icons/fa";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import {
+  FaBriefcase,
+  FaBuilding,
+  FaCalendarAlt,
+  FaCity,
+  FaEnvelope,
+  FaGraduationCap,
+  FaIdCard,
+  FaMapMarked,
+  FaMapMarkerAlt,
+  FaMapPin,
+  FaPhone,
+  FaUniversity,
+  FaUserTie,
+  FaVenusMars,
+} from "react-icons/fa";
 import HashLoader from "react-spinners/HashLoader";
+
 import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
+import { BASE_URL } from "../../../../config";
 
 const Profile = () => {
   const [user, setUser] = useState(null);

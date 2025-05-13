@@ -1,8 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
+import { FaCalendarAlt, FaChevronRight, FaExclamationCircle, FaFilter, FaSearch, FaSync, FaTag,FaTimes, FaUser } from "react-icons/fa";
+
 import { BASE_URL } from "../../../../config";
+
 import IssueItem from "./IssueItem";
-import { FaChevronRight, FaExclamationCircle, FaSearch, FaSync, FaFilter, FaTimes, FaCalendarAlt, FaUser, FaTag } from "react-icons/fa";
 
 const AdminIssueList = ({ refresh }) => {
   const [issues, setIssues] = useState([]);

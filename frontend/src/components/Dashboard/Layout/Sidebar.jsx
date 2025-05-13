@@ -1,16 +1,17 @@
-import { useContext, useState, useEffect, useCallback } from "react";
-import {  NavLink, useNavigate } from "react-router-dom";
-import { authContext } from "../../../context/AuthContext";
-import { 
-    FaChartPie, FaUser, FaUserCircle, FaClipboardList, FaCog, FaExclamationTriangle, 
-    FaPills, FaFlask, FaPrescriptionBottleAlt, 
-    FaCreditCard, FaUserMd, FaBars, FaTimes, FaSignOutAlt,
-    FaUserFriends, FaMoneyCheckAlt
-} from "react-icons/fa";
+import { useCallback,useContext, useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
+import { 
+FaBars, FaChartPie, FaClipboardList, FaCog, FaCreditCard, FaExclamationTriangle, 
+FaFlask, FaMoneyCheckAlt,
+    FaPills, FaPrescriptionBottleAlt, 
+FaSignOutAlt,
+FaTimes, FaUser, FaUserCircle, FaUserFriends, FaUserMd} from "react-icons/fa";
+import { NavLink, useNavigate } from "react-router-dom";
+
 import Logo from "../../../assets/images/logo.png";
+import { authContext } from "../../../context/AuthContext";
 const Sidebar = () => {
-    const { role,  handleLogout} = useContext(authContext);
+    const { role, handleLogout} = useContext(authContext);
     const [isCollapsed, setIsCollapsed] = useState(true);
     const [isMobile, setIsMobile] = useState(false);
     const [collapseTimer, setCollapseTimer] = useState(null);

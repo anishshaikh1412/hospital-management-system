@@ -1,14 +1,15 @@
-import { useState, useContext, useEffect, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-hot-toast";
-import { authContext } from "../../context/AuthContext";
-import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
+
 import PropTypes from "prop-types";
-import { BASE_URL } from "../../config";
-import { useParams } from "react-router-dom";
-import Loading from "../../components/Loader/Loading";
+import { useCallback,useContext, useEffect, useState } from "react";
+import Calendar from "react-calendar";
+import { toast } from "react-hot-toast";
+import { useNavigate , useParams } from "react-router-dom";
+
 import Error from "../../components/Error/Error";
+import Loading from "../../components/Loader/Loading";
+import { BASE_URL } from "../../config";
+import { authContext } from "../../context/AuthContext";
 
 const SidePanel = ({ ticketPrice = 0 }) => {
   const { user, token, role } = useContext(authContext);

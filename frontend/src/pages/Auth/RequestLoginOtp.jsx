@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { BASE_URL } from "../../config.js";
 import { toast } from "react-hot-toast";
-import HashLoader from "react-spinners/HashLoader";
 import { FaEnvelope, FaUserCircle } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import HashLoader from "react-spinners/HashLoader";
+
+import { BASE_URL } from "../../config.js";
 
 const RequestLoginOtp = () => {
     const [email, setEmail] = useState("");

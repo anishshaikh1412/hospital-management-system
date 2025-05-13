@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef, useState } from 'react';
 import Chart from 'chart.js/auto';
-import { FaChartBar, FaCalendar, FaExclamationCircle } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { FaCalendar, FaChartBar, FaExclamationCircle } from 'react-icons/fa';
+
 import { BASE_URL } from '../../../../config';// Adjust the path according to your project structure
 
 const StatsByMonth = () => {
@@ -117,6 +118,7 @@ const StatsByMonth = () => {
         chartInstance.current.destroy();
       }
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statsData]);
 
   // Determine if data is valid and has any meaningful entries

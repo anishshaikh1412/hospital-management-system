@@ -1,18 +1,20 @@
+/* eslint-disable sonarjs/cognitive-complexity */
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { BASE_URL } from "../../../../config";
 import {
-  FaSearch,
-  FaPhone,
   FaCalendarAlt,
-  FaMapMarkerAlt,
-  FaClock,
   FaChevronLeft,
   FaChevronRight,
+  FaClock,
   FaExclamationTriangle,
-  FaUserPlus,
+  FaMapMarkerAlt,
+  FaPhone,
+  FaSearch,
   FaSpinner,
+  FaUserPlus,
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+
+import { BASE_URL } from "../../../../config";
 
 // eslint-disable-next-line react/prop-types
 const PatientList = ({ refresh }) => {
@@ -364,9 +366,9 @@ const PatientList = ({ refresh }) => {
                   Prev
                 </span>
               </button>
-              {getPaginationNumbers().map((page, index) => (
+              {getPaginationNumbers().map((page) => (
                 <button
-                  key={index}
+                  key={page === "..." ? `ellipsis-${Math.random()}` : `page-${page}`}
                   onClick={() => typeof page === "number" && goToPage(page)}
                   className={`px-2 py-1 sm:px-3 sm:py-1 rounded-md text-xs sm:text-sm transition-colors ${
                     page === "..."

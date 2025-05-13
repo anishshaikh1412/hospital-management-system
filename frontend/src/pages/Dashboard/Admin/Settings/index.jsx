@@ -1,10 +1,10 @@
-import FeeManagement from "./Components/FeeManagement";
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader"
 import { 
   FaCog, 
-  FaUserCog, 
-  FaLock 
-} from "react-icons/fa";
+  FaLock, 
+  FaUserCog} from "react-icons/fa";
+
+import TabHeader from "../../../../components/Dashboard/Components/TabHeader"
+import FeeManagement from "./Components/FeeManagement";
 
 const SettingsCard = ({ icon: Icon, title, description, children }) => {
   return (

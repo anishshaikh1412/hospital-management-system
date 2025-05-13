@@ -1,5 +1,5 @@
 import express from "express";
-import { authenticate } from "../middleware/auth/authMiddleware.js";
+
 import {
   createIssue,
   getAllIssues,
@@ -9,15 +9,17 @@ import {
   addAttachment,
   assignIssue,
 } from "../controllers/issueController.js";
-
+import { authenticate } from "../middleware/auth/authMiddleware.js";
 import {
   createIssueSchema,
   updateIssueSchema,
   assignIssueSchema,
   issueIdParamSchema,
 } from "../middleware/validations/issueSchemas.js";
-
-import { validateBody, validateParams } from "../middleware/validations/zodValidator.js";
+import {
+  validateBody,
+  validateParams,
+} from "../middleware/validations/zodValidator.js";
 
 const router = express.Router();
 
@@ -28,18 +30,45 @@ router.post("/", authenticate, validateBody(createIssueSchema), createIssue);
 router.get("/", authenticate, getAllIssues);
 
 // Get Issue by ID
-router.get("/:id", authenticate, validateParams(issueIdParamSchema), getIssueById);
+router.get(
+  "/:id",
+  authenticate,
+  validateParams(issueIdParamSchema),
+  getIssueById,
+);
 
 // Update Issue by ID
-router.put("/:id", authenticate, validateParams(issueIdParamSchema), validateBody(updateIssueSchema), updateIssue);
+router.put(
+  "/:id",
+  authenticate,
+  validateParams(issueIdParamSchema),
+  validateBody(updateIssueSchema),
+  updateIssue,
+);
 
 // Add Attachment to Issue
-router.post("/:id/attachment", authenticate, validateParams(issueIdParamSchema), addAttachment);
+router.post(
+  "/:id/attachment",
+  authenticate,
+  validateParams(issueIdParamSchema),
+  addAttachment,
+);
 
 // Delete Issue
-router.delete("/:id", authenticate, validateParams(issueIdParamSchema), deleteIssue);
+router.delete(
+  "/:id",
+  authenticate,
+  validateParams(issueIdParamSchema),
+  deleteIssue,
+);
 
 // Assign Issue
-router.put("/:id/assign", authenticate, validateParams(issueIdParamSchema), validateBody(assignIssueSchema), assignIssue);
+router.put(
+  "/:id/assign",
+  authenticate,
+  validateParams(issueIdParamSchema),
+  validateBody(assignIssueSchema),
+  assignIssue,
+);
 
 export default router;

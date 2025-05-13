@@ -11,7 +11,7 @@ const useFetchData = (url) => {
             setLoading(true);
             try {
                 // Retrieve token dynamically
-                const token = localStorage.getItem('token');                // Ensure token exists
+                const token = localStorage.getItem('token'); // Ensure token exists
                 
                 const res = await fetch(url, {
                     headers: { Authorization: `Bearer ${token}` },

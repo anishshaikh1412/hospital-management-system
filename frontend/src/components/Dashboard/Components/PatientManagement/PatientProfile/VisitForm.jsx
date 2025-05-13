@@ -1,9 +1,10 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { FaRegCalendarCheck, FaArrowLeft, FaUserMd, FaNotesMedical } from "react-icons/fa";
-import { BASE_URL } from "../../../../../config";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaArrowLeft, FaNotesMedical,FaRegCalendarCheck, FaUserMd } from "react-icons/fa";
+import { useLocation,useNavigate } from "react-router-dom";
+
+import { BASE_URL } from "../../../../../config";
 
 const VisitForm = ({ patientId: propPatientId, onCancel, onSuccess }) => {
   const navigate = useNavigate();

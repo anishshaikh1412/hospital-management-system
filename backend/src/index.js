@@ -1,8 +1,8 @@
-import express from "express";
 import compression from "compression";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
+import express from "express";
 import mongoSanitize from "express-mongo-sanitize";
 import helmet from "helmet";
 import hpp from "hpp";
@@ -10,13 +10,11 @@ import xss from "xss-clean";
 
 import corsOptions from "./config/corsOptions.js";
 import connectDB from "./config/db.js";
-
 import errorHandler from "./middleware/error/errorHandler.js";
 import notFound from "./middleware/error/notFound.js";
-import {limiter} from "./middleware/rateLimit/rateLimiter.js";
-
-import authRoute from "./routes/auth.js";
+import { limiter } from "./middleware/rateLimit/rateLimiter.js";
 import adminRoute from "./routes/admin.js";
+import authRoute from "./routes/auth.js";
 import doctorRoute from "./routes/doctor.js";
 import expenseRoute from "./routes/expense.js";
 import inventoryRoute from "./routes/inventory.js";
@@ -64,6 +62,7 @@ app.use(errorHandler);
 app.use(notFound);
 
 app.listen(port, () => {
+  // eslint-disable-next-line no-console
   console.log(`Server is running on port ${port}`);
   connectDB();
 });

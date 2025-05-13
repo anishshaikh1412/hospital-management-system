@@ -1,8 +1,8 @@
-import React from 'react'
-import aboutImg from '../../assets/images/about.png';
-import aboutCardImg from '../../assets/images/about-card.png';
+/* eslint-disable simple-import-sort/imports */
 import { Link } from 'react-router-dom'
 
+import aboutCardImg from '../../assets/images/about-card.png';
+import aboutImg from '../../assets/images/about.png';
 const About = () => {
     return (
         <section>

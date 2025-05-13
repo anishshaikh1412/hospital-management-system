@@ -1,14 +1,16 @@
 import { Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
+
 import DashboardLayout from "../layout/DashboardLayout";
-import ReceptionistDashboard from "../pages/Dashboard/Receptionist/ReceptionistDashboard";
-import Profile from "../pages/Dashboard/Common/ProfileTab";
 import IssueTab from "../pages/Dashboard/Common/IssueTab";
 import PatientTab from "../pages/Dashboard/Common/PatientTab";
 import PatientProfile from "../pages/Dashboard/Common/PatientTab/PatientProfile";
-import DoctorTab from "../pages/Dashboard/Receptionist/DoctorTab";
 import PaymentTab from "../pages/Dashboard/Common/PaymentTab";
 import PaymentPatientProfile from "../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile";
+import Profile from "../pages/Dashboard/Common/ProfileTab";
+import DoctorTab from "../pages/Dashboard/Receptionist/DoctorTab";
+import ReceptionistDashboard from "../pages/Dashboard/Receptionist/ReceptionistDashboard";
+
+import ProtectedRoute from "./ProtectedRoute";
 
 const ReceptionistRoutes = () => {
     return (

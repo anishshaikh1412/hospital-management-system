@@ -1,13 +1,15 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
-import { FaUser, FaPhone, FaCalendarAlt, FaMapMarkerAlt, FaPencilAlt, FaUserPlus, FaSave, FaTimes } from "react-icons/fa";
+import { FaCalendarAlt, FaMapMarkerAlt, FaPencilAlt, FaPhone, FaSave, FaTimes,FaUser } from "react-icons/fa";
 
+// eslint-disable-next-line sonarjs/cognitive-complexity
 const PatientCard = ({ patient, onUpdatePatient }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedPatient, setEditedPatient] = useState({ ...patient });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  const notSpecified = "Not specified";
   // Helper functions
   const formatDate = (dateString) => {
     if (!dateString) return "N/A";
@@ -225,15 +227,13 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                 </button>
               </>
             ) : (
-              <>
-                <button 
+              <button 
                   onClick={toggleEditMode}
                   className="inline-flex items-center px-4 py-2 bg-white hover:bg-gray-100 rounded-md text-primaryColor text-sm font-medium transition-all"
                 >
                   <FaPencilAlt className="mr-2" />
                   Edit Details
                 </button>
-               </>
             )}
           </div>
         </div>
@@ -332,7 +332,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                     <option value="O-">O-</option>
                   </select>
                 ) : (
-                  <p className="text-sm font-medium">{editedPatient?.bloodGroup || "Not specified"}</p>
+                  <p className="text-sm font-medium">{editedPatient?.bloodGroup || notSpecified}</p>
                 )}
               </div>
             </div>
@@ -355,7 +355,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                     className="text-sm font-medium w-full border rounded px-2 py-1"
                   />
                 ) : (
-                  <p className="text-sm font-medium">{editedPatient?.address || "Not specified"}</p>
+                  <p className="text-sm font-medium">{editedPatient?.address || notSpecified}</p>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -370,7 +370,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                       className="text-sm font-medium w-full border rounded px-2 py-1"
                     />
                   ) : (
-                    <p className="text-sm font-medium">{editedPatient?.city || "Not specified"}</p>
+                    <p className="text-sm font-medium">{editedPatient?.city || notSpecified}</p>
                   )}
                 </div>
                 <div>
@@ -384,7 +384,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                       className="text-sm font-medium w-full border rounded px-2 py-1"
                     />
                   ) : (
-                    <p className="text-sm font-medium">{editedPatient?.district || "Not specified"}</p>
+                    <p className="text-sm font-medium">{editedPatient?.district || notSpecified}</p>
                   )}
                 </div>
               </div>
@@ -400,7 +400,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                       className="text-sm font-medium w-full border rounded px-2 py-1"
                     />
                   ) : (
-                    <p className="text-sm font-medium">{editedPatient?.state || "Not specified"}</p>
+                    <p className="text-sm font-medium">{editedPatient?.state || notSpecified}</p>
                   )}
                 </div>
                 <div>
@@ -414,7 +414,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                       className="text-sm font-medium w-full border rounded px-2 py-1"
                     />
                   ) : (
-                    <p className="text-sm font-medium">{editedPatient?.pinCode || "Not specified"}</p>
+                    <p className="text-sm font-medium">{editedPatient?.pinCode || notSpecified}</p>
                   )}
                 </div>
               </div>

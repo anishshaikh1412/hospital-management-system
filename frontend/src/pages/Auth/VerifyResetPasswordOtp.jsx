@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
-import { useLocation, useNavigate, Link } from "react-router-dom";
-import { BASE_URL } from "../../config.js";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaKey,FaUserCircle } from "react-icons/fa";
+import { Link,useLocation, useNavigate } from "react-router-dom";
 import HashLoader from "react-spinners/HashLoader";
-import { FaUserCircle, FaKey } from "react-icons/fa";
+
+import { BASE_URL } from "../../config.js";
 
 const VerifyResetPasswordOtp = () => {
     const location = useLocation();

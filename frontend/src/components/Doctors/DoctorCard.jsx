@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
-import starIcon from "../../assets/images/Star.png";
-import { Link } from "react-router-dom";
 import { BsArrowRight } from "react-icons/bs";
+import { Link } from "react-router-dom";
+
+import starIcon from "../../assets/images/Star.png";
 
 const DoctorCard = ({ doctor }) => {
   const { name, avgRating, totalRating, photo, specialization, experiences } = doctor;

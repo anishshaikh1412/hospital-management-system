@@ -1,9 +1,10 @@
 import { useContext } from "react";
-import { authContext } from "../context/AuthContext";
-import Sidebar from "../components/Dashboard/Layout/Sidebar";
-import Header from "../components/Dashboard/Layout/Header";
+import { Navigate,Outlet } from "react-router-dom";
+
 import Footer from "../components/Dashboard/Layout/Footer";
-import { Outlet, Navigate } from "react-router-dom";
+import Header from "../components/Dashboard/Layout/Header";
+import Sidebar from "../components/Dashboard/Layout/Sidebar";
+import { authContext } from "../context/AuthContext";
 
 const DashboardLayout = () => {
     const { role, token } = useContext(authContext);
@@ -13,7 +14,6 @@ const DashboardLayout = () => {
     }
 
     return (
-        <>
         <div className="flex h-screen">
             <Sidebar role={role} className="flex-shrink-0 fixed" />
             <div className="flex-1 flex flex-col">
@@ -25,7 +25,6 @@ const DashboardLayout = () => {
             </div>          
            
          </div>
-        </>
     );
 };
 

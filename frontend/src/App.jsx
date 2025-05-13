@@ -1,6 +1,8 @@
 import './App.css';
-import Layout from './layout/Layout';
+
 import { Toaster } from 'react-hot-toast';
+
+import Layout from './layout/Layout';
 
 function App() {
    return (

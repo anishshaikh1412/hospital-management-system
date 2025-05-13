@@ -7,7 +7,9 @@ export const paymentIdParamSchema = z.object({
 
 // /payments/by-date?startDate=DD-MM-YYYY&endDate=DD-MM-YYYY
 export const dateRangeQuerySchema = z.object({
-  startDate: z.string().regex(/^\d{2}-\d{2}-\d{4}$/, "Invalid startDate format"),
+  startDate: z
+    .string()
+    .regex(/^\d{2}-\d{2}-\d{4}$/, "Invalid startDate format"),
   endDate: z.string().regex(/^\d{2}-\d{2}-\d{4}$/, "Invalid endDate format"),
 });
 

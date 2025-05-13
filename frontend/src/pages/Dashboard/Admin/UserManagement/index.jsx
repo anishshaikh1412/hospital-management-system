@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { FaPlus, FaUserPlus, FaUsers } from "react-icons/fa";
-import { BASE_URL } from "../../../../config";
 import { toast } from "react-hot-toast";
-import UserTable from "./Components/UserTable";
-import UserStats from "./Components/UserStats";
+import { FaPlus, FaUserPlus, FaUsers } from "react-icons/fa";
+
 import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
+import { BASE_URL } from "../../../../config";
+
+import UserStats from "./Components/UserStats";
+import UserTable from "./Components/UserTable";
 
 const UserManagement = () => {
   // eslint-disable-next-line no-unused-vars

@@ -1,24 +1,24 @@
-import { useEffect, useState } from "react";
 import { 
-  FaCalendar, 
-  FaMoneyBillWave, 
-  FaChartBar, 
+  BarElement, 
+  CategoryScale, 
+  Chart as ChartJS, 
+  Legend, 
+  LinearScale, 
+  Title, 
+  Tooltip} from "chart.js";
+import { useEffect, useState } from "react";
+import { Bar } from "react-chartjs-2";
+import { toast } from "react-hot-toast";
+import { 
   FaArrowLeft, 
   FaArrowRight,
+  FaCalendar, 
+  FaChartBar, 
+  FaMoneyBillWave, 
   FaSpinner
 } from "react-icons/fa";
-import { toast } from "react-hot-toast";
+
 import { BASE_URL } from "../../../../config";
-import { Bar } from "react-chartjs-2";
-import { 
-  Chart as ChartJS, 
-  CategoryScale, 
-  LinearScale, 
-  BarElement, 
-  Title, 
-  Tooltip, 
-  Legend 
-} from "chart.js";
 
 ChartJS.register(
   CategoryScale, 
@@ -36,6 +36,7 @@ const MonthlyPaymentSummary = () => {
 
   useEffect(() => {
     fetchMonthlySummary();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [year]);
 
   const fetchMonthlySummary = async () => {

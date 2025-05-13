@@ -1,11 +1,13 @@
+/* eslint-disable import/no-unresolved */
 /* eslint-disable no-unused-vars */
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
-import patientAvatar from '../../assets/images/patient-avatar.png'
+
 import { HiStar } from 'react-icons/hi'
+import { Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+
+import patientAvatar from '../../assets/images/patient-avatar.png'
 
 const Testimonial = () => {
     return (

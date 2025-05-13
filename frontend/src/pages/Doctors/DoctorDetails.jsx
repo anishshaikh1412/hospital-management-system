@@ -1,12 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useEffect,useState } from 'react';
+import { useParams } from 'react-router-dom';
+
 import starIcon from '../../assets/images/Star.png';
+import Error from '../../components/Error/Error';
+import Loader from '../../components/Loader/Loading';
+
+import { BASE_URL } from './../../config';
 import DoctorAbout from './DoctorAbout';
 import Feedback from './Feedback';
 import SidePanel from './SidePanel';
-import { BASE_URL } from './../../config';
-import Loader from '../../components/Loader/Loading';
-import Error from '../../components/Error/Error';
-import { useParams } from 'react-router-dom';
 
 const DoctorDetails = () => {
     const [tab, setTab] = useState('about');

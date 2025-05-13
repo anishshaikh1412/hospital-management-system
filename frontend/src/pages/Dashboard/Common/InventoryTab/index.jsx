@@ -1,11 +1,12 @@
 import { useContext, useState } from "react";
-import { authContext } from "../../../../context/AuthContext";
-import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
 import { FaPills } from "react-icons/fa";
-import InventoryStats from "../../../../components/Dashboard/Components/InventoryManagement/InventoryStats";
+
 import AddInventoryItem from "../../../../components/Dashboard/Components/InventoryManagement/AddInventoryItem";
-import LowStockAlert from "../../../../components/Dashboard/Components/InventoryManagement/LowStockAlert";
 import InventoryList from "../../../../components/Dashboard/Components/InventoryManagement/InventoryList";
+import InventoryStats from "../../../../components/Dashboard/Components/InventoryManagement/InventoryStats";
+import LowStockAlert from "../../../../components/Dashboard/Components/InventoryManagement/LowStockAlert";
+import TabHeader from "../../../../components/Dashboard/Components/TabHeader";
+import { authContext } from "../../../../context/AuthContext";
 
 const InventoryTab = () => {
   const { role } = useContext(authContext);

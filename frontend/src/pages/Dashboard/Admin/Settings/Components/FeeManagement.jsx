@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
 import { 
-  FaMoneyBillWave, 
-  FaSave, 
-  FaSpinner, 
   FaChevronDown, 
   FaChevronUp,
-  FaExclamationCircle 
-} from "react-icons/fa";
-import { toast } from "react-hot-toast";
+  FaExclamationCircle, 
+  FaMoneyBillWave, 
+  FaSave, 
+  FaSpinner} from "react-icons/fa";
+
 import { BASE_URL } from "../../../../../config";
 
 const FeeManagement = () => {

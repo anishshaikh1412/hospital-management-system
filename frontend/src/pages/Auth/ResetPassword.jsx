@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { BASE_URL } from "../../config.js";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaEye, FaEyeSlash,FaLock, FaUserCircle } from "react-icons/fa";
+import { useLocation, useNavigate } from "react-router-dom";
 import HashLoader from "react-spinners/HashLoader";
-import { FaLock, FaUserCircle, FaEye, FaEyeSlash } from "react-icons/fa";
+
+import { BASE_URL } from "../../config.js";
 
 const ResetPassword = () => {
     const location = useLocation();

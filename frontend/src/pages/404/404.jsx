@@ -1,11 +1,11 @@
-import  { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect,useState } from 'react';
 import { 
   FaArrowLeft, 
-  FaExclamationTriangle, 
   FaEnvelope, 
+  FaExclamationTriangle, 
   FaHome,  
 } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const NotFound = () => {
 

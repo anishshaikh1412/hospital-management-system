@@ -1,19 +1,21 @@
+/* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
-import { useContext, useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { authContext } from "../../../context/AuthContext";
-import { BASE_URL } from '../../../config';
+import { useCallback,useContext, useEffect, useRef, useState } from 'react';
+import { toast } from 'react-hot-toast';
 import {    
-  FaUserCircle, 
-  FaSignOutAlt, 
-  FaSearch, 
-  FaCog,   
   FaChevronDown,
   FaChevronRight,
+  FaCog,   
   FaHome,
   FaRegBookmark,
+  FaSearch, 
+  FaSignOutAlt, 
+  FaUserCircle, 
 } from "react-icons/fa";
-import { toast } from 'react-hot-toast';
+import { useLocation,useNavigate } from 'react-router-dom';
+
+import { BASE_URL } from '../../../config';
+import { authContext } from "../../../context/AuthContext";
 
 const Header = () => {
   const { role, token, handleLogout } = useContext(authContext);

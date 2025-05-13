@@ -1,7 +1,8 @@
-import { useRef, useEffect, useContext } from "react";
-import logo from "../../assets/images/logo.png";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useContext,useEffect, useRef } from "react";
 import { BiMenu } from "react-icons/bi";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+
+import logo from "../../assets/images/logo.png";
 import { authContext } from "../../context/AuthContext";
 
 const navLinks = [

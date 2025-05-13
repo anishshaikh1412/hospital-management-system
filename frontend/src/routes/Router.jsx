@@ -1,26 +1,26 @@
 /* eslint-disable no-unused-vars */
-import { Routes, Route } from "react-router-dom";
-import Home from "../pages/Home";
-import Contact from "../pages/Contact";
-import Services from "../pages/Services";
-import Doctors from "../pages/Doctors/Doctors";
-import DoctorDetails from "../pages/Doctors/DoctorDetails";
-
-import Login from "../pages/Auth/Login";
-import SignUp from "../pages/Auth/SignUp";
-import ConfirmRegistration from "../pages/Auth/ConfirmRegistration";
-import RequestLoginOtp from "../pages/Auth/RequestLoginOtp";
-import VerifyLoginOtp from "../pages/Auth/VerifyLoginOtp";
-import ForgotPassword from "../pages/Auth/ForgotPassword";
-import ResetPassword from "../pages/Auth/ResetPassword";
-import VerifyResetPasswordOtp from "../pages/Auth/VerifyResetPasswordOtp";
-import AdminRoutes from "./AdminRoutes";
-import DoctorRoutes from "./DoctorRoutes";
-import PharmacistRoutes from "./PharmacistRoutes";
-import LabTechnicianRoutes from "./LabTechnicianRoutes";
-import ReceptionistRoutes from "./ReceptionistRoutes";
+import { Route,Routes } from "react-router-dom";
 
 import NotFound from "../pages/404/404";
+import ConfirmRegistration from "../pages/Auth/ConfirmRegistration";
+import ForgotPassword from "../pages/Auth/ForgotPassword";
+import Login from "../pages/Auth/Login";
+import RequestLoginOtp from "../pages/Auth/RequestLoginOtp";
+import ResetPassword from "../pages/Auth/ResetPassword";
+import SignUp from "../pages/Auth/SignUp";
+import VerifyLoginOtp from "../pages/Auth/VerifyLoginOtp";
+import VerifyResetPasswordOtp from "../pages/Auth/VerifyResetPasswordOtp";
+import Contact from "../pages/Contact";
+import DoctorDetails from "../pages/Doctors/DoctorDetails";
+import Doctors from "../pages/Doctors/Doctors";
+import Home from "../pages/Home";
+import Services from "../pages/Services";
+
+import AdminRoutes from "./AdminRoutes";
+import DoctorRoutes from "./DoctorRoutes";
+import LabTechnicianRoutes from "./LabTechnicianRoutes";
+import PharmacistRoutes from "./PharmacistRoutes";
+import ReceptionistRoutes from "./ReceptionistRoutes";
 
 const Router = () => {
     return (

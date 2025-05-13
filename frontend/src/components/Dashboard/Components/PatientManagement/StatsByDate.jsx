@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef, useState } from 'react';
 import Chart from 'chart.js/auto';
-import { FaCalendarAlt, FaUserPlus, FaUserCheck, FaExclamationCircle } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { FaCalendarAlt, FaExclamationCircle,FaUserCheck, FaUserPlus } from 'react-icons/fa';
+
 import { BASE_URL } from '../../../../config';
 
 const StatsByDate = () => {

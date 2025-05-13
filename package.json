@@ -8,7 +8,19 @@
     "start-server": "cd backend && node src/index.js",
     "install-client": "cd frontend && npm install",
     "build-client": "cd frontend && npm run build",
-    "start-client": "cd frontend && npm run dev"
+    "start-client": "cd frontend && npm run dev",
+    "lint-all": "node lint-all.js",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "backend/**/*.js": [
+      "npm --prefix backend run lint",
+      "npm --prefix backend run format"
+    ],
+    "frontend/**/*.js": [
+      "npm --prefix frontend run lint",
+      "npm --prefix frontend run format"
+    ]
   },
   "keywords": [],
   "author": "Rahil Vahora",
@@ -18,5 +30,16 @@
     "chart.js": "^4.4.7",
     "react-chartjs-2": "^5.2.0",
     "react-toastify": "^11.0.5"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "boxen": "^8.0.1",
+    "chalk": "^5.4.1",
+    "concurrently": "^9.1.2",
+    "figlet": "^1.8.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "ora": "^8.2.0"
   }
 }

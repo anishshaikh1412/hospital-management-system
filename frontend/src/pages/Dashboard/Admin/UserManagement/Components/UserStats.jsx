@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { FaUserMd, FaUserShield, FaUsers, FaUserNurse, FaUserCog, FaFlask } from "react-icons/fa";
-import { BASE_URL } from "../../../../../config";
 import { toast } from "react-hot-toast";
+import { FaFlask,FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from "react-icons/fa";
+
+import { BASE_URL } from "../../../../../config";
 
 const UserStats = () => {
   const [stats, setStats] = useState({

@@ -1,7 +1,9 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react'
-import { formateDate } from '../../utils/formateDate'
 import { AiFillStar } from 'react-icons/ai';
+
+import { formateDate } from '../../utils/formateDate'
+
 import FeedbackForm from './FeedbackForm';
 
 const Feedback = ({ reviews, totalRating }) => {

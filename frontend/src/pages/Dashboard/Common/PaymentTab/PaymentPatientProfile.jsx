@@ -1,22 +1,23 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
 import { 
-  FaUser, 
-  FaCreditCard, 
   FaCalendarAlt, 
+  FaClock, 
+  FaCreditCard, 
+  FaDollarSign, 
+  FaFileAlt, 
   FaMapPin, 
   FaPhone, 
-  FaUserMd, 
-  FaClock, 
   FaSync, 
   FaTimes, 
-  FaFileAlt, 
-  FaDollarSign 
-} from "react-icons/fa";
-import { toast } from "react-hot-toast";
+  FaUser, 
+  FaUserMd} from "react-icons/fa";
+
 import { BASE_URL } from "../../../../config";
 
 const formatIndianRupee = (amount) => {
+  // eslint-disable-next-line no-undef
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",

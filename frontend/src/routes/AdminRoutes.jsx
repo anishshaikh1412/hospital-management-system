@@ -1,17 +1,19 @@
 import { Route, Routes } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
+
 import DashboardLayout from "../layout/DashboardLayout";
 import AdminDashboard from "../pages/Dashboard/Admin/AdminDashboard";
-import Profile from "../pages/Dashboard/Common/ProfileTab"
+import Settings from "../pages/Dashboard/Admin/Settings"
 import UserManagement from "../pages/Dashboard/Admin/UserManagement";
 import UserProfile from "../pages/Dashboard/Admin/UserManagement/Components/UserProfile";
+import InventoryTab from "../pages/Dashboard/Common/InventoryTab";
 import IssueTab from "../pages/Dashboard/Common/IssueTab";
-import Settings from "../pages/Dashboard/Admin/Settings"
-import PaymentTab from "../pages/Dashboard/Common/PaymentTab";
-import PaymentPatientProfile from "../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile";
 import PatientTab from "../pages/Dashboard/Common/PatientTab"; 
 import PatientProfile from "../pages/Dashboard/Common/PatientTab/PatientProfile";
-import InventoryTab from "../pages/Dashboard/Common/InventoryTab";
+import PaymentTab from "../pages/Dashboard/Common/PaymentTab";
+import PaymentPatientProfile from "../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile";
+import Profile from "../pages/Dashboard/Common/ProfileTab"
+
+import ProtectedRoute from "./ProtectedRoute";
 
 const AdminRoutes = () => {
     return (

@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { createContext, useEffect, useReducer } from "react";
+
 import { BASE_URL } from "../config.js";
 
 // Define initial state (stored in React state only)
@@ -71,6 +72,7 @@ export const AuthContextProvider = ({ children }) => {
     if (!state.token) {  
       checkUserSession();
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []); 
 
   const handleLogout = async () => {

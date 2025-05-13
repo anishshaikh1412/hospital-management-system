@@ -1,8 +1,11 @@
-import { useState, useEffect } from 'react';
-import DoctorCard from './DoctorCard';
-import { BASE_URL } from './../../config';
-import Loader from '../../components/Loader/Loading';
+// eslint-disable-next-line simple-import-sort/imports
+import { useEffect,useState } from 'react';
+
 import Error from '../../components/Error/Error';
+import Loader from '../../components/Loader/Loading';
+
+import { BASE_URL } from './../../config';
+import DoctorCard from './DoctorCard';
 
 const DoctorList = () => {
     const [doctors, setDoctors] = useState([]);

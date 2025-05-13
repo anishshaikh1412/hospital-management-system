@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaCheck, FaTimes, FaCalendarAlt, FaIdCard, FaSync, FaTrash} from "react-icons/fa";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaCalendarAlt, FaCheck, FaEnvelope, FaIdCard, FaMapMarkerAlt, FaPhone, FaSync, FaTimes, FaTrash} from "react-icons/fa";
+import { useParams } from "react-router-dom";
+
 import { BASE_URL } from "../../../../../config";
 
 const UserProfile = () => {
@@ -12,8 +13,10 @@ const UserProfile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
+  const notProvided = "Not provided";
   useEffect(() => {
     fetchUserData();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const fetchUserData = async () => {
@@ -104,7 +107,7 @@ const UserProfile = () => {
       // Update local state with the new verification status
       setUserData(prev => ({
         ...prev,
-        isVerified: data.user.isVerified  // Use API response for accuracy
+        isVerified: data.user.isVerified // Use API response for accuracy
       }));
       
       toast.success(`User ${data.user.isVerified ? "verified" : "unverified"} successfully`);
@@ -326,28 +329,28 @@ const UserProfile = () => {
                 <FaEnvelope className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Email</p>
-                  <p className="text-gray-700">{userData.email || "Not provided"}</p>
+                  <p className="text-gray-700">{userData.email || notProvided}</p>
                 </div>
               </div>
               <div className="flex items-start">
                 <FaPhone className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Phone</p>
-                  <p className="text-gray-700">{userData.phoneNumber || "Not provided"}</p>
+                  <p className="text-gray-700">{userData.phoneNumber || notProvided}</p>
                 </div>
               </div>
               <div className="flex items-start">
                 <FaCalendarAlt className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Date of Birth</p>
-                  <p className="text-gray-700">{userData.dob || "Not provided"}</p>
+                  <p className="text-gray-700">{userData.dob || notProvided}</p>
                 </div>
               </div>
               <div className="flex items-start">
                 <FaIdCard className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Gender</p>
-                  <p className="text-gray-700">{userData.gender ? userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1) : "Not provided"}</p>
+                  <p className="text-gray-700">{userData.gender ? userData.gender.charAt(0).toUpperCase() + userData.gender.slice(1) : notProvided}</p>
                 </div>
               </div>
             </div>
@@ -364,7 +367,7 @@ const UserProfile = () => {
                 <FaMapMarkerAlt className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>
                   <p className="text-sm text-gray-500">Address</p>
-                  <p className="text-gray-700">{userData.address || "Not provided"}</p>
+                  <p className="text-gray-700">{userData.address || notProvided}</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -372,19 +375,19 @@ const UserProfile = () => {
                 <div className="grid grid-cols-2 gap-4 w-full">
                   <div>
                     <p className="text-sm text-gray-500">City</p>
-                    <p className="text-gray-700">{userData.city || "Not provided"}</p>
+                    <p className="text-gray-700">{userData.city || notProvided}</p>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">District</p>
-                    <p className="text-gray-700">{userData.district || "Not provided"}</p>
+                    <p className="text-gray-700">{userData.district || notProvided}</p>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">State</p>
-                    <p className="text-gray-700">{userData.state || "Not provided"}</p>
+                    <p className="text-gray-700">{userData.state || notProvided}</p>
                   </div>
                   <div>
                     <p className="text-sm text-gray-500">PIN Code</p>
-                    <p className="text-gray-700">{userData.pinCode || "Not provided"}</p>
+                    <p className="text-gray-700">{userData.pinCode || notProvided}</p>
                   </div>
                 </div>
               </div>

@@ -1,20 +1,21 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect, useCallback } from "react";
-import { toast } from "react-hot-toast";
-import { BASE_URL } from "../../../../config";
 import { debounce } from "lodash";
+import { useCallback,useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
 import {
-  FaNotesMedical,
-  FaPrescriptionBottleAlt,
-  FaStethoscope,
-  FaListUl,
   FaCheckCircle,
   FaExclamationTriangle,
-  FaTimes,
-  FaSearch,
+  FaListUl,
+  FaNotesMedical,
   FaPlus,
+  FaPrescriptionBottleAlt,
+  FaSearch,
+  FaStethoscope,
+  FaTimes,
   FaTrashAlt,
 } from "react-icons/fa";
+
+import { BASE_URL } from "../../../../config";
 
 const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   const [formData, setFormData] = useState({
@@ -35,6 +36,7 @@ const DiagnosisForm = ({ visitId, onDiagnosisAdded }) => {
   const [selectedItems, setSelectedItems] = useState([]);
 
   // Debounce search term changes to reduce API calls
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSearch = useCallback(
     debounce((term) => {
       setDebouncedSearchTerm(term);

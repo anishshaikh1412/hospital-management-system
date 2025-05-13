@@ -1,10 +1,11 @@
-import { useState, useContext, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useContext, useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaEnvelope, FaEye, FaEyeSlash,FaLock, FaUserCircle } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import HashLoader from "react-spinners/HashLoader";
-import { authContext } from "../../context/AuthContext.jsx";
+
 import { BASE_URL } from "../../config.js";
-import { FaEnvelope, FaLock, FaUserCircle, FaEye, FaEyeSlash } from "react-icons/fa";
+import { authContext } from "../../context/AuthContext.jsx";
 
 const Login = () => {
     const [formData, setFormData] = useState({ email: "", password: "" });

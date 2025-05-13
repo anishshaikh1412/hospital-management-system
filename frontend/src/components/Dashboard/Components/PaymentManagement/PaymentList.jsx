@@ -1,17 +1,18 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { toast } from "react-hot-toast";
 import { 
-  FaSync, 
-  FaFilter, 
   FaCalendarAlt, 
+  FaChevronLeft,
+  FaChevronRight,
+  FaFilter, 
   FaMoneyBillWave, 
   FaSearch,
-  FaChevronLeft,
-  FaChevronRight
-} from "react-icons/fa";
-import { toast } from "react-hot-toast";
+  FaSync} from "react-icons/fa";
+
 import { BASE_URL } from "../../../../config";
 
 const formatIndianRupee = (amount) => {
+  // eslint-disable-next-line no-undef
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -62,6 +63,7 @@ const PaymentList = ({ onPaymentSelect }) => {
 
   useEffect(() => {
     fetchPayments();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters, searchQuery]);
 
   const handleNextPage = () => {

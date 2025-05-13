@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
-import { FaSort, FaSearch, FaSync, FaFilter, FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import { BASE_URL } from "../../../../../config";
+import { useEffect,useState } from "react";
 import { toast } from "react-hot-toast";
+import { FaChevronLeft, FaChevronRight,FaFilter, FaSearch, FaSort, FaSync } from "react-icons/fa";
 import { Link } from "react-router-dom";
+
+import { BASE_URL } from "../../../../../config";
 
 const UserTable = () => {
   const [users, setUsers] = useState([]);

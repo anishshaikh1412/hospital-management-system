@@ -1,12 +1,12 @@
 /* eslint-disable react/prop-types */
 import { 
-  FaUsersCog, 
-  FaChartLine, 
   FaCalendarAlt, 
-  FaPills, 
-  FaFlask, 
+  FaChartLine, 
   FaCog,
+  FaFlask, 
+  FaPills, 
   FaUserMd,
+  FaUsersCog, 
 } from "react-icons/fa";
 
 const TabHeader = ({ title, subtitle, icon: customIcon }) => {
