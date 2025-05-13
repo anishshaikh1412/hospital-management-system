@@ -8,7 +8,7 @@ const commitMessageFile = process.argv[2];
 console.clear();
 
 // Display header
-console.log(chalk.blue.bold(figlet.textSync("Running Commit Lint", { font: "Ghost" })));
+console.log(chalk.blue.bold(figlet.textSync("Running Commit Lint", { font: "Slant" })));
 console.log("\n");
 
 const spinner = ora("Validating commit message...").start();
