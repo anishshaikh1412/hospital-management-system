@@ -12,21 +12,31 @@ export const addUser = async (req, res) => {
   try {
     const existingAuth = await Auth.findOne({ email });
     if (existingAuth) {
-      return res.status(400).json({ success: false, message: 'User already exists' });
+      return res
+        .status(400)
+        .json({ success: false, message: "User already exists" });
     }
 
     const registrationToken = jwt.sign(
       { email, role },
       process.env.ACCESS_SECRET_KEY,
-      { expiresIn: '1h' }
+      { expiresIn: "1h" },
     );
 
     const registrationLink = `${process.env.FRONTEND_URL}/auth/register?token=${registrationToken}`;
     await sendRegistrationInviteEmail(email, role, registrationLink);
 
-    res.status(200).json({ success: true, message: 'Invitation sent successfully' });
-  } catch (error) {    
-    res.status(500).json({ success: false, message: 'Internal Server Error', error: error.message });
+    res
+      .status(200)
+      .json({ success: true, message: "Invitation sent successfully" });
+  } catch (error) {
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -59,7 +69,13 @@ export const deleteUser = async (req, res) => {
       .status(200)
       .json({ success: true, message: "User deleted successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -97,7 +113,13 @@ export const getAllUsers = async (req, res) => {
       users,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -156,7 +178,11 @@ export const getUser = async (req, res) => {
   } catch (error) {
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error", error:error.message });
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -200,7 +226,11 @@ export const updateUserVerification = async (req, res) => {
   } catch (error) {
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error", error:error.message });
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -234,7 +264,11 @@ export const getUserStats = async (req, res) => {
   } catch (error) {
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error", error:error.message });
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -244,7 +278,13 @@ export const getFees = async (req, res) => {
     const fees = await FeeConfig.find();
     res.status(200).json({ success: true, fees });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -259,7 +299,13 @@ export const getFeeByVisitType = async (req, res) => {
 
     res.status(200).json({ success: true, data: fee });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -267,7 +313,7 @@ export const getFeeByVisitType = async (req, res) => {
 export const upsertFee = async (req, res) => {
   try {
     const { visitType, amount } = req.body;
-    
+
     const updated = await FeeConfig.findOneAndUpdate(
       { visitType },
       {
@@ -286,8 +332,8 @@ export const upsertFee = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: "Internal Server Error", 
-      error:error.message,     
+      message: "Internal Server Error",
+      error: error.message,
     });
   }
 };

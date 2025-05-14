@@ -1,4 +1,4 @@
-import express from 'express';
+import express from "express";
 
 import {
   register,
@@ -13,8 +13,8 @@ import {
   verifyOtp,
   refreshAccessToken,
   resendOtp,
-} from '../controllers/authController.js';
-import { authLimiter } from '../middleware/rateLimit/rateLimiter.js';
+} from "../controllers/authController.js";
+import { authLimiter } from "../middleware/rateLimit/rateLimiter.js";
 import {
   registerSchema,
   loginSchema,
@@ -23,65 +23,60 @@ import {
   resetPasswordSchema,
   refreshTokenSchema,
   logoutSchema,
-} from '../middleware/validations/authValidation.js';
-import { validateBody, validateCookies } from '../middleware/validations/zodValidator.js';
+} from "../middleware/validations/authValidation.js";
+import {
+  validateBody,
+  validateCookies,
+} from "../middleware/validations/zodValidator.js";
 
 const router = express.Router();
 router.use(authLimiter);
 
-router.post('/register', validateBody(registerSchema), register);
+router.post("/register", validateBody(registerSchema), register);
 router.post(
-  '/confirm-registration',
+  "/confirm-registration",
   validateBody(otpVerificationSchema),
-  confirmRegistration
+  confirmRegistration,
 );
-router.post('/login', validateBody(loginSchema), login);
+router.post("/login", validateBody(loginSchema), login);
 router.post(
-  '/refresh-token',
+  "/refresh-token",
   validateCookies(refreshTokenSchema),
-  refreshAccessToken
+  refreshAccessToken,
 );
 router.post(
-  '/logout',
+  "/logout",
   validateCookies(logoutSchema, { optional: true }),
-  logout
+  logout,
 );
 
 router.post(
-  '/request-login-otp',
+  "/request-login-otp",
   validateBody(emailOnlySchema),
-  requestLoginOtp
+  requestLoginOtp,
 );
+router.post("/resend-login-otp", validateBody(emailOnlySchema), resendLoginOtp);
 router.post(
-  '/resend-login-otp',
-  validateBody(emailOnlySchema),
-  resendLoginOtp
-);
-router.post(
-  '/verify-login-otp',
+  "/verify-login-otp",
   validateBody(otpVerificationSchema),
-  verifyLoginOtp
+  verifyLoginOtp,
 );
 
+router.post("/forgot-password", validateBody(emailOnlySchema), forgotPassword);
 router.post(
-  '/forgot-password',
+  "/resend-reset-password-otp",
   validateBody(emailOnlySchema),
-  forgotPassword
+  resendOtp,
 );
 router.post(
-  '/resend-reset-password-otp',
-  validateBody(emailOnlySchema),
-  resendOtp
-);
-router.post(
-  '/verify-reset-password-otp',
+  "/verify-reset-password-otp",
   validateBody(otpVerificationSchema),
-  verifyOtp
+  verifyOtp,
 );
 router.post(
-  '/reset-password',
+  "/reset-password",
   validateBody(resetPasswordSchema),
-  resetPassword
+  resetPassword,
 );
 
 export default router;

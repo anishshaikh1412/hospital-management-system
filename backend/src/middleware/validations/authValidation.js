@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 /**
  * Common validator for email
@@ -6,8 +6,8 @@ import { z } from 'zod';
  */
 const emailSchema = z
   .string()
-  .email('Invalid email format')
-  .max(255, 'Email must be at most 255 characters')
+  .email("Invalid email format")
+  .max(255, "Email must be at most 255 characters")
   .transform((val) => val.trim().toLowerCase());
 
 /**
@@ -16,8 +16,8 @@ const emailSchema = z
  */
 const passwordSchema = z
   .string()
-  .min(4, 'Password must be at least 4 characters')
-  .max(100, 'Password must be at most 100 characters');
+  .min(4, "Password must be at least 4 characters")
+  .max(100, "Password must be at most 100 characters");
 
 /**
  * Common validator for phone number
@@ -25,7 +25,7 @@ const passwordSchema = z
  */
 const phoneNumberSchema = z
   .string()
-  .regex(/^\d{10}$/, 'Phone number must be exactly 10 digits')
+  .regex(/^\d{10}$/, "Phone number must be exactly 10 digits")
   .transform((val) => val.trim());
 
 /**
@@ -34,23 +34,27 @@ const phoneNumberSchema = z
  */
 const otpSchema = z
   .string()
-  .length(6, 'OTP must be exactly 6 digits')
-  .regex(/^\d{6}$/, 'OTP must be numeric');
+  .length(6, "OTP must be exactly 6 digits")
+  .regex(/^\d{6}$/, "OTP must be numeric");
 
 /**
  * Common role enum
  * @type {z.ZodEnum}
  */
-const roleEnum = z.enum(['admin', 'doctor', 'receptionist', 'pharmacist', 'labtechnician'], {
-  message: 'Role must be one of: admin, doctor, receptionist, pharmacist, labtechnician',
-});
+const roleEnum = z.enum(
+  ["admin", "doctor", "receptionist", "pharmacist", "labtechnician"],
+  {
+    message:
+      "Role must be one of: admin, doctor, receptionist, pharmacist, labtechnician",
+  },
+);
 
 /**
  * Common gender enum
  * @type {z.ZodEnum}
  */
-const genderEnum = z.enum(['male', 'female', 'other'], {
-  message: 'Gender must be one of: male, female, other',
+const genderEnum = z.enum(["male", "female", "other"], {
+  message: "Gender must be one of: male, female, other",
 });
 
 /**
@@ -70,16 +74,16 @@ const stringFieldSchema = (fieldName) =>
  */
 export const registerSchema = z
   .object({
-    name: stringFieldSchema('Name'),
+    name: stringFieldSchema("Name"),
     email: emailSchema,
     password: passwordSchema,
     role: roleEnum,
     phoneNumber: phoneNumberSchema,
     gender: genderEnum,
-    specialization: stringFieldSchema('Specialization').optional(),
-    department: stringFieldSchema('Department').optional(),
+    specialization: stringFieldSchema("Specialization").optional(),
+    department: stringFieldSchema("Department").optional(),
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for login (req.body)
@@ -90,7 +94,7 @@ export const loginSchema = z
     email: emailSchema,
     password: passwordSchema,
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for email-only requests (req.body)
@@ -100,7 +104,7 @@ export const emailOnlySchema = z
   .object({
     email: emailSchema,
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for OTP verification (req.body)
@@ -111,7 +115,7 @@ export const otpVerificationSchema = z
     email: emailSchema,
     otp: otpSchema,
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for reset password (req.body)
@@ -122,7 +126,7 @@ export const resetPasswordSchema = z
     email: emailSchema,
     password: passwordSchema,
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for refresh token (req.cookies)
@@ -130,9 +134,9 @@ export const resetPasswordSchema = z
  */
 export const refreshTokenSchema = z
   .object({
-    refreshToken: z.string().min(1, 'Refresh token is required'),
+    refreshToken: z.string().min(1, "Refresh token is required"),
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });
 
 /**
  * Schema for logout (req.cookies)
@@ -143,4 +147,4 @@ export const logoutSchema = z
     refreshToken: z.string().optional(),
     accessToken: z.string().optional(),
   })
-  .strict({ message: 'Unknown fields are not allowed' });
+  .strict({ message: "Unknown fields are not allowed" });

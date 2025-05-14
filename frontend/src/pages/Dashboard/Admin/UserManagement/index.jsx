@@ -38,7 +38,7 @@ const UserManagement = () => {
       setNewUser({ email: '', role: '' });
       toast.success('User added successfully!');
     } catch (error) {
-      toast.error(error ||'Failed to add user');      
+      toast.error(error || 'Failed to add user');
     } finally {
       setLoading(false);
     }

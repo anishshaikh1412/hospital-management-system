@@ -2,11 +2,9 @@ import { Types } from "mongoose";
 import { z } from "zod";
 
 // Custom validator for MongoDB ObjectId
-const objectIdSchema = z
-  .string()
-  .refine((val) => Types.ObjectId.isValid(val), {
-    message: "Invalid MongoDB ObjectId",
-  });
+const objectIdSchema = z.string().refine((val) => Types.ObjectId.isValid(val), {
+  message: "Invalid MongoDB ObjectId",
+});
 
 // Common date string validator
 const dateStringSchema = z

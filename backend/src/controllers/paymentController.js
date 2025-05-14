@@ -39,8 +39,14 @@ export const getAllPayments = async (req, res) => {
       currentPage: parseInt(page),
       data: payments,
     });
-  } catch (error) {   
-    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
+  } catch (error) {
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -81,7 +87,13 @@ export const getPaymentById = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
@@ -128,14 +140,18 @@ export const getPaymentsByDateRange = async (req, res) => {
     console.error("Error filtering payments by date:", error);
     res
       .status(500)
-      .json({ success: false, message: "Internal Server Error", error: error.message });
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };
 
 // GET payments/by-year?year=YYYY
 export const getMonthlyPaymentSummaryByYear = async (req, res) => {
   try {
-    const { year } = req.query; 
+    const { year } = req.query;
 
     const start = new Date(`${year}-01-01T00:00:00.000Z`);
     const end = new Date(`${parseInt(year) + 1}-01-01T00:00:00.000Z`);
@@ -184,6 +200,12 @@ export const getMonthlyPaymentSummaryByYear = async (req, res) => {
       data: formatted,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal Server Error",
+        error: error.message,
+      });
   }
 };

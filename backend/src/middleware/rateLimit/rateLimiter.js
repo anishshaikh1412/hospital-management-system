@@ -11,4 +11,3 @@ export const authLimiter = rateLimit({
   max: 50, // max 10 requests per IP
   message: "Too many requests, please try again later.",
 });
-

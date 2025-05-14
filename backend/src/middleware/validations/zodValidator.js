@@ -6,7 +6,7 @@ import { ZodError } from "zod";
 const defaultOptions = {
   errorMessage: "Validation failed, please check the fields and try again",
   optional: false,
-  transform: undefined, 
+  transform: undefined,
 };
 
 /**
@@ -74,27 +74,32 @@ const createValidator = (key, schema, options = {}) => {
 /**
  * Body Validator
  */
-export const validateBody = (schema, options) => createValidator("body", schema, options);
+export const validateBody = (schema, options) =>
+  createValidator("body", schema, options);
 
 /**
  * Params Validator
  */
-export const validateParams = (schema, options) => createValidator("params", schema, options);
+export const validateParams = (schema, options) =>
+  createValidator("params", schema, options);
 
 /**
  * Query Validator
  */
-export const validateQuery = (schema, options) => createValidator("query", schema, options);
+export const validateQuery = (schema, options) =>
+  createValidator("query", schema, options);
 
 /**
  * Headers Validator
  */
-export const validateHeaders = (schema, options) => createValidator("headers", schema, options);
+export const validateHeaders = (schema, options) =>
+  createValidator("headers", schema, options);
 
 /**
  * Cookies Validator
  */
-export const validateCookies = (schema, options) => createValidator("cookies", schema, options);
+export const validateCookies = (schema, options) =>
+  createValidator("cookies", schema, options);
 
 /**
  * Multi Validator - Handles Multiple Sources (body, params, query, etc.)

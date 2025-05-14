@@ -1,22 +1,22 @@
-import crypto from 'node:crypto';
+import crypto from "node:crypto";
 
-import bcrypt from 'bcryptjs';
+import bcrypt from "bcryptjs";
 
-import Auth from '../models/authSchema.js';
-import User from '../models/userSchema.js';
+import Auth from "../models/authSchema.js";
+import User from "../models/userSchema.js";
 import {
   sendOtpEmail,
   sendRegistrationSuccessEmail,
   sendResetPasswordEmail,
   sendResetPasswordSuccessEmail,
   sendLoginOtpEmail,
-} from '../services/emailService.js';
-import setAuthCookies from '../utils/setAuth.js';
+} from "../services/emailService.js";
+import setAuthCookies from "../utils/setAuth.js";
 import {
   generateAccessToken,
   generateRefreshToken,
   verifyRefreshToken,
-} from '../utils/token.js';
+} from "../utils/token.js";
 
 /**
  * Generate OTP and hash
@@ -27,21 +27,34 @@ const generateOtp = async (saltRounds = 10) => {
   const otp = crypto.randomInt(100000, 999999).toString();
   const salt = await bcrypt.genSalt(saltRounds);
   const hashedOtp = await bcrypt.hash(otp, salt);
-  const otpExpires = Date.now() + 10 * 60 * 1000; 
+  const otpExpires = Date.now() + 10 * 60 * 1000;
   return { otp, hashedOtp, otpExpires };
 };
 
 export const register = async (req, res) => {
-  const { email, password, name, role, phoneNumber, gender, specialization, department } = req.body;
+  const {
+    email,
+    password,
+    name,
+    role,
+    phoneNumber,
+    gender,
+    specialization,
+    department,
+  } = req.body;
   try {
     const existingAuth = await Auth.findOne({ email }).lean();
     if (existingAuth) {
-      return res.status(400).json({ success: false, message: 'Email address already exists' });
+      return res
+        .status(400)
+        .json({ success: false, message: "Email address already exists" });
     }
 
     const existingUser = await User.findOne({ phoneNumber }).lean();
     if (existingUser) {
-      return res.status(400).json({ success: false, message: 'Mobile number already exists' });
+      return res
+        .status(400)
+        .json({ success: false, message: "Mobile number already exists" });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -72,11 +85,19 @@ export const register = async (req, res) => {
 
     await newUser.save();
 
-    await sendOtpEmail(email, 'Confirm Your Registration', otp);
+    await sendOtpEmail(email, "Confirm Your Registration", otp);
 
-    res.status(200).json({ success: true, message: 'User registered successfully' });
-  } catch (error) {   
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(200)
+      .json({ success: true, message: "User registered successfully" });
+  } catch (error) {
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -85,16 +106,20 @@ export const confirmRegistration = async (req, res) => {
   try {
     const authUser = await Auth.findOne({ email });
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     if (authUser.otpExpires < Date.now()) {
-      return res.status(400).json({ success: false, message: 'OTP has expired' });
+      return res
+        .status(400)
+        .json({ success: false, message: "OTP has expired" });
     }
 
     const isOtpValid = await bcrypt.compare(otp, authUser.otp);
     if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: 'Invalid OTP' });
+      return res.status(400).json({ success: false, message: "Invalid OTP" });
     }
 
     authUser.otp = undefined;
@@ -105,36 +130,58 @@ export const confirmRegistration = async (req, res) => {
 
     await sendRegistrationSuccessEmail(
       email,
-      'Registration Successful for The One Healthcare',
-      'Your registration has been successfully verified. Welcome to The One Healthcare!'
+      "Registration Successful for The One Healthcare",
+      "Your registration has been successfully verified. Welcome to The One Healthcare!",
     );
 
-    res.status(200).json({ success: true, message: 'Registration confirmed successfully' });
+    res
+      .status(200)
+      .json({ success: true, message: "Registration confirmed successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
 export const login = async (req, res) => {
   const { email, password } = req.body;
   try {
-    const authUser = await Auth.findOne({ email }).select('+password').lean();
+    const authUser = await Auth.findOne({ email }).select("+password").lean();
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     if (!authUser.isVerified) {
-      return res.status(403).json({ success: false, message: 'User not verified, contact support' });
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "User not verified, contact support",
+        });
     }
 
     const isPasswordMatch = await bcrypt.compare(password, authUser.password);
     if (!isPasswordMatch) {
-      return res.status(400).json({ success: false, message: 'Invalid credentials' });
+      return res
+        .status(400)
+        .json({ success: false, message: "Invalid credentials" });
     }
 
     const user = await User.findOne({ authId: authUser._id }).lean();
     if (!user) {
-      return res.status(400).json({ success: false, message: 'User profile missing, contact support' });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "User profile missing, contact support",
+        });
     }
 
     const accessToken = generateAccessToken(user);
@@ -148,7 +195,13 @@ export const login = async (req, res) => {
       role: user.role,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -157,17 +210,26 @@ export const refreshAccessToken = async (req, res) => {
   try {
     const decoded = verifyRefreshToken(refreshToken);
     if (!decoded) {
-      return res.status(403).json({ success: false, message: 'Invalid refresh token. Please login again.' });
+      return res
+        .status(403)
+        .json({
+          success: false,
+          message: "Invalid refresh token. Please login again.",
+        });
     }
 
     const user = await User.findById(decoded.id).lean();
     if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     const auth = await Auth.findById(user.authId).lean();
     if (!auth) {
-      return res.status(404).json({ success: false, message: 'Auth record not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "Auth record not found" });
     }
 
     const newAccessToken = generateAccessToken(user);
@@ -179,7 +241,13 @@ export const refreshAccessToken = async (req, res) => {
       message: `${user.role} token refreshed`,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -188,13 +256,16 @@ export const requestLoginOtp = async (req, res) => {
   try {
     const user = await Auth.findOne({ email });
     if (!user || !user.isVerified) {
-      return res.status(404).json({ success: false, message: 'User not found or not verified' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found or not verified" });
     }
 
     if (user.otpExpires && user.otpExpires > Date.now()) {
       return res.status(400).json({
         success: false,
-        message: 'OTP already sent. Please wait 10 minutes before requesting a new one.',
+        message:
+          "OTP already sent. Please wait 10 minutes before requesting a new one.",
       });
     }
 
@@ -205,9 +276,15 @@ export const requestLoginOtp = async (req, res) => {
 
     await sendLoginOtpEmail(email, otp);
 
-    res.status(200).json({ success: true, message: 'OTP sent successfully' });
+    res.status(200).json({ success: true, message: "OTP sent successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -216,7 +293,9 @@ export const resendLoginOtp = async (req, res) => {
   try {
     const user = await Auth.findOne({ email });
     if (!user || !user.isVerified) {
-      return res.status(404).json({ success: false, message: 'User not found or not verified' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found or not verified" });
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -226,9 +305,15 @@ export const resendLoginOtp = async (req, res) => {
 
     await sendLoginOtpEmail(email, otp);
 
-    res.status(200).json({ success: true, message: 'OTP resent successfully' });
+    res.status(200).json({ success: true, message: "OTP resent successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -237,16 +322,23 @@ export const verifyLoginOtp = async (req, res) => {
   try {
     const user = await Auth.findOne({ email });
     if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     if (!user.otpExpires || user.otpExpires < Date.now()) {
-      return res.status(400).json({ success: false, message: 'OTP has expired. Please request a new one.' });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "OTP has expired. Please request a new one.",
+        });
     }
 
     const isOtpValid = await bcrypt.compare(otp, user.otp);
     if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: 'Invalid OTP' });
+      return res.status(400).json({ success: false, message: "Invalid OTP" });
     }
 
     user.otp = undefined;
@@ -256,7 +348,12 @@ export const verifyLoginOtp = async (req, res) => {
 
     const userProfile = await User.findOne({ authId: user._id }).lean();
     if (!userProfile) {
-      return res.status(400).json({ success: false, message: 'User profile missing, contact support' });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "User profile missing, contact support",
+        });
     }
 
     const accessToken = generateAccessToken(userProfile);
@@ -269,27 +366,39 @@ export const verifyLoginOtp = async (req, res) => {
       message: `${userProfile.role} login successful`,
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
 export const logout = (req, res) => {
   try {
-    res.clearCookie('refreshToken', {
+    res.clearCookie("refreshToken", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Strict',
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "Strict",
     });
 
-    res.clearCookie('accessToken', {
+    res.clearCookie("accessToken", {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Strict',
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "Strict",
     });
 
-    res.status(200).json({ success: true, message: 'Logged out successfully' });
+    res.status(200).json({ success: true, message: "Logged out successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -298,7 +407,9 @@ export const forgotPassword = async (req, res) => {
   try {
     const authUser = await Auth.findOne({ email });
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -306,11 +417,23 @@ export const forgotPassword = async (req, res) => {
     authUser.otpExpires = otpExpires + 5 * 60 * 1000; // 15 minutes for password reset
     await authUser.save();
 
-    await sendResetPasswordEmail(email, otp, 'Reset Your Password for The One Healthcare');
+    await sendResetPasswordEmail(
+      email,
+      otp,
+      "Reset Your Password for The One Healthcare",
+    );
 
-    res.status(200).json({ success: true, message: 'OTP sent for password reset' });
+    res
+      .status(200)
+      .json({ success: true, message: "OTP sent for password reset" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -319,16 +442,23 @@ export const verifyOtp = async (req, res) => {
   try {
     const authUser = await Auth.findOne({ email });
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     if (!authUser.otpExpires || authUser.otpExpires < Date.now()) {
-      return res.status(400).json({ success: false, message: 'OTP has expired. Please request a new one.' });
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "OTP has expired. Please request a new one.",
+        });
     }
 
     const isOtpValid = await bcrypt.compare(otp, authUser.otp);
     if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: 'Invalid OTP' });
+      return res.status(400).json({ success: false, message: "Invalid OTP" });
     }
 
     authUser.otp = undefined;
@@ -336,9 +466,17 @@ export const verifyOtp = async (req, res) => {
     authUser.otpVerified = true;
     await authUser.save();
 
-    res.status(200).json({ success: true, message: 'OTP verified successfully' });
+    res
+      .status(200)
+      .json({ success: true, message: "OTP verified successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -347,7 +485,9 @@ export const resendOtp = async (req, res) => {
   try {
     const authUser = await Auth.findOne({ email });
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -355,11 +495,21 @@ export const resendOtp = async (req, res) => {
     authUser.otpExpires = otpExpires;
     await authUser.save();
 
-    await sendResetPasswordEmail(email, otp, 'Reset Your Password for The One Healthcare');
+    await sendResetPasswordEmail(
+      email,
+      otp,
+      "Reset Your Password for The One Healthcare",
+    );
 
-    res.status(200).json({ success: true, message: 'OTP resent successfully' });
+    res.status(200).json({ success: true, message: "OTP resent successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };
 
@@ -368,13 +518,15 @@ export const resetPassword = async (req, res) => {
   try {
     const authUser = await Auth.findOne({ email });
     if (!authUser) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
     }
 
     if (!authUser.otpVerified) {
       return res.status(400).json({
         success: false,
-        message: 'OTP verification is required before resetting password',
+        message: "OTP verification is required before resetting password",
       });
     }
 
@@ -385,12 +537,20 @@ export const resetPassword = async (req, res) => {
 
     await sendResetPasswordSuccessEmail(
       email,
-      'Password Changed Successfully for The One Healthcare',
-      'Your password has been successfully changed. If this was not you, please contact support immediately.'
+      "Password Changed Successfully for The One Healthcare",
+      "Your password has been successfully changed. If this was not you, please contact support immediately.",
     );
 
-    res.status(200).json({ success: true, message: 'Password reset successfully' });
+    res
+      .status(200)
+      .json({ success: true, message: "Password reset successfully" });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal server error', error:error.message });
+    res
+      .status(500)
+      .json({
+        success: false,
+        message: "Internal server error",
+        error: error.message,
+      });
   }
 };

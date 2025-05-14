@@ -1,4 +1,4 @@
-import express from 'express';
+import express from "express";
 
 import {
   addUser,
@@ -10,8 +10,8 @@ import {
   getFees,
   getFeeByVisitType,
   upsertFee,
-} from '../controllers/adminController.js';
-import { authenticate, restrict } from '../middleware/auth/authMiddleware.js';
+} from "../controllers/adminController.js";
+import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
 import {
   addUserBodySchema,
   userIdParamSchema,
@@ -21,75 +21,87 @@ import {
   getFeesQuerySchema,
   getFeeByVisitTypeParamsSchema,
   upsertFeeBodySchema,
-} from '../middleware/validations/adminValidation.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validations/zodValidator.js';
+} from "../middleware/validations/adminValidation.js";
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from "../middleware/validations/zodValidator.js";
 
 const router = express.Router();
 
 // Central middleware for auth and restriction
-router.use(authenticate, restrict('admin'));
+router.use(authenticate, restrict("admin"));
 
 // Add user
 router.post(
-  '/addUser',  
-  validateBody(addUserBodySchema, { errorMessage: 'Invalid user data' }),
-  addUser
+  "/addUser",
+  validateBody(addUserBodySchema, { errorMessage: "Invalid user data" }),
+  addUser,
 );
 
 // Delete user
 router.delete(
-  '/user/:id',  
-  validateParams(userIdParamSchema, { errorMessage: 'Invalid user ID' }),
-  deleteUser
+  "/user/:id",
+  validateParams(userIdParamSchema, { errorMessage: "Invalid user ID" }),
+  deleteUser,
 );
 
 // Get user by ID
 router.get(
-  '/user/:id', 
-  validateParams(userIdParamSchema, { errorMessage: 'Invalid user ID' }),
-  getUser
+  "/user/:id",
+  validateParams(userIdParamSchema, { errorMessage: "Invalid user ID" }),
+  getUser,
 );
 
 // Get all users
 router.get(
-  '/users',
-  validateQuery(getAllUsersQuerySchema, { errorMessage: 'Invalid query parameters' }),
-  getAllUsers
+  "/users",
+  validateQuery(getAllUsersQuerySchema, {
+    errorMessage: "Invalid query parameters",
+  }),
+  getAllUsers,
 );
 
 // Update user verification
 router.patch(
-  '/user/:id/verify', 
-  validateParams(updateUserVerificationParamsSchema, { errorMessage: 'Invalid user ID' }),
-  updateUserVerification
+  "/user/:id/verify",
+  validateParams(updateUserVerificationParamsSchema, {
+    errorMessage: "Invalid user ID",
+  }),
+  updateUserVerification,
 );
 
 // Get user stats
 router.get(
-  '/users/stats', 
+  "/users/stats",
   validateQuery(getUserStatsQuerySchema, { optional: true }),
-  getUserStats
+  getUserStats,
 );
 
 // Get all fees
 router.get(
-  '/fees',  
+  "/fees",
   validateQuery(getFeesQuerySchema, { optional: true }),
-  getFees
+  getFees,
 );
 
 // Get fee by visit type
 router.get(
-  '/fees/:visitType',
-  validateParams(getFeeByVisitTypeParamsSchema, { errorMessage: 'Invalid visit type' }),
-  getFeeByVisitType
+  "/fees/:visitType",
+  validateParams(getFeeByVisitTypeParamsSchema, {
+    errorMessage: "Invalid visit type",
+  }),
+  getFeeByVisitType,
 );
 
 // Upsert fee configuration
 router.put(
-  '/fees', 
-  validateBody(upsertFeeBodySchema, { errorMessage: 'Invalid fee configuration' }),
-  upsertFee
+  "/fees",
+  validateBody(upsertFeeBodySchema, {
+    errorMessage: "Invalid fee configuration",
+  }),
+  upsertFee,
 );
 
 export default router;
