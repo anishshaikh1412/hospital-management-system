@@ -1,7 +1,8 @@
 /**
  * Global error handling middleware
  */
-const errorHandler = (err, req, res) => {
+// eslint-disable-next-line no-unused-vars
+const errorHandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
 
   // Log error for server-side debugging

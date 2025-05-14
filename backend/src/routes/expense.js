@@ -1,51 +1,53 @@
 import express from "express";
 
 import {
-  getExpensesByDate,
-  getExpensesByDateRange,
+  getExpenseByDate,  
   getExpenseById,
   updateExpense,
   deleteExpense,
   getExpenseStats,
 } from "../controllers/expenseController.js";
 import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { getExpenseByDateQuerySchema, getExpenseByIdParamsSchema, updateExpenseParamsSchema, updateExpenseBodySchema, deleteExpenseParamsSchema, getExpenseStatsQuerySchema } from '../middleware/validations/expenseSchemas.js';
+import { validateBody, validateParams, validateQuery } from "../middleware/validations/zodValidator.js";
+
 
 const router = express.Router();
 
 router.get(
-  "/by-date",
+  "/date",
   authenticate,
   restrict("admin", "pharmacist"),
-  getExpensesByDate,
-);
-router.get(
-  "/range",
-  authenticate,
-  restrict("admin", "pharmacist"),
-  getExpensesByDateRange,
+  validateQuery(getExpenseByDateQuerySchema),
+  getExpenseByDate
 );
 router.get(
   "/stats",
   authenticate,
   restrict("admin", "pharmacist"),
+  validateQuery(getExpenseStatsQuerySchema),
   getExpenseStats,
 );
 router.get(
   "/:id",
   authenticate,
   restrict("admin", "pharmacist"),
+  validateParams(getExpenseByIdParamsSchema),
   getExpenseById,
 );
 router.put(
   "/:id",
   authenticate,
   restrict("admin", "pharmacist"),
+  validateParams(updateExpenseParamsSchema),
+  validateBody(updateExpenseBodySchema),
   updateExpense,
 );
 router.delete(
   "/:id",
   authenticate,
   restrict("admin", "pharmacist"),
+  validateParams(deleteExpenseParamsSchema),
   deleteExpense,
 );
 

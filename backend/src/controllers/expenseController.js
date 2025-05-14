@@ -1,75 +1,97 @@
 import Inventory from "../models/InventorySchema.js";
 
 // expenses by Date
-export const getExpensesByDate = async (req, res) => {
+export const getExpenseByDate = async (req, res) => {
   try {
-    const { date } = req.query;
-    if (!date)
-      return res
-        .status(400)
-        .json({ success: false, message: "Date is required" });
+    // Destructure and validate query parameters
+    const { date, startDate, endDate, page = 1, limit = 20 } = req.query;
 
-    const start = new Date(date);
-    start.setUTCHours(0, 0, 0, 0);
+    // Validate pagination params
+    const pageNum = parseInt(page, 10);
+    const limitNum = parseInt(limit, 10);
+    if (isNaN(pageNum) || pageNum < 1 || isNaN(limitNum) || limitNum < 1) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid page or limit parameters',
+      });
+    }
+    if (limitNum > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'Limit cannot exceed 100',
+      });
+    }
+    const skip = (pageNum - 1) * limitNum;
 
-    const end = new Date(start);
-    end.setUTCDate(start.getUTCDate() + 1); // next day midnight
-
-    const items = await Inventory.find({
-      purchaseDate: { $gte: start, $lt: end },
-    }).lean();
-
-    res.status(200).json({
-      success: true,
-      date,
-      totalItems: items.length,
-      totalCost: items.reduce((acc, item) => acc + (item.totalCost || 0), 0),
-      data: items,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
-  }
-};
-
-// expenses by date range
-export const getExpensesByDateRange = async (req, res) => {
-  try {
-    const { startDate, endDate } = req.query;
-    if (!startDate || !endDate) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Start and end date are required" });
+    // Validate and process dates
+    let start, end, responseDate;
+    if (date) {
+      start = new Date(date);
+      if (isNaN(start.getTime())) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid date format',
+        });
+      }
+      start.setHours(0, 0, 0, 0);
+      end = new Date(start);
+      end.setUTCDate(start.getUTCDate() + 1);
+      responseDate = date;
+    } else if (startDate && endDate) {
+      start = new Date(startDate);
+      end = new Date(endDate);
+      if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid startDate or endDate format',
+        });
+      }
+      if (start > end) {
+        return res.status(400).json({
+          success: false,
+          message: 'startDate cannot be after endDate',
+        });
+      }
+      start.setHours(0, 0, 0, 0);
+      end.setHours(0, 0, 0, 0);
+      end.setUTCDate(end.getUTCDate() + 1);
+      responseDate = `${startDate} - ${endDate}`;
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: 'Please provide a date or date range',
+      });
     }
 
-    const start = new Date(startDate);
-    start.setUTCHours(0, 0, 0, 0);
+    // Query database
+    const filter = { purchaseDate: { $gte: start, $lt: end } };
+    const [items, totalItems] = await Promise.all([
+      Inventory.find(filter).skip(skip).limit(limitNum).lean(),
+      Inventory.countDocuments(filter),
+    ]);
 
-    const end = new Date(endDate);
-    end.setUTCHours(23, 59, 59, 999);
+    // Calculate total cost
+    const totalCost = items.reduce((sum, item) => sum + (item.totalCost || 0), 0);
 
-    const items = await Inventory.find({
-      purchaseDate: { $gte: start, $lt: end },
-    }).lean();
-
+    // Send response
     res.status(200).json({
       success: true,
-      totalItems: items.length,
-      totalCost: items.reduce((sum, item) => sum + (item.totalCost || 0), 0),
+      date: responseDate,
+      totalItems,
+      totalPages: Math.ceil(totalItems / limitNum),
+      totalCost,
       data: items,
     });
   } catch (error) {
+    console.error('Error in getExpenseByDate:', error); // Log for debugging
     res.status(500).json({
       success: false,
-      message: "Internal server error",
-      error: error.message,
+      message: 'Internal server error',
     });
   }
 };
 
+// expense by id
 export const getExpenseById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -90,6 +112,7 @@ export const getExpenseById = async (req, res) => {
   }
 };
 
+// update expense by id
 export const updateExpense = async (req, res) => {
   try {
     const { id } = req.params;
@@ -122,6 +145,7 @@ export const updateExpense = async (req, res) => {
   }
 };
 
+// delete expense by id
 export const deleteExpense = async (req, res) => {
   try {
     const { id } = req.params;
@@ -144,35 +168,46 @@ export const deleteExpense = async (req, res) => {
   }
 };
 
+// get all expenses stats
 export const getExpenseStats = async (req, res) => {
   try {
-    const totalAgg = await Inventory.aggregate([
-      { $group: { _id: undefined, total: { $sum: "$totalCost" } } },
-    ]);
-    const totalExpense = totalAgg[0]?.total || 0;
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 7);
 
-    const categoryAgg = await Inventory.aggregate([
-      { $group: { _id: "$type", total: { $sum: "$totalCost" } } },
-      { $sort: { total: -1 } },
-    ]);
-
-    const recent7Days = await Inventory.aggregate([
+    const [result] = await Inventory.aggregate([
       {
-        $group: {
-          _id: { $dateToString: { format: "%Y-%m-%d", date: "$purchaseDate" } },
-          total: { $sum: "$totalCost" },
+        $facet: {
+          totalExpense: [
+            { $group: { _id: undefined, total: { $sum: "$totalCost" } } },
+          ],
+          categoryBreakdown: [
+            { $group: { _id: "$type", total: { $sum: "$totalCost" } } },
+            { $sort: { total: -1 } },
+          ],
+          recentDailySpend: [
+            { $match: { purchaseDate: { $gte: startDate } } },
+            {
+              $group: {
+                _id: { $dateToString: { format: "%Y-%m-%d", date: "$purchaseDate" } },
+                total: { $sum: "$totalCost" },
+              },
+            },
+            { $sort: { _id: -1 } },
+          ],
         },
       },
-      { $sort: { _id: -1 } },
-      { $limit: 7 },
     ]);
+
+    const totalExpense = result.totalExpense[0]?.total || 0;
+    const categoryBreakdown = result.categoryBreakdown || [];
+    const recentDailySpend = result.recentDailySpend || [];
 
     res.status(200).json({
       success: true,
       data: {
         totalExpense,
-        categoryBreakdown: categoryAgg,
-        recentDailySpend: recent7Days,
+        categoryBreakdown,
+        recentDailySpend,
       },
     });
   } catch (error) {
