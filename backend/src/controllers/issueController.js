@@ -1,5 +1,5 @@
-import Issue from "../models/IssueSchema.js";
-import User from "../models/UserSchema.js";
+import Issue from "../models/issueSchema.js";
+import User from "../models/userSchema.js";
 
 export const createIssue = async (req, res) => {
   try {

@@ -1,4 +1,4 @@
-import Visits from "../models/VisitSchema.js";
+import Visits from "../models/visitSchema.js";
 
 // get patients registered in a specific dates
 export const getStatsByDate = async (req, res) => {

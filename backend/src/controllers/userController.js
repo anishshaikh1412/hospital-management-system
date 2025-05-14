@@ -1,59 +1,47 @@
-import UserDetails from "../models/UserDetailsSchema.js";
-import User from "../models/UserSchema.js";
+/* eslint-disable security/detect-object-injection */
+import UserDetails from '../models/userDetailsSchema.js';
+import User from '../models/userSchema.js';
 
 export const getMyProfile = async (req, res) => {
   try {
-    const userId = req.userId;
+    const { userId } = req;
 
-    let userInfo = undefined;
     const user = await User.findById(userId)
-      .select("-createdAt -updatedAt")
-      .lean(); // Convert to plain object
+      .select('-createdAt -updatedAt -__v -authId -userDetailsId')
+      .lean();
 
     if (!user) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
+      return res.status(404).json({ success: false, message: 'User not found' });
     }
-
-    userInfo = user;
 
     res.status(200).json({
       success: true,
-      message: "User profile retrieved successfully",
-      data: userInfo,
+      message: 'User profile retrieved successfully',
+      data: user,
     });
-  } catch (err) {
-    console.error("Error fetching user profile:", err);
-    res
-      .status(401)
-      .json({ success: false, message: "Invalid or expired token" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
   }
 };
 
 export const getFullProfile = async (req, res) => {
   try {
-    const userId = req.userId;
+    const { userId } = req;
 
     const user = await User.findById(userId)
-      .select("-createdAt -updatedAt -__v -authId") // Exclude sensitive fields
+      .select('-createdAt -updatedAt -__v -authId')
       .lean();
 
     if (!user) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
+      return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    const userDetails = await UserDetails.findOne({ _id: user.userDetailsId })
-      .select("-createdAt -updatedAt -userId -_id") // Exclude sensitive fields
-      .lean();
+    const userDetails = user.userDetailsId
+      ? await UserDetails.findById(user.userDetailsId)
+          .select('-createdAt -updatedAt -__v -userId')
+          .lean()
+      : {};
 
-    // if(!userDetails){
-    //   return res.status(404).json({ success: false, message: "User Details not found" });
-    // }
-
-    // Merge all data into a single object
     const fullProfile = {
       ...user,
       ...userDetails,
@@ -61,89 +49,70 @@ export const getFullProfile = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: "Full user profile retrieved successfully",
+      message: 'Full user profile retrieved successfully',
       data: fullProfile,
     });
-  } catch (err) {
-    console.error("Error fetching user profile:", err);
-    res
-      .status(401)
-      .json({ success: false, message: "Invalid or expired token" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
   }
 };
 
 export const updateProfile = async (req, res) => {
   try {
-    const userId = req.userId; // Extract userId from the request object
+    const { userId } = req;
+    const updates = req.body;
 
-    const user = await User.findById(userId)
-      .select("-createdAt -updatedAt -__v")
-      .lean();
-
+    const user = await User.findById(userId);
     if (!user) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
+      return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    const allowedUserFields = [
-      "name",
-      "phoneNumber",
-      "specialization",
-      "department",
-    ];
-    const allowedUserDetailsFields = [
-      "dob",
-      "address",
-      "city",
-      "state",
-      "district",
-      "bio",
-      "education",
-      "experience",
-      "pinCode",
+    const userFields = ['name', 'phoneNumber', 'specialization', 'department', 'photo'];
+    const userDetailsFields = [
+      'dob',
+      'address',
+      'city',
+      'state',
+      'district',
+      'bio',
+      'education',
+      'experiences',
+      'pinCode',
     ];
 
     const userUpdates = {};
     const userDetailsUpdates = {};
 
-    // Separate fields based on allowed lists
-    Object.keys(req.body).forEach((key) => {
-      if (allowedUserFields.includes(key)) {
-        // eslint-disable-next-line security/detect-object-injection
-        userUpdates[key] = req.body[key];
-      } else if (allowedUserDetailsFields.includes(key)) {
-        // eslint-disable-next-line security/detect-object-injection
-        userDetailsUpdates[key] = req.body[key];
-      } else {
-        return res.status(400).json({
-          success: false,
-          message: `Field '${key}' cannot be updated`,
-        });
+    Object.keys(updates).forEach((key) => {
+      if (userFields.includes(key)) {
+        userUpdates[key] = updates[key];
+      } else if (userDetailsFields.includes(key)) {
+        userDetailsUpdates[key] = updates[key];
       }
     });
 
-    if (Object.keys(userUpdates).length > 0) {
-      await User.findByIdAndUpdate(
-        userId,
-        { $set: userUpdates },
-        { new: true },
-      );
+    if (Object.keys(userUpdates).length === 0 && Object.keys(userDetailsUpdates).length === 0) {
+      return res.status(400).json({ success: false, message: 'No valid fields provided for update' });
     }
+
+    let userDetailsId = user.userDetailsId;
 
     if (Object.keys(userDetailsUpdates).length > 0) {
-      await UserDetails.findOneAndUpdate(
-        { userId: userId },
+      const userDetails = await UserDetails.findOneAndUpdate(
+        { userId },
         { $set: userDetailsUpdates },
-        { new: true, upsert: true },
+        { new: true, upsert: true }
       );
+      userDetailsId = userDetails._id;
     }
 
-    res
-      .status(200)
-      .json({ success: true, message: "Profile updated successfully" });
-  } catch (err) {
-    console.error("Error updating user profile:", err);
-    res.status(500).json({ success: false, message: "Internal server error" });
+    if (Object.keys(userUpdates).length > 0 || userDetailsId !== user.userDetailsId) {
+      userUpdates.userDetailsId = userDetailsId;
+      await User.findByIdAndUpdate(userId, { $set: userUpdates }, { new: true });
+    }
+
+    res.status(200).json({ success: true, message: 'Profile updated successfully' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
   }
 };

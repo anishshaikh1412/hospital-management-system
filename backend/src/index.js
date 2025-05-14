@@ -10,18 +10,18 @@ import xss from "xss-clean";
 
 import corsOptions from "./config/corsOptions.js";
 import connectDB from "./config/db.js";
-import errorHandler from "./middleware/error/errorHandler.js";
+// import errorHandler from "./middleware/error/errorHandler.js";
 import notFound from "./middleware/error/notFound.js";
 import { limiter } from "./middleware/rateLimit/rateLimiter.js";
-import adminRoute from "./routes/admin.js";
-import authRoute from "./routes/auth.js";
-import doctorRoute from "./routes/doctor.js";
-import expenseRoute from "./routes/expense.js";
-import inventoryRoute from "./routes/inventory.js";
-import issueRoute from "./routes/issue.js";
-import patientRoute from "./routes/patient.js";
-import paymentRoute from "./routes/payment.js";
-import userRoute from "./routes/user.js";
+import adminRoute from "./routes/adminRoute.js";
+import authRoute from "./routes/authRoute.js";
+import doctorRoute from "./routes/doctorRoute.js";
+import expenseRoute from "./routes/expenseRoute.js";
+import inventoryRoute from "./routes/inventoryRoute.js";
+import issueRoute from "./routes/issueRoute.js";
+import patientRoute from "./routes/patientRoute.js";
+import paymentRoute from "./routes/paymentRoute.js";
+import userRoute from "./routes/userRoute.js";
 
 dotenv.config();
 
@@ -56,7 +56,7 @@ app.use("/api/v1/issues", issueRoute);
 app.use("/api/v1/patients", patientRoute);
 
 // Error Handling Middleware
-app.use(errorHandler);
+// app.use(errorHandler);
 
 // 404 Route
 app.use(notFound);

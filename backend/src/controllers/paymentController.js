@@ -1,7 +1,7 @@
-import Patient from "../models/PatientSchema.js";
-import Payment from "../models/PaymentSchema.js";
-import User from "../models/UserSchema.js";
-import Visit from "../models/VisitSchema.js";
+import Patient from "../models/patientSchema.js";
+import Payment from "../models/paymentSchema.js";
+import User from "../models/userSchema.js";
+import Visit from "../models/visitSchema.js";
 
 // GET payments/
 export const getAllPayments = async (req, res) => {
@@ -39,9 +39,8 @@ export const getAllPayments = async (req, res) => {
       currentPage: parseInt(page),
       data: payments,
     });
-  } catch (error) {
-    console.error("Error fetching payments:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+  } catch (error) {   
+    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -82,8 +81,7 @@ export const getPaymentById = async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("Error fetching full payment details:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -130,20 +128,14 @@ export const getPaymentsByDateRange = async (req, res) => {
     console.error("Error filtering payments by date:", error);
     res
       .status(500)
-      .json({ success: false, message: "Internal Server Error", error });
+      .json({ success: false, message: "Internal Server Error", error: error.message });
   }
 };
 
 // GET payments/by-year?year=YYYY
 export const getMonthlyPaymentSummaryByYear = async (req, res) => {
   try {
-    const { year } = req.query;
-    if (!year) {
-      return res.status(400).json({
-        success: false,
-        message: "Please provide a year (e.g., 2024)",
-      });
-    }
+    const { year } = req.query; 
 
     const start = new Date(`${year}-01-01T00:00:00.000Z`);
     const end = new Date(`${parseInt(year) + 1}-01-01T00:00:00.000Z`);
@@ -192,7 +184,6 @@ export const getMonthlyPaymentSummaryByYear = async (req, res) => {
       data: formatted,
     });
   } catch (error) {
-    console.error("Error fetching monthly summary:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
   }
 };

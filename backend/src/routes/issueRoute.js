@@ -15,7 +15,7 @@ import {
   updateIssueSchema,
   assignIssueSchema,
   issueIdParamSchema,
-} from "../middleware/validations/issueSchemas.js";
+} from "../middleware/validations/issueValidation.js";
 import {
   validateBody,
   validateParams,

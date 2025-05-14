@@ -96,10 +96,10 @@ function Header() {
                 <Link
                   to={`${
                     role === 'doctor'
-                      ? '/doctors/profile/me'
+                      ? '/doctors/profile/profile'
                       : role === 'admin'
                         ? '/admin/dashboard'
-                        : 'users/profile/me'
+                        : 'users/profile/profile'
                   }`}
                 >
                   <figure className="w-[35px] h-[35px] rounded-full cursor-pointer">

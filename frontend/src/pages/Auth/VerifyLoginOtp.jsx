@@ -97,7 +97,7 @@ const VerifyLoginOtp = () => {
 
   const fetchUserRole = async () => {
     try {
-      const res = await fetch(`${BASE_URL}/users/me`, {
+      const res = await fetch(`${BASE_URL}/users/profile`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

@@ -11,7 +11,7 @@ const UserManagement = () => {
   // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
   const [loading, setLoading] = useState(true);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
-  const [newUser, setNewUser] = useState({ email: '', role: '', name: '' });
+  const [newUser, setNewUser] = useState({ email: '', role: '' });
 
   const handleAddUser = async () => {
     if (!newUser.email || !newUser.role) {
@@ -35,11 +35,10 @@ const UserManagement = () => {
       // Refresh the user list
 
       setShowAddUserModal(false);
-      setNewUser({ email: '', role: '', name: '' });
+      setNewUser({ email: '', role: '' });
       toast.success('User added successfully!');
     } catch (error) {
-      toast.error('Failed to add user');
-      console.error('Add User Error:', error);
+      toast.error(error ||'Failed to add user');      
     } finally {
       setLoading(false);
     }

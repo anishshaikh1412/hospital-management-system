@@ -14,7 +14,7 @@ import {
   inventoryIdParamSchema,
   updateInventorySchema,
   addInventorySchema,
-} from "../middleware/validations/inventorySchemas.js";
+} from "../middleware/validations/inventoryValidation.js";
 import {
   validateBody,
   validateParams,

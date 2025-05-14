@@ -1,4 +1,4 @@
-import Inventory from "../models/InventorySchema.js";
+import Inventory from "../models/inventorySchema.js";
 
 // expenses by Date
 export const getExpenseByDate = async (req, res) => {
@@ -12,13 +12,13 @@ export const getExpenseByDate = async (req, res) => {
     if (isNaN(pageNum) || pageNum < 1 || isNaN(limitNum) || limitNum < 1) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid page or limit parameters',
+        message: "Invalid page or limit parameters",
       });
     }
     if (limitNum > 100) {
       return res.status(400).json({
         success: false,
-        message: 'Limit cannot exceed 100',
+        message: "Limit cannot exceed 100",
       });
     }
     const skip = (pageNum - 1) * limitNum;
@@ -30,7 +30,7 @@ export const getExpenseByDate = async (req, res) => {
       if (isNaN(start.getTime())) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid date format',
+          message: "Invalid date format",
         });
       }
       start.setHours(0, 0, 0, 0);
@@ -43,13 +43,13 @@ export const getExpenseByDate = async (req, res) => {
       if (isNaN(start.getTime()) || isNaN(end.getTime())) {
         return res.status(400).json({
           success: false,
-          message: 'Invalid startDate or endDate format',
+          message: "Invalid startDate or endDate format",
         });
       }
       if (start > end) {
         return res.status(400).json({
           success: false,
-          message: 'startDate cannot be after endDate',
+          message: "startDate cannot be after endDate",
         });
       }
       start.setHours(0, 0, 0, 0);
@@ -59,7 +59,7 @@ export const getExpenseByDate = async (req, res) => {
     } else {
       return res.status(400).json({
         success: false,
-        message: 'Please provide a date or date range',
+        message: "Please provide a date or date range",
       });
     }
 
@@ -71,7 +71,10 @@ export const getExpenseByDate = async (req, res) => {
     ]);
 
     // Calculate total cost
-    const totalCost = items.reduce((sum, item) => sum + (item.totalCost || 0), 0);
+    const totalCost = items.reduce(
+      (sum, item) => sum + (item.totalCost || 0),
+      0,
+    );
 
     // Send response
     res.status(200).json({
@@ -83,10 +86,10 @@ export const getExpenseByDate = async (req, res) => {
       data: items,
     });
   } catch (error) {
-    console.error('Error in getExpenseByDate:', error); // Log for debugging
+    console.error("Error in getExpenseByDate:", error); // Log for debugging
     res.status(500).json({
       success: false,
-      message: 'Internal server error',
+      message: "Internal server error",
     });
   }
 };
@@ -188,7 +191,9 @@ export const getExpenseStats = async (req, res) => {
             { $match: { purchaseDate: { $gte: startDate } } },
             {
               $group: {
-                _id: { $dateToString: { format: "%Y-%m-%d", date: "$purchaseDate" } },
+                _id: {
+                  $dateToString: { format: "%Y-%m-%d", date: "$purchaseDate" },
+                },
                 total: { $sum: "$totalCost" },
               },
             },

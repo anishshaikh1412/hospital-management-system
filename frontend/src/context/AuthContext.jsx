@@ -45,7 +45,7 @@ export const AuthContextProvider = ({ children }) => {
   useEffect(() => {
     const checkUserSession = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/users/me`, {
+        const response = await fetch(`${BASE_URL}/users/profile`, {
           method: 'GET',
           credentials: 'include',
         });

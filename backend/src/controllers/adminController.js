@@ -1,44 +1,32 @@
 import jwt from "jsonwebtoken";
 
-import Auth from "../models/AuthSchema.js";
-import FeeConfig from "../models/FeeConfigSchema.js";
-import UserDetails from "../models/UserDetailsSchema.js";
-import User from "../models/UserSchema.js";
+import Auth from "../models/authSchema.js";
+import FeeConfig from "../models/feeConfigSchema.js";
+import UserDetails from "../models/userDetailsSchema.js";
+import User from "../models/userSchema.js";
 import { sendRegistrationInviteEmail } from "../services/emailService.js";
 
 // Admin adds the user to the database
 export const addUser = async (req, res) => {
   const { email, role } = req.body;
   try {
-    if (!email || !role) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Email and role required" });
-    }
-
     const existingAuth = await Auth.findOne({ email });
     if (existingAuth) {
-      return res.status(400).json({ message: "User already exists" });
+      return res.status(400).json({ success: false, message: 'User already exists' });
     }
 
     const registrationToken = jwt.sign(
       { email, role },
       process.env.ACCESS_SECRET_KEY,
-      { expiresIn: "1h" },
+      { expiresIn: '1h' }
     );
 
-    // Send email with registration link
     const registrationLink = `${process.env.FRONTEND_URL}/auth/register?token=${registrationToken}`;
-    // console.log("registrationLink", registrationLink);
     await sendRegistrationInviteEmail(email, role, registrationLink);
 
-    res.status(200).json({ message: "Invitation sent successfully!" });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal Server Error",
-      error: error.message,
-    });
+    res.status(200).json({ success: true, message: 'Invitation sent successfully' });
+  } catch (error) {    
+    res.status(500).json({ success: false, message: 'Internal Server Error', error: error.message });
   }
 };
 
@@ -71,8 +59,7 @@ export const deleteUser = async (req, res) => {
       .status(200)
       .json({ success: true, message: "User deleted successfully" });
   } catch (error) {
-    console.error("Error deleting user:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error: error.message });
   }
 };
 
@@ -110,8 +97,7 @@ export const getAllUsers = async (req, res) => {
       users,
     });
   } catch (error) {
-    console.error("Error fetching users:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -168,10 +154,9 @@ export const getUser = async (req, res) => {
       user: userInfo,
     });
   } catch (error) {
-    console.error("Error fetching user:", error);
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error" });
+      .json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -213,10 +198,9 @@ export const updateUserVerification = async (req, res) => {
       user: updatedAuth,
     });
   } catch (error) {
-    console.error("Error updating user verification status:", error);
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error" });
+      .json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -248,10 +232,9 @@ export const getUserStats = async (req, res) => {
       totalLabTechnicians: userCounts["labtechnician"] || 0,
     });
   } catch (error) {
-    console.error("Error fetching user stats:", error);
     return res
       .status(500)
-      .json({ success: false, message: "Internal Server Error" });
+      .json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -261,8 +244,7 @@ export const getFees = async (req, res) => {
     const fees = await FeeConfig.find();
     res.status(200).json({ success: true, fees });
   } catch (error) {
-    console.error("Error fetching fees:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -277,8 +259,7 @@ export const getFeeByVisitType = async (req, res) => {
 
     res.status(200).json({ success: true, data: fee });
   } catch (error) {
-    console.error("Error fetching fee by visit type:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
+    res.status(500).json({ success: false, message: "Internal Server Error", error:error.message });
   }
 };
 
@@ -286,18 +267,7 @@ export const getFeeByVisitType = async (req, res) => {
 export const upsertFee = async (req, res) => {
   try {
     const { visitType, amount } = req.body;
-    if (!visitType || !amount) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Visit Type and Amount required" });
-    }
-
-    if (!visitType || typeof amount !== "number") {
-      return res
-        .status(400)
-        .json({ message: "Visit type and amount are required" });
-    }
-
+    
     const updated = await FeeConfig.findOneAndUpdate(
       { visitType },
       {
@@ -316,8 +286,8 @@ export const upsertFee = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       success: false,
-      message: "Internal Server Error",
-      error: error.message,
+      message: "Internal Server Error", 
+      error:error.message,     
     });
   }
 };

@@ -186,7 +186,7 @@ const Header = () => {
 
     setIsLoading(true);
     try {
-      const response = await fetch(`${BASE_URL}/users/me`, {
+      const response = await fetch(`${BASE_URL}/users/profile`, {
         method: 'GET',
         credentials: 'include',
         headers: {

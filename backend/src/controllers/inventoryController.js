@@ -1,4 +1,4 @@
-import Inventory from "../models/InventorySchema.js";
+import Inventory from "../models/inventorySchema.js";
 
 export const addInventoryItem = async (req, res) => {
   try {

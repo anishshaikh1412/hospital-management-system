@@ -28,7 +28,7 @@ import {
   doctorAssignQuerySchema,
   updatePatientSchema,
   idParamSchema,
-} from "../middleware/validations/patientSchemas.js";
+} from "../middleware/validations/patientValidation.js";
 import {
   validateBody,
   validateQuery,

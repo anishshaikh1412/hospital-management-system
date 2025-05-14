@@ -1,8 +1,8 @@
-import FeeConfig from "../models/FeeConfigSchema.js";
-import Patient from "../models/PatientSchema.js";
-import Payment from "../models/PaymentSchema.js";
-import User from "../models/UserSchema.js";
-import Visit from "../models/VisitSchema.js";
+import FeeConfig from "../models/feeConfigSchema.js";
+import Patient from "../models/patientSchema.js";
+import Payment from "../models/paymentSchema.js";
+import User from "../models/userSchema.js";
+import Visit from "../models/visitSchema.js";
 
 // register a new patient by receptionist or doctor
 export const registerPatient = async (req, res) => {

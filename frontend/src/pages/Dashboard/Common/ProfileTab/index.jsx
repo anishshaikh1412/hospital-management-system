@@ -29,7 +29,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch(`${BASE_URL}/users/me/full`, {
+        const res = await fetch(`${BASE_URL}/users/profile/full`, {
           method: 'GET',
           credentials: 'include',
           headers: {

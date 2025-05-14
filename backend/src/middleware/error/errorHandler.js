@@ -6,7 +6,6 @@ const errorHandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
 
   // Log error for server-side debugging
-  console.error(`[Error] ${err.message}`);
   if (process.env.NODE_ENV === "development") {
     console.error(err.stack);
   }

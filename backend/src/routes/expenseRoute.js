@@ -1,16 +1,26 @@
 import express from "express";
 
 import {
-  getExpenseByDate,  
+  getExpenseByDate,
   getExpenseById,
   updateExpense,
   deleteExpense,
   getExpenseStats,
 } from "../controllers/expenseController.js";
 import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
-import { getExpenseByDateQuerySchema, getExpenseByIdParamsSchema, updateExpenseParamsSchema, updateExpenseBodySchema, deleteExpenseParamsSchema, getExpenseStatsQuerySchema } from '../middleware/validations/expenseSchemas.js';
-import { validateBody, validateParams, validateQuery } from "../middleware/validations/zodValidator.js";
-
+import {
+  getExpenseByDateQuerySchema,
+  getExpenseByIdParamsSchema,
+  updateExpenseParamsSchema,
+  updateExpenseBodySchema,
+  deleteExpenseParamsSchema,
+  getExpenseStatsQuerySchema,
+} from "../middleware/validations/expenseValidation.js";
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from "../middleware/validations/zodValidator.js";
 
 const router = express.Router();
 
@@ -19,7 +29,7 @@ router.get(
   authenticate,
   restrict("admin", "pharmacist"),
   validateQuery(getExpenseByDateQuerySchema),
-  getExpenseByDate
+  getExpenseByDate,
 );
 router.get(
   "/stats",
