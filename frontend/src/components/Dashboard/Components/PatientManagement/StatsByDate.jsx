@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FaCalendarAlt, FaExclamationCircle, FaUserCheck, FaUserPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const StatsByDate = () => {
   const chartRef = useRef(null);
@@ -123,6 +124,10 @@ const StatsByDate = () => {
     return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
   };
 
+  if(loading && !statsData) {
+    return <Loading />;
+  }
+
   return (
     <div className="max-w-6xl mx-auto p-6 bg-white rounded-xl shadow-lg space-y-6">
       <div className="flex items-center justify-between">
@@ -165,9 +170,7 @@ const StatsByDate = () => {
       </div>
 
       {loading ? (
-        <div className="w-full h-[400px] flex items-center justify-center">
-          <p className="text-textColor text-lg">Loading...</p>
-        </div>
+        <Loading />
       ) : error ? (
         <div className="w-full h-[400px] flex items-center justify-center text-red-500">
           <p>Error: {error}</p>

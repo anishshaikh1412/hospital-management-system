@@ -91,13 +91,11 @@ export const register = async (req, res) => {
       .status(200)
       .json({ success: true, message: "User registered successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -138,13 +136,11 @@ export const confirmRegistration = async (req, res) => {
       .status(200)
       .json({ success: true, message: "Registration confirmed successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -159,12 +155,10 @@ export const login = async (req, res) => {
     }
 
     if (!authUser.isVerified) {
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: "User not verified, contact support",
-        });
+      return res.status(403).json({
+        success: false,
+        message: "User not verified, contact support",
+      });
     }
 
     const isPasswordMatch = await bcrypt.compare(password, authUser.password);
@@ -176,12 +170,10 @@ export const login = async (req, res) => {
 
     const user = await User.findOne({ authId: authUser._id }).lean();
     if (!user) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "User profile missing, contact support",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "User profile missing, contact support",
+      });
     }
 
     const accessToken = generateAccessToken(user);
@@ -195,13 +187,11 @@ export const login = async (req, res) => {
       role: user.role,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -210,12 +200,10 @@ export const refreshAccessToken = async (req, res) => {
   try {
     const decoded = verifyRefreshToken(refreshToken);
     if (!decoded) {
-      return res
-        .status(403)
-        .json({
-          success: false,
-          message: "Invalid refresh token. Please login again.",
-        });
+      return res.status(403).json({
+        success: false,
+        message: "Invalid refresh token. Please login again.",
+      });
     }
 
     const user = await User.findById(decoded.id).lean();
@@ -241,13 +229,11 @@ export const refreshAccessToken = async (req, res) => {
       message: `${user.role} token refreshed`,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -278,13 +264,11 @@ export const requestLoginOtp = async (req, res) => {
 
     res.status(200).json({ success: true, message: "OTP sent successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -307,13 +291,11 @@ export const resendLoginOtp = async (req, res) => {
 
     res.status(200).json({ success: true, message: "OTP resent successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -328,12 +310,10 @@ export const verifyLoginOtp = async (req, res) => {
     }
 
     if (!user.otpExpires || user.otpExpires < Date.now()) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "OTP has expired. Please request a new one.",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "OTP has expired. Please request a new one.",
+      });
     }
 
     const isOtpValid = await bcrypt.compare(otp, user.otp);
@@ -348,12 +328,10 @@ export const verifyLoginOtp = async (req, res) => {
 
     const userProfile = await User.findOne({ authId: user._id }).lean();
     if (!userProfile) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "User profile missing, contact support",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "User profile missing, contact support",
+      });
     }
 
     const accessToken = generateAccessToken(userProfile);
@@ -366,13 +344,11 @@ export const verifyLoginOtp = async (req, res) => {
       message: `${userProfile.role} login successful`,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -392,13 +368,11 @@ export const logout = (req, res) => {
 
     res.status(200).json({ success: true, message: "Logged out successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -427,13 +401,11 @@ export const forgotPassword = async (req, res) => {
       .status(200)
       .json({ success: true, message: "OTP sent for password reset" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -448,12 +420,10 @@ export const verifyOtp = async (req, res) => {
     }
 
     if (!authUser.otpExpires || authUser.otpExpires < Date.now()) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "OTP has expired. Please request a new one.",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "OTP has expired. Please request a new one.",
+      });
     }
 
     const isOtpValid = await bcrypt.compare(otp, authUser.otp);
@@ -470,13 +440,11 @@ export const verifyOtp = async (req, res) => {
       .status(200)
       .json({ success: true, message: "OTP verified successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -503,13 +471,11 @@ export const resendOtp = async (req, res) => {
 
     res.status(200).json({ success: true, message: "OTP resent successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -545,12 +511,10 @@ export const resetPassword = async (req, res) => {
       .status(200)
       .json({ success: true, message: "Password reset successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };

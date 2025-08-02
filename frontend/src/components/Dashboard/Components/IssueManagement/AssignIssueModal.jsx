@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
   const [assignedTo, setAssignedTo] = useState('');
@@ -42,6 +43,10 @@ const AssignIssueModal = ({ issueId, onClose, onIssueUpdated }) => {
       setLoading(false);
     }
   };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-50 flex justify-center items-center z-30">

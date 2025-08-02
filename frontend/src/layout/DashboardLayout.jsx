@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
-import Footer from '../components/Dashboard/Layout/Footer';
+// import Footer from '../components/Dashboard/Layout/Footer';
 import Header from '../components/Dashboard/Layout/Header';
 import Sidebar from '../components/Dashboard/Layout/Sidebar';
 import { authContext } from '../context/AuthContext';
@@ -21,7 +21,7 @@ const DashboardLayout = () => {
         <main className="flex-1 p-4 overflow-y-auto">
           <Outlet />
         </main>
-        <Footer />
+        {/* <Footer /> */}
       </div>
     </div>
   );

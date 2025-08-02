@@ -2,6 +2,7 @@
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
+import Loading from '../../../Loader/Loading';
 
 import { BASE_URL } from '../../../../config';
 import InventoryItemDetails from './InventoryItemDetails';
@@ -120,6 +121,14 @@ const InventoryList = ({ refresh }) => {
     setItemsPerPage(parseInt(e.target.value));
     setPage(1); // Reset to first page when changing items per page
   };
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center w-full h-full">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white rounded-lg shadow-md border border-gray-100 mb-6 overflow-hidden">
@@ -281,10 +290,8 @@ const InventoryList = ({ refresh }) => {
       {/* Item List or Detail View */}
       <div className="p-5">
         {!selectedItemId ? (
-          loading ? (
-            <div className="flex justify-center items-center py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primaryColor"></div>
-            </div>
+          loading ? (           
+              <Loading />
           ) : items.length === 0 ? (
             <div className="bg-gray-50 rounded-lg p-8 text-center">
               <svg

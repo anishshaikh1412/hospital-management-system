@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
   const [item, setItem] = useState(null);
@@ -57,8 +58,8 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-12">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primaryColor"></div>
+      <div className="flex items-center justify-center w-full h-full">
+        <Loading />
       </div>
     );
   }

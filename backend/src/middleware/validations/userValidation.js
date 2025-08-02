@@ -5,11 +5,9 @@ import { z } from "zod";
  * Common validator for MongoDB ObjectId
  * @type {z.ZodString}
  */
-const objectIdSchema = z
-  .string()
-  .refine((val) => Types.ObjectId.isValid(val), {
-    message: "Invalid MongoDB ObjectId",
-  });
+const objectIdSchema = z.string().refine((val) => Types.ObjectId.isValid(val), {
+  message: "Invalid MongoDB ObjectId",
+});
 
 /**
  * Common validator for phone number

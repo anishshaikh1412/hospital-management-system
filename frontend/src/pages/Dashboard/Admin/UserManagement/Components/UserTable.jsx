@@ -4,6 +4,7 @@ import { FaChevronLeft, FaChevronRight, FaFilter, FaSearch, FaSort, FaSync } fro
 import { Link } from 'react-router-dom';
 
 import { BASE_URL } from '../../../../../config';
+import Loading from '../../../../../components/Loader/Loading';
 
 const UserTable = () => {
   const [users, setUsers] = useState([]);
@@ -72,6 +73,12 @@ const UserTable = () => {
       </span>
     );
   };
+
+  if (loading && users.length === 0) {
+    return (
+      <Loading />
+    )
+  }
 
   return (
     <div className="bg-white shadow-lg overflow-hidden">

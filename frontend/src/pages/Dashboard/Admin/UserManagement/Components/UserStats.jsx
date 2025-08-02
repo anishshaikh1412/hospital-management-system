@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaFlask, FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from 'react-icons/fa';
+import { FaFlask, FaSync, FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from 'react-icons/fa';
 
+import Loading from '../../../../../components/Loader/Loading';
+import {Button} from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const UserStats = () => {
@@ -79,9 +81,7 @@ const UserStats = () => {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center items-center h-64">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-        </div>
+        <Loading />
       ) : (
         <div className="p-6">
           {/* Total Users Summary */}
@@ -135,28 +135,17 @@ const UserStats = () => {
             ))}
           </div>
 
-          {/* Refresh Button */}
           <div className="mt-8 text-center">
-            <button
+            <Button
+              variant="primary"
+              size="md"
               onClick={fetchUserStats}
-              className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-md font-medium transition-colors duration-300 flex items-center mx-auto"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4 mr-2"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                />
-              </svg>
-              Refresh Stats
-            </button>
+              className="w-full max-w-xs"
+              loading={isLoading}
+              icon={<FaSync />}
+              title="Refresh Stats"
+            />            
+            
           </div>
         </div>
       )}

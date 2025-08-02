@@ -23,7 +23,7 @@ const router = express.Router();
 router.get(
   "/",
   authenticate,
-  restrict(["admin", "receptionist"]),
+  restrict("admin", "receptionist"),
   validateQuery(paymentQuerySchema),
   getAllPayments,
 );
@@ -31,7 +31,7 @@ router.get(
 router.get(
   "/:id",
   authenticate,
-  restrict(["admin", "receptionist"]),
+  restrict("admin", "receptionist"),
   validateParams(paymentIdParamSchema),
   getPaymentById,
 );
@@ -39,7 +39,7 @@ router.get(
 router.get(
   "/summary/year",
   authenticate,
-  restrict(["admin", "receptionist"]),
+  restrict("admin", "receptionist"),
   validateQuery(yearQuerySchema),
   getMonthlyPaymentSummaryByYear,
 );
@@ -47,7 +47,7 @@ router.get(
 router.get(
   "/by-date",
   authenticate,
-  restrict(["admin", "receptionist"]),
+  restrict("admin", "receptionist"),
   validateQuery(dateRangeQuerySchema),
   getPaymentsByDateRange,
 );

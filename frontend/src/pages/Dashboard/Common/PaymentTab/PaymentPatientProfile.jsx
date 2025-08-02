@@ -9,12 +9,12 @@ import {
   FaFileAlt,
   FaMapPin,
   FaPhone,
-  FaSync,
   FaTimes,
   FaUser,
   FaUserMd,
 } from 'react-icons/fa';
 
+import Loading from '../../../../components/Loader/Loading';
 import { BASE_URL } from '../../../../config';
 
 const formatIndianRupee = (amount) => {
@@ -74,10 +74,7 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
         {/* Content */}
         <div className="p-6 overflow-y-auto max-h-[75vh]">
           {loading ? (
-            <div className="flex flex-col items-center justify-center space-y-4 py-12 text-gray-500">
-              <FaSync className="w-10 h-10 animate-spin" />
-              <p className="text-xl">Loading patient details...</p>
-            </div>
+            <Loading />
           ) : !paymentData ? (
             <div className="text-center text-gray-500 py-12">
               <FaUserMd className="w-20 h-20 mx-auto mb-4 text-gray-300" />

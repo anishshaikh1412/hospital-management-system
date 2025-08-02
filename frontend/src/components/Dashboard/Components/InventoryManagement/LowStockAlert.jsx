@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const LowStockAlert = () => {
   const [items, setItems] = useState([]);
@@ -88,9 +89,7 @@ const LowStockAlert = () => {
       {/* Items List */}
       <div className="p-5">
         {loading ? (
-          <div className="flex justify-center items-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primaryColor"></div>
-          </div>
+            <Loading />
         ) : items.length === 0 ? (
           <div className="bg-gray-50 rounded-lg p-8 text-center">
             <svg

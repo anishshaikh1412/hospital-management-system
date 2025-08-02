@@ -22,13 +22,11 @@ export const getMyProfile = async (req, res) => {
       data: user,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -63,13 +61,11 @@ export const getFullProfile = async (req, res) => {
       data: fullProfile,
     });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };
 
@@ -119,12 +115,10 @@ export const updateProfile = async (req, res) => {
       Object.keys(userUpdates).length === 0 &&
       Object.keys(userDetailsUpdates).length === 0
     ) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "No valid fields provided for update",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "No valid fields provided for update",
+      });
     }
 
     let userDetailsId = user.userDetailsId;
@@ -154,12 +148,10 @@ export const updateProfile = async (req, res) => {
       .status(200)
       .json({ success: true, message: "Profile updated successfully" });
   } catch (error) {
-    res
-      .status(500)
-      .json({
-        success: false,
-        message: "Internal server error",
-        error: error.message,
-      });
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
   }
 };

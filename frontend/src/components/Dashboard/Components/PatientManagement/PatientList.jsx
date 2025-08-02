@@ -8,13 +8,13 @@ import {
   FaExclamationTriangle,
   FaMapMarkerAlt,
   FaPhone,
-  FaSearch,
-  FaSpinner,
+  FaSearch,  
   FaUserPlus,
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 // eslint-disable-next-line react/prop-types
 const PatientList = ({ refresh }) => {
@@ -156,10 +156,7 @@ const PatientList = ({ refresh }) => {
 
       {/* Content */}
       {loading ? (
-        <div className="flex flex-col justify-center items-center h-64">
-          <FaSpinner className="animate-spin h-10 w-10 sm:h-12 sm:w-12 text-primaryColor mb-4" />
-          <p className="text-gray-500 text-sm sm:text-base">Loading patients data...</p>
-        </div>
+        <Loading/>
       ) : error ? (
         <div className="p-6 sm:p-8 text-center">
           <FaExclamationTriangle className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-red-500 mb-4" />

@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 
 import { BASE_URL } from '../../../../config';
 
-// eslint-disable-next-line no-unused-vars
-
 const priorityColors = {
   Low: 'bg-green-100 text-green-700 border-green-200',
   Medium: 'bg-yellow-100 text-yellow-700 border-yellow-200',
@@ -256,9 +254,7 @@ const IssueList = ({ refresh }) => {
       {/* Issues List */}
       <div className="p-5">
         {loading ? (
-          <div className="flex justify-center items-center py-12">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primaryColor"></div>
-          </div>
+          <Loading />
         ) : filteredIssues.length === 0 ? (
           <div className="bg-gray-50 rounded-lg p-8 text-center">
             <svg

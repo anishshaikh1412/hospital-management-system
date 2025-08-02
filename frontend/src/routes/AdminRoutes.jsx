@@ -12,7 +12,6 @@ import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile'
 import PaymentTab from '../pages/Dashboard/Common/PaymentTab';
 import PaymentPatientProfile from '../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
-
 import ProtectedRoute from './ProtectedRoute';
 
 const AdminRoutes = () => {

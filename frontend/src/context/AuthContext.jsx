@@ -3,7 +3,6 @@ import { createContext, useEffect, useReducer } from 'react';
 
 import { BASE_URL } from '../config.js';
 
-// Define initial state (stored in React state only)
 const initialState = {
   role: null,
   token: null,

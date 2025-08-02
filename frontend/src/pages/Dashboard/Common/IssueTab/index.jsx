@@ -1,15 +1,15 @@
 import { useContext, useState } from 'react';
 import { FaExclamationCircle } from 'react-icons/fa';
 
+import AddIssue from '../../../../components/Dashboard/Components/IssueManagement/AddIssue';
 import AdminIssueList from '../../../../components/Dashboard/Components/IssueManagement/AdminIssueList';
-import IssueCreate from '../../../../components/Dashboard/Components/IssueManagement/IssueCreate';
 import IssueList from '../../../../components/Dashboard/Components/IssueManagement/IssueList';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import { authContext } from '../../../../context/AuthContext';
 
 const IssueTab = () => {
   const { role } = useContext(authContext);
-  const [refresh, setRefresh] = useState(false);
+  const [refresh, setRefresh] = useState(false);  
 
   return (
     <div className="space-y-4">
@@ -19,9 +19,9 @@ const IssueTab = () => {
         subtitle={'Create and manage issues.'}
         icon={<FaExclamationCircle />}
       />
-      {/* Create Issue Form (Common for All Roles) */}
-      <IssueCreate onIssueCreated={() => setRefresh(!refresh)} />
-
+      <div className="flex py-2">
+        <AddIssue onIssueCreated={() => setRefresh(!refresh)} />
+      </div>
       {role === 'admin' ? (
         <AdminIssueList refresh={refresh} onIssueUpdate={() => setRefresh(!refresh)} />
       ) : (

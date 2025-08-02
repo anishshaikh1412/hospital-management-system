@@ -21,7 +21,9 @@ const InventoryTab = () => {
         icon={<FaPills />}
       />
 
-      <AddInventoryItem onItemAdded={() => setRefresh(!refresh)} />
+      <div className="w-full p-4">
+        <AddInventoryItem onItemAdded={() => setRefresh(!refresh)} />
+      </div>
       <InventoryList refresh={refresh} />
 
       {role === 'admin' ? (
@@ -30,7 +32,8 @@ const InventoryTab = () => {
           <LowStockAlert refresh={refresh} />
         </>
       ) : (
-        <></>
+        <>
+        </>
       )}
     </div>
   );

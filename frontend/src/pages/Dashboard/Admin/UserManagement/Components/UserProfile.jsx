@@ -14,6 +14,7 @@ import {
 import { useParams } from 'react-router-dom';
 
 import { BASE_URL } from '../../../../../config';
+import Loading from '../../../../../components/Loader/Loading';
 
 const UserProfile = () => {
   const { id } = useParams();
@@ -160,16 +161,7 @@ const UserProfile = () => {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden p-8">
-        <div className="flex flex-col items-center justify-center min-h-64">
-          <div className="animate-pulse flex space-x-4">
-            <div className="h-4 w-4 bg-blue-400 rounded-full"></div>
-            <div className="h-4 w-4 bg-blue-400 rounded-full"></div>
-            <div className="h-4 w-4 bg-blue-400 rounded-full"></div>
-          </div>
-          <p className="mt-4 text-gray-500">Loading user data...</p>
-        </div>
-      </div>
+     <Loading />
     );
   }
 

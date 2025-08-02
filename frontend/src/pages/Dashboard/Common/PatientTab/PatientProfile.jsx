@@ -7,6 +7,7 @@ import DiagnosisForm from '../../../../components/Dashboard/Components/PatientMa
 import AssignDoctorModal from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor';
 import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
 import VisitHistory from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory';
+import Loading from '../../../../components/Loader/Loading';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
 
@@ -96,6 +97,12 @@ const PatientProfile = () => {
     fetchPatientDetails();
   };
 
+  if(!loading && !patient) {
+    return (
+      <Loading />
+    )
+  }
+
   return (
     <div className="space-y-4 sm:space-y-6 max-w-[90%] sm:max-w-7xl mx-auto px-2 sm:px-4">
       {/* Add Diagnosis Button */}
@@ -112,9 +119,7 @@ const PatientProfile = () => {
 
       {/* Loading and Error States */}
       {loading && !patient ? (
-        <div className="text-center py-4 sm:py-8">
-          <p className="text-xs sm:text-base text-gray-600">Loading patient details...</p>
-        </div>
+       <Loading />
       ) : error && !patient ? (
         <div className="text-center py-4 sm:py-8 text-red-600">
           <p className="text-xs sm:text-base">{error}</p>

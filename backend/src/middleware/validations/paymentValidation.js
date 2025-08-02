@@ -1,11 +1,9 @@
 import { Types } from "mongoose";
 import { z } from "zod";
 
-const objectIdSchema = z
-  .string()
-  .refine((val) => Types.ObjectId.isValid(val), {
-    message: "Invalid MongoDB ObjectId",
-  });
+const objectIdSchema = z.string().refine((val) => Types.ObjectId.isValid(val), {
+  message: "Invalid MongoDB ObjectId",
+});
 
 const dateSchema = z
   .string()
@@ -46,7 +44,7 @@ export const dateRangeQuerySchema = z
     },
     { message: "endDate must be on or after startDate" },
   )
-  .strict({ message: "Unknown query parameters are not allowed" });
+  // .strict({ message: "Unknown query parameters are not allowed" });
 
 export const yearQuerySchema = z
   .object({

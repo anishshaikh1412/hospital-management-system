@@ -13,7 +13,7 @@ import {
 } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
-
+import Loading from '../../../Loader/Loading';
 import IssueItem from './IssueItem';
 
 const AdminIssueList = ({ refresh }) => {
@@ -278,10 +278,7 @@ const AdminIssueList = ({ refresh }) => {
 
         {/* Issues List */}
         {loading ? (
-          <div className="flex flex-col justify-center items-center py-16">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-            <p className="text-gray-500">Loading issues...</p>
-          </div>
+          <Loading />
         ) : error ? (
           <div className="flex items-center justify-center p-8 bg-red-50 rounded-md border border-red-100">
             <FaExclamationCircle className="text-red-500 mr-3" size={24} />
