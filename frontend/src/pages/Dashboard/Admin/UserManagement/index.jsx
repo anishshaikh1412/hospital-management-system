@@ -55,8 +55,8 @@ const UserManagement = () => {
           onClick={() => setShowAddUserModal(true)}
           disabled={loading}
           loading={loading}
-          title='Add New User'
-         />                            
+          title="Add New User"
+        />
       </div>
 
       <div className="py-2">

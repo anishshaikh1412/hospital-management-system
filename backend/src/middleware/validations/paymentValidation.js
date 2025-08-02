@@ -43,8 +43,8 @@ export const dateRangeQuerySchema = z
       return end >= start;
     },
     { message: "endDate must be on or after startDate" },
-  )
-  // .strict({ message: "Unknown query parameters are not allowed" });
+  );
+// .strict({ message: "Unknown query parameters are not allowed" });
 
 export const yearQuerySchema = z
   .object({

@@ -45,7 +45,7 @@ const Button = ({
       hover:before:opacity-100
       disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:text-gray-200
     `,
-    ternary : `
+    ternary: `
       bg-gradient-to-br from-yellow-500 via-yellow-600 to-orange-500
       text-white
       shadow-lg shadow-yellow-500/25
@@ -119,7 +119,6 @@ const Button = ({
       <div className="absolute inset-0 overflow-hidden rounded-xl">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out" />
       </div>
-      
 
       {/* Content */}
       <div className="relative z-10 flex items-center justify-center gap-2">
@@ -131,15 +130,9 @@ const Button = ({
           </span>
         ) : (
           <>
-            {icon && (
-              <span>
-                {icon}
-              </span>
-            )}
+            {icon && <span>{icon}</span>}
             {children && <span className="relative">{children}</span>}
-          <span className="flex items-center justify-center">
-            {title}
-          </span>
+            <span className="flex items-center justify-center">{title}</span>
           </>
         )}
       </div>
@@ -147,4 +140,4 @@ const Button = ({
   );
 };
 
-export {Button};
+export { Button };

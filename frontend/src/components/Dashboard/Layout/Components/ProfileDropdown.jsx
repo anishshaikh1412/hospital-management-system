@@ -1,4 +1,4 @@
-import { FaCog, FaSignOutAlt,FaUserCircle } from 'react-icons/fa';
+import { FaCog, FaSignOutAlt, FaUserCircle } from 'react-icons/fa';
 
 const ProfileDropdown = ({
   userData,

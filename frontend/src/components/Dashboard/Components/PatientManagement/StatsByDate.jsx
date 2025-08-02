@@ -124,7 +124,7 @@ const StatsByDate = () => {
     return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
   };
 
-  if(loading && !statsData) {
+  if (loading && !statsData) {
     return <Loading />;
   }
 

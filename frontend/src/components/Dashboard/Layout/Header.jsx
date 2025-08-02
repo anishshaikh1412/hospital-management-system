@@ -36,7 +36,11 @@ const Header = () => {
           id: 1,
           title: 'Dashboard',
           icon: (
-            <svg className="text-blue-500 w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
+            <svg
+              className="text-blue-500 w-3 h-3 sm:w-4 sm:h-4"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
               <path d="M10 2a8 8 0 00-8 8v6a2 2 0 002 2h12a2 2 0 002-2v-6a8 8 0 00-8-8zm0 12a4 4 0 110-8 4 4 0 010 8z" />
             </svg>
           ),
@@ -46,7 +50,11 @@ const Header = () => {
           id: 2,
           title: 'Issues',
           icon: (
-            <svg className="text-purple-500 w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
+            <svg
+              className="text-purple-500 w-3 h-3 sm:w-4 sm:h-4"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
               <path d="M5 3a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2H5zm4 12a3 3 0 110-6 3 3 0 010 6z" />
             </svg>
           ),

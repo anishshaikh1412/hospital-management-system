@@ -97,10 +97,8 @@ const PatientProfile = () => {
     fetchPatientDetails();
   };
 
-  if(!loading && !patient) {
-    return (
-      <Loading />
-    )
+  if (!loading && !patient) {
+    return <Loading />;
   }
 
   return (
@@ -119,7 +117,7 @@ const PatientProfile = () => {
 
       {/* Loading and Error States */}
       {loading && !patient ? (
-       <Loading />
+        <Loading />
       ) : error && !patient ? (
         <div className="text-center py-4 sm:py-8 text-red-600">
           <p className="text-xs sm:text-base">{error}</p>

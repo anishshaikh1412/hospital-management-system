@@ -8,7 +8,7 @@ import {
   FaExclamationTriangle,
   FaMapMarkerAlt,
   FaPhone,
-  FaSearch,  
+  FaSearch,
   FaUserPlus,
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -156,7 +156,7 @@ const PatientList = ({ refresh }) => {
 
       {/* Content */}
       {loading ? (
-        <Loading/>
+        <Loading />
       ) : error ? (
         <div className="p-6 sm:p-8 text-center">
           <FaExclamationTriangle className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-red-500 mb-4" />

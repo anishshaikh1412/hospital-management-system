@@ -89,7 +89,7 @@ const LowStockAlert = () => {
       {/* Items List */}
       <div className="p-5">
         {loading ? (
-            <Loading />
+          <Loading />
         ) : items.length === 0 ? (
           <div className="bg-gray-50 rounded-lg p-8 text-center">
             <svg

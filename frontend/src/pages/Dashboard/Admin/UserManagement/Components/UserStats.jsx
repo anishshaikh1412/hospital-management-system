@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaFlask, FaSync, FaUserCog, FaUserMd, FaUserNurse, FaUsers, FaUserShield } from 'react-icons/fa';
+import {
+  FaFlask,
+  FaSync,
+  FaUserCog,
+  FaUserMd,
+  FaUserNurse,
+  FaUsers,
+  FaUserShield,
+} from 'react-icons/fa';
 
 import Loading from '../../../../../components/Loader/Loading';
-import {Button} from '../../../../../components/UI/Button';
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const UserStats = () => {
@@ -144,8 +152,7 @@ const UserStats = () => {
               loading={isLoading}
               icon={<FaSync />}
               title="Refresh Stats"
-            />            
-            
+            />
           </div>
         </div>
       )}

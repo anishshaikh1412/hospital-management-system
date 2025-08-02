@@ -1,4 +1,4 @@
-import { FaChevronRight,FaHome } from 'react-icons/fa';
+import { FaChevronRight, FaHome } from 'react-icons/fa';
 
 const BreadcrumbNavigation = ({ role, location, navigate }) => {
   const getBreadcrumb = () => {

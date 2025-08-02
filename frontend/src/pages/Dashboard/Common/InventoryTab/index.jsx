@@ -32,8 +32,7 @@ const InventoryTab = () => {
           <LowStockAlert refresh={refresh} />
         </>
       ) : (
-        <>
-        </>
+        <></>
       )}
     </div>
   );

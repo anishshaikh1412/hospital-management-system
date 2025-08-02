@@ -290,8 +290,8 @@ const InventoryList = ({ refresh }) => {
       {/* Item List or Detail View */}
       <div className="p-5">
         {!selectedItemId ? (
-          loading ? (           
-              <Loading />
+          loading ? (
+            <Loading />
           ) : items.length === 0 ? (
             <div className="bg-gray-50 rounded-lg p-8 text-center">
               <svg

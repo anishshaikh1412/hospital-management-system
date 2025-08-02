@@ -75,9 +75,7 @@ const UserTable = () => {
   };
 
   if (loading && users.length === 0) {
-    return (
-      <Loading />
-    )
+    return <Loading />;
   }
 
   return (

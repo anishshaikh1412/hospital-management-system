@@ -160,9 +160,7 @@ const UserProfile = () => {
   };
 
   if (loading) {
-    return (
-     <Loading />
-    );
+    return <Loading />;
   }
 
   if (!userData) {

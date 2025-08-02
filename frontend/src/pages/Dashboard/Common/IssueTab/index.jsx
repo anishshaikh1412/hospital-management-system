@@ -9,7 +9,7 @@ import { authContext } from '../../../../context/AuthContext';
 
 const IssueTab = () => {
   const { role } = useContext(authContext);
-  const [refresh, setRefresh] = useState(false);  
+  const [refresh, setRefresh] = useState(false);
 
   return (
     <div className="space-y-4">

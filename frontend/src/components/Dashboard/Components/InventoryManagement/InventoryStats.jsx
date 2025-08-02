@@ -33,7 +33,6 @@ const InventoryStats = ({ refresh }) => {
     }
   };
 
-
   return (
     <div className="bg-white rounded-lg shadow-md border border-gray-100 mb-6 overflow-hidden">
       {/* Header */}
@@ -60,7 +59,7 @@ const InventoryStats = ({ refresh }) => {
       {/* Stats Content */}
       <div className="p-5">
         {loading ? (
-            <Loading />
+          <Loading />
         ) : !stats ? (
           <div className="bg-gray-50 rounded-lg p-8 text-center">
             <svg

@@ -5,7 +5,7 @@ import { FaPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 
 const AddInventoryItem = ({ onItemAdded }) => {
   const [formData, setFormData] = useState({
@@ -78,7 +78,7 @@ const AddInventoryItem = ({ onItemAdded }) => {
         loading={loading}
         icon={<FaPlus className="w-4 h-4" />}
         className="w-full p-2"
-      />       
+      />
 
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
@@ -227,7 +227,6 @@ const AddInventoryItem = ({ onItemAdded }) => {
                   disabled={loading}
                   loading={loading}
                 />
-                
               </div>
             </form>
           </div>

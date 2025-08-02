@@ -4,7 +4,7 @@ import { toast } from 'react-hot-toast';
 import { FaPlus, FaTimes } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 
 const AddIssue = ({ onIssueCreated }) => {
   const [formData, setFormData] = useState({
@@ -202,7 +202,7 @@ const AddIssue = ({ onIssueCreated }) => {
                 />
                 <Button
                   title="Submit issue"
-                  variant="primary" 
+                  variant="primary"
                   size="md"
                   type="submit"
                   disabled={loading}
