@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const priorityColors = {
   Low: 'bg-green-100 text-green-700 border-green-200',

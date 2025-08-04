@@ -343,7 +343,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                 <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-3">
                   <FaExclamationTriangle className="h-5 w-5" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">Confirm Doctor Unassignment</h3>
+                <h3 className="text-lg font-bold text-gray-900">Confirm Doctor Un-assignment</h3>
               </div>
             </div>
             <div className="p-6">
@@ -458,8 +458,8 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                       })
                     : 'N/A',
                 },
-              ].map((item, index) => (
-                <div key={index} className="flex flex-col">
+              ].map((item) => (
+                <div key={`diagnosis-${item.label}`} className="flex flex-col">
                   <p className="text-sm font-medium text-gray-600">{item.label}</p>
                   <p className="mt-1 text-gray-900 font-medium">{item.value}</p>
                 </div>

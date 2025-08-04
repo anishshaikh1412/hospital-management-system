@@ -136,21 +136,19 @@ const InventoryStats = () => {
                 <Button
                   title={refreshing ? 'Refreshing...' : 'Refresh Data'}
                   variant="ghost"
-                  size="sm"
                   onClick={handleRefresh}
                   disabled={refreshing}
                   icon={<FaChartLine />}
                   iconSize={12}
-                  className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm"
+                  className="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 shadow-sm"
                 />
                 <Button
                   title="Back to Inventory"
                   variant="ghost"
-                  size="sm"
                   onClick={() => navigate('/admin/dashboard/inventory')}
                   icon={<FaArrowLeft />}
                   iconSize={12}
-                  className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm"
+                  className="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 shadow-sm"
                 />
               </div>
             </div>

@@ -127,14 +127,14 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
           </h2>
           <Button
             title="Close"
-            variant="outline"
+            variant="ghost"
             onClick={() => {
               setIsEditing(false);
               onClose();
             }}
             icon={<FaTimes />}
             iconSize={12}
-            className="text-gray-600 hover:text-gray-800"
+            className="text-red-600 hover:text-red-800"
           />
         </div>
 
@@ -300,7 +300,6 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                 <Button
                   title="Back to List"
                   variant="outline"
-                  size="sm"
                   onClick={onClose}
                   icon={<FaArrowLeft />}
                   iconSize={12}
@@ -308,7 +307,6 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                 <Button
                   title="Edit Item"
                   variant="primary"
-                  size="sm"
                   onClick={() => setIsEditing(true)}
                   icon={<FaEdit />}
                   iconSize={12}

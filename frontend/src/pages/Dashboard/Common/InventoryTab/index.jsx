@@ -24,13 +24,15 @@ const InventoryTab = () => {
       />
 
       <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        <Button
-          title="Add Inventory Item"
-          variant="primary"
-          onClick={() => setIsAddModalOpen(true)}
-          icon={<FaPills />}
-          iconSize={16}
-        />
+        {isAddModalOpen && (
+          <AddInventoryItem
+            onClose={() => setIsAddModalOpen(false)}
+            onItemAdded={() => {
+              setRefresh(!refresh);
+              setIsAddModalOpen(false);
+            }}
+          />
+        )}
         {role === 'admin' && (
           <>
             <Button
@@ -50,16 +52,6 @@ const InventoryTab = () => {
       </div>
 
       <InventoryList refresh={refresh} />
-
-      {isAddModalOpen && (
-        <AddInventoryItem
-          onClose={() => setIsAddModalOpen(false)}
-          onItemAdded={() => {
-            setRefresh(!refresh);
-            setIsAddModalOpen(false);
-          }}
-        />
-      )}
     </div>
   );
 };
