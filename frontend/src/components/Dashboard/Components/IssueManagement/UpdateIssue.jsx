@@ -4,7 +4,7 @@ import { toast } from 'react-hot-toast';
 import { FaCheck } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 
 const priorityColors = {
   Low: 'bg-green-100 text-green-700 border-green-200',

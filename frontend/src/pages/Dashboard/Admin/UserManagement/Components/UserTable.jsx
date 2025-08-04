@@ -13,7 +13,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import Loading from '../../../../../components/Loader/Loading';
-import {Button} from '../../../../../components/UI/Button';
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const UserTable = ({ onUserAdded }) => {

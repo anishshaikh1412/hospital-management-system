@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import AddInventoryItem from '../../../../components/Dashboard/Components/InventoryManagement/AddInventoryItem';
 import InventoryList from '../../../../components/Dashboard/Components/InventoryManagement/InventoryList';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
-import {Button} from '../../../../components/UI/Button';
+import { Button } from '../../../../components/UI/Button';
 import { authContext } from '../../../../context/AuthContext';
 
 const InventoryTab = () => {

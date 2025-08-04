@@ -1,9 +1,9 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaCheck, FaEdit,FaTimes } from 'react-icons/fa';
+import { FaCheck, FaEdit, FaTimes } from 'react-icons/fa';
 
-import {Button} from '../../../../../components/UI/Button';
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const UserEditModal = ({ userData, onClose, onUserUpdated }) => {

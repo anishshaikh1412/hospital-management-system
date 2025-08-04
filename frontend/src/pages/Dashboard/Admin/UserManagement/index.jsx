@@ -4,7 +4,7 @@ import { toast } from 'react-hot-toast';
 import { FaCheck, FaTimes, FaUsers } from 'react-icons/fa';
 
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
-import {Button} from '../../../../components/UI/Button';
+import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import UserStats from './Components/UserStats';
 import UserTable from './Components/UserTable';

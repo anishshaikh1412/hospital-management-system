@@ -35,7 +35,7 @@ const InventoryList = ({ refresh }) => {
     debounce((term) => {
       setDebouncedSearchTerm(term);
       setIsSearching(false);
-      setPage(1); 
+      setPage(1);
     }, 600),
     []
   );
@@ -116,7 +116,7 @@ const InventoryList = ({ refresh }) => {
 
   const handleItemsPerPageChange = (e) => {
     setItemsPerPage(parseInt(e.target.value));
-    setPage(1); 
+    setPage(1);
   };
 
   if (loading) {
@@ -315,8 +315,8 @@ const InventoryList = ({ refresh }) => {
                           item.stock === 0
                             ? 'bg-red-100 text-red-700 border-red-200'
                             : item.stock <= 10
-                            ? 'bg-amber-100 text-amber-700 border-amber-200'
-                            : 'bg-green-100 text-green-700 border-green-200'
+                              ? 'bg-amber-100 text-amber-700 border-amber-200'
+                              : 'bg-green-100 text-green-700 border-green-200'
                         }`}
                       >
                         {item.stock === 0 ? 'Out of Stock' : `Stock: ${item.stock}`}
@@ -409,20 +409,22 @@ const InventoryList = ({ refresh }) => {
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page === totalPages}
                   className="bg-gray-100 hover:bg-gray-200 text-gray-700 disabled:bg-gray-100 disabled:text-gray-400"
-                  icon={<svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>}
+                  icon={
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 5l7 7-7 7"
+                      />
+                    </svg>
+                  }
                   iconSize={12}
                 />
                 <Button
@@ -432,20 +434,22 @@ const InventoryList = ({ refresh }) => {
                   onClick={() => handlePageChange(totalPages)}
                   disabled={page === totalPages}
                   className="bg-gray-100 hover:bg-gray-200 text-gray-700 disabled:bg-gray-100 disabled:text-gray-400"
-                  icon={<svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13 5l7 7-7 7M5 5l7 7-7 7"
-                    />
-                  </svg>}
+                  icon={
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 5l7 7-7 7M5 5l7 7-7 7"
+                      />
+                    </svg>
+                  }
                   iconSize={12}
                 />
               </div>

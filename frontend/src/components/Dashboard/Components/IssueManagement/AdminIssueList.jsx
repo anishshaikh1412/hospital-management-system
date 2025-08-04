@@ -15,7 +15,7 @@ import {
 
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 import IssueItem from './IssueItem';
 
 const AdminIssueList = ({ refresh }) => {

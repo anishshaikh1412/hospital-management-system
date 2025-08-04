@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaArrowLeft, FaEdit, FaSync, FaTimes } from 'react-icons/fa';
 
-import {Button} from '../../../../components/UI/Button';
+import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
 
@@ -63,9 +63,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
   };
 
   if (loading) {
-    return (    
-          <Loading />
-    );      
+    return <Loading />;
   }
 
   if (!item) {
@@ -79,7 +77,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               variant="outline"
               onClick={onClose}
               icon={<FaTimes />}
-              iconSize={12}              
+              iconSize={12}
             />
           </div>
           <div className="p-6 text-center">
@@ -89,7 +87,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
               variant="outline"
               onClick={onClose}
               icon={<FaArrowLeft />}
-              iconSize={12}              
+              iconSize={12}
             />
           </div>
         </div>
@@ -129,7 +127,7 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
           </h2>
           <Button
             title="Close"
-            variant="outline"           
+            variant="outline"
             onClick={() => {
               setIsEditing(false);
               onClose();
@@ -205,16 +203,22 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                   <input
                     type="number"
                     value={editFormData.pricePerUnit || ''}
-                    onChange={(e) => setEditFormData({ ...editFormData, pricePerUnit: e.target.value })}
+                    onChange={(e) =>
+                      setEditFormData({ ...editFormData, pricePerUnit: e.target.value })
+                    }
                     className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primaryColor"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-700 block mb-1">Purchase Date:</label>
+                  <label className="text-sm font-medium text-gray-700 block mb-1">
+                    Purchase Date:
+                  </label>
                   <input
                     type="date"
                     value={editFormData.purchaseDate?.split('T')[0] || ''}
-                    onChange={(e) => setEditFormData({ ...editFormData, purchaseDate: e.target.value })}
+                    onChange={(e) =>
+                      setEditFormData({ ...editFormData, purchaseDate: e.target.value })
+                    }
                     className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primaryColor"
                   />
                 </div>
@@ -223,17 +227,14 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                 <label className="text-sm font-medium text-gray-700 block mb-1">Description:</label>
                 <textarea
                   value={editFormData.description || ''}
-                  onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
+                  onChange={(e) =>
+                    setEditFormData({ ...editFormData, description: e.target.value })
+                  }
                   className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primaryColor min-h-[100px]"
                 />
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
-                <Button
-                  title="Cancel"
-                  variant="outline"                 
-                  onClick={() => setIsEditing(false)}
-                 
-                />
+                <Button title="Cancel" variant="outline" onClick={() => setIsEditing(false)} />
                 <Button
                   title="Save Changes"
                   variant="primary"
@@ -242,7 +243,6 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                   loading={submitting}
                   icon={submitting ? <FaSync /> : null}
                   iconSize={12}
-                  
                 />
               </div>
             </form>
@@ -279,7 +279,9 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                 </div>
                 <div className="flex justify-between items-center">
                   <p className="text-sm font-medium text-gray-700">Description:</p>
-                  <p className="text-sm text-gray-900">{item.description || 'No description available'}</p>
+                  <p className="text-sm text-gray-900">
+                    {item.description || 'No description available'}
+                  </p>
                 </div>
                 {item.location && (
                   <div className="flex justify-between items-center">
@@ -289,7 +291,9 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                 )}
                 <div className="flex justify-between items-center">
                   <p className="text-sm font-medium text-gray-700">Created At:</p>
-                  <p className="text-sm text-gray-900">{new Date(item.createdAt).toLocaleDateString()}</p>
+                  <p className="text-sm text-gray-900">
+                    {new Date(item.createdAt).toLocaleDateString()}
+                  </p>
                 </div>
               </div>
               <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
@@ -300,7 +304,6 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                   onClick={onClose}
                   icon={<FaArrowLeft />}
                   iconSize={12}
-                
                 />
                 <Button
                   title="Edit Item"
@@ -309,7 +312,6 @@ const InventoryItemDetails = ({ itemId, onClose, onItemUpdated }) => {
                   onClick={() => setIsEditing(true)}
                   icon={<FaEdit />}
                   iconSize={12}
-                  
                 />
               </div>
             </>

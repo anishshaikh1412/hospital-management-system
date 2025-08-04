@@ -129,6 +129,35 @@ export const addVisit = async (req, res) => {
   }
 };
 
+// delete visit for patient
+export const deleteVisit = async (req, res) => {
+  try {
+    const {visitId} = req.params;
+
+    const visit = await Visit.findById(visitId);
+    if (!visit) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Visit not found" });
+    }
+    const patient = await Patient.findById(visit.patientId);
+    if (!patient) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Patient not found" });
+    }  
+    // Delete the visit record
+    await Visit.findByIdAndDelete(visitId);
+    res.status(200).json({
+      success: true,
+      message: "Visit deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting visit:", error);
+    res.status(500).json({ success: false, message: "Internal Server Error" });
+  }
+};
+
 // renew patient registration
 export const renewPatient = async (req, res) => {
   try {

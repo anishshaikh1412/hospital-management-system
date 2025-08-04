@@ -2,48 +2,122 @@
 import { useState } from 'react';
 import {
   FaCalendarAlt,
+  FaExclamationTriangle,
   FaMapMarkerAlt,
   FaPencilAlt,
   FaPhone,
   FaSave,
+  FaSync, 
   FaTimes,
   FaUser,
 } from 'react-icons/fa';
 
-// eslint-disable-next-line sonarjs/cognitive-complexity
+import { Button } from '../../../../../components/UI/Button';
+
+const InfoField = ({
+  label,
+  value,
+  name,
+  isEditing,
+  onChange,
+  type = 'text',
+  placeholder = '',
+  options = [],
+  children,
+}) => (
+  <div>
+    <p className="text-xs font-medium text-gray-500 mb-1">{label}</p>
+    {isEditing ? (
+      <>
+        {type === 'select' && (
+          <select
+            name={name}
+            value={value || ''}
+            onChange={onChange}
+            className="text-sm w-full border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primaryColor transition-shadow"
+          >
+            {options.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        )}
+        {type === 'textarea' && (
+          <textarea
+            name={name}
+            value={value || ''}
+            onChange={onChange}
+            placeholder={placeholder}
+            rows={3}
+            className="text-sm w-full border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primaryColor transition-shadow"
+          />
+        )}
+        {type !== 'select' && type !== 'textarea' && (
+          <input
+            type={type}
+            name={name}
+            value={value || ''}
+            onChange={onChange}
+            placeholder={placeholder}
+            className="text-sm w-full border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primaryColor transition-shadow"
+          />
+        )}
+      </>
+    ) : (
+      <div className="text-sm font-medium text-gray-800 min-h-[2.25rem] flex items-center">
+        {children || value || <span className="text-gray-400">Not specified</span>}
+      </div>
+    )}
+  </div>
+);
+
+const PatientInfoSection = ({ title, icon, children }) => (
+  <div className="bg-white p-5 rounded-xl border border-gray-200/80">
+    <h2 className="text-lg font-semibold text-gray-800 mb-4 flex items-center border-b border-gray-200 pb-3">
+      {icon}
+      {title}
+    </h2>
+    <div className="space-y-5">{children}</div>
+  </div>
+);
+
+const HeaderDetail = ({ icon, isEditing, children, value }) => (
+  <div className="flex items-center text-sm">
+    {icon}
+    {isEditing ? children : <span>{value || <span className="opacity-80">N/A</span>}</span>}
+  </div>
+);
+
 const PatientCard = ({ patient, onUpdatePatient }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editedPatient, setEditedPatient] = useState({ ...patient });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const notSpecified = 'Not specified';
-  // Helper functions
+  // Helper Functions
   const formatDate = (dateString) => {
-    if (!dateString) return 'N/A';
-    const date = new Date(dateString);
-    return date.toLocaleDateString();
+    if (!dateString) return null;
+    return new Date(dateString).toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
   };
 
-  // Calculate age from DOB
   const calculateAge = (dob) => {
-    if (!dob) return 'N/A';
+    if (!dob) return null;
     const birthDate = new Date(dob);
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDifference = today.getMonth() - birthDate.getMonth();
-
-    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
       age--;
     }
-
-    return age;
+    return `${age} years`;
   };
 
-  // Get appropriate color for blood group badge
   const getBloodGroupColor = (bloodGroup) => {
-    if (!bloodGroup) return 'bg-gray-100 text-gray-800';
-
     const colors = {
       'A+': 'bg-red-100 text-red-800',
       'A-': 'bg-red-100 text-red-800',
@@ -54,408 +128,303 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
       'O+': 'bg-green-100 text-green-800',
       'O-': 'bg-green-100 text-green-800',
     };
-
     return colors[bloodGroup] || 'bg-gray-100 text-gray-800';
   };
 
-  // Get gender-based color
   const getGenderColor = (gender) => {
-    if (!gender) return 'bg-gray-300';
-
-    const colors = {
-      male: 'bg-blue-500',
-      female: 'bg-pink-500',
-      other: 'bg-purple-500',
-    };
-
-    return colors[gender?.toLowerCase()] || 'bg-gray-300';
+    const colors = { male: 'bg-blue-500', female: 'bg-pink-500', other: 'bg-purple-500' };
+    return colors[gender?.toLowerCase()] || 'bg-gray-400';
   };
 
-  // Handle input change
+  // Event Handlers
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setEditedPatient((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setEditedPatient((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Toggle edit mode
   const toggleEditMode = () => {
     if (isEditing) {
-      // Cancel editing
       setEditedPatient({ ...patient });
       setError(null);
     }
     setIsEditing(!isEditing);
   };
 
-  // Save patient updates
   const savePatientUpdates = async () => {
+    setIsLoading(true);
+    setError(null);
     try {
-      setIsLoading(true);
-      setError(null);
-
-      // Use the onUpdatePatient function from the parent component
       const result = await onUpdatePatient(editedPatient);
-
       if (result.success) {
-        // Update was successful
         setEditedPatient(result.data);
         setIsEditing(false);
       } else {
-        // Handle error
         setError(result.error || 'Failed to update patient');
       }
     } catch (err) {
-      console.error('Error updating patient:', err);
-      setError('Failed to update patient. Please try again.');
+      setError('An unexpected error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
+  const genderOptions = [
+    { value: '', label: 'Select Gender' },
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+    { value: 'other', label: 'Other' },
+  ];
+
+  const bloodGroupOptions = [
+    { value: '', label: 'Select Blood Group' },
+    { value: 'A+', label: 'A+' },
+    { value: 'A-', label: 'A-' },
+    { value: 'B+', label: 'B+' },
+    { value: 'B-', label: 'B-' },
+    { value: 'AB+', label: 'AB+' },
+    { value: 'AB-', label: 'AB-' },
+    { value: 'O+', label: 'O+' },
+    { value: 'O-', label: 'O-' },
+  ];
+
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-      {error && (
-        <div
-          className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
-          role="alert"
-        >
-          <strong className="font-bold">Error! </strong>
-          <span className="block sm:inline">{error}</span>
-        </div>
-      )}
-      <div className="bg-gradient-to-r from-primaryColor to-primaryColor/80 p-6">
-        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
-          <div className="flex items-center">
-            <div className="h-20 w-20 bg-white rounded-full flex items-center justify-center shadow-md">
+    <div className="bg-gray-50 rounded-xl shadow-lg overflow-hidden border border-gray-200/80 transition-shadow hover:shadow-xl">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-primaryColor to-primaryColor/80 p-6 text-white">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+          <div className="flex items-center gap-5">
+            <div className="h-20 w-20 bg-white rounded-full flex items-center justify-center shadow-md flex-shrink-0">
               <span className="text-3xl font-bold text-primaryColor">
                 {editedPatient?.name
-                  .split(' ')
+                  ?.split(' ')
                   .map((n) => n[0])
                   .join('')
                   .toUpperCase()
                   .substring(0, 2)}
               </span>
             </div>
-            <div className="ml-6 text-white">
+            <div>
               {isEditing ? (
                 <input
                   type="text"
                   name="name"
-                  value={editedPatient?.name}
+                  value={editedPatient?.name || ''}
                   onChange={handleInputChange}
-                  className="text-2xl font-bold bg-white/20 border border-white/30 rounded px-2 py-1 text-white"
+                  className="text-2xl font-bold bg-white/10 border-2 border-white/30 rounded-md px-3 py-1 text-white focus:outline-none focus:ring-2 focus:ring-white/80 w-full"
+                  placeholder="Enter name"
                 />
               ) : (
-                <h1 className="text-2xl font-bold">{editedPatient?.name}</h1>
+                <h1 className="text-3xl font-bold">{editedPatient?.name || 'Patient Name'}</h1>
               )}
-              <div className="flex flex-wrap items-center mt-2 gap-3">
-                <div className="flex items-center">
-                  <FaPhone className="h-4 w-4 mr-1" />
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="phoneNumber"
-                      value={editedPatient?.phoneNumber}
-                      onChange={handleInputChange}
-                      className="bg-white/20 border border-white/30 rounded px-2 py-1 text-white w-32"
-                    />
-                  ) : (
-                    <span>{editedPatient?.phoneNumber}</span>
-                  )}
-                </div>
-                <div className="flex items-center">
-                  <span
-                    className={`inline-block w-3 h-3 rounded-full ${getGenderColor(editedPatient?.gender)} mr-1`}
-                  ></span>
-                  {isEditing ? (
-                    <select
-                      name="gender"
-                      value={editedPatient?.gender}
-                      onChange={handleInputChange}
-                      className="bg-white/20 border border-white/30 rounded px-2 py-1 text-white"
-                    >
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                      <option value="other">Other</option>
-                    </select>
-                  ) : (
-                    <span>
-                      {editedPatient?.gender.charAt(0).toUpperCase() +
-                        editedPatient?.gender.slice(1)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center">
-                  <FaCalendarAlt className="h-4 w-4 mr-1" />
-                  {isEditing ? (
-                    <input
-                      type="date"
-                      name="dob"
-                      value={
-                        editedPatient?.dob
-                          ? new Date(editedPatient?.dob).toISOString().split('T')[0]
-                          : ''
-                      }
-                      onChange={handleInputChange}
-                      className="bg-white/20 border border-white/30 rounded px-2 py-1 text-white"
-                    />
-                  ) : (
-                    <span>{calculateAge(editedPatient?.dob)} years</span>
-                  )}
-                </div>
-                {isEditing ? (
-                  <select
-                    name="bloodGroup"
-                    value={editedPatient?.bloodGroup || ''}
+              {/* Header Sub-details */}
+              <div className="flex flex-wrap items-center mt-3 gap-x-4 gap-y-2">
+                <HeaderDetail
+                  icon={<FaPhone className="h-4 w-4 mr-2 opacity-80" />}
+                  value={editedPatient?.phoneNumber}
+                  isEditing={isEditing}
+                >
+                  <input
+                    type="tel"
+                    name="phoneNumber"
+                    value={editedPatient?.phoneNumber || ''}
                     onChange={handleInputChange}
-                    className="bg-white/20 border border-white/30 rounded px-2 py-1 text-white"
+                    className="bg-white/10 border-white/30 rounded px-2 py-1 text-white text-sm w-36 focus:outline-none focus:ring-1 focus:ring-white"
+                    placeholder="Phone"
+                  />
+                </HeaderDetail>
+                <HeaderDetail
+                  icon={
+                    <span
+                      className={`inline-block w-3 h-3 rounded-full ${getGenderColor(editedPatient?.gender)} mr-2 border border-white/50`}
+                    ></span>
+                  }
+                  value={
+                    editedPatient?.gender?.charAt(0).toUpperCase() + editedPatient?.gender?.slice(1)
+                  }
+                  isEditing={isEditing}
+                >
+                  <select
+                    name="gender"
+                    value={editedPatient?.gender || ''}
+                    onChange={handleInputChange}
+                    className="bg-white/10 border-white/30 rounded px-2 py-1 text-white text-sm focus:outline-none focus:ring-1 focus:ring-white"
                   >
-                    <option value="">Select</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A-</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B-</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB-</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O-</option>
+                    {genderOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value} className="text-black">
+                        {opt.label}
+                      </option>
+                    ))}
                   </select>
-                ) : (
-                  <span
-                    className={`px-2 py-0.5 text-xs rounded-full font-medium ${getBloodGroupColor(editedPatient?.bloodGroup)}`}
-                  >
-                    {editedPatient?.bloodGroup}
-                  </span>
-                )}
+                </HeaderDetail>
+                <HeaderDetail
+                  icon={<FaCalendarAlt className="h-4 w-4 mr-2 opacity-80" />}
+                  value={calculateAge(editedPatient?.dob)}
+                  isEditing={isEditing}
+                >
+                  <input
+                    type="date"
+                    name="dob"
+                    value={
+                      editedPatient?.dob
+                        ? new Date(editedPatient.dob).toISOString().split('T')[0]
+                        : ''
+                    }
+                    onChange={handleInputChange}
+                    className="bg-white/10 border-white/30 rounded px-2 py-1 text-white text-sm w-36 focus:outline-none focus:ring-1 focus:ring-white"
+                  />
+                </HeaderDetail>
               </div>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2 mt-2 lg:mt-0">
+          <div className="flex-shrink-0 flex items-start gap-3">
             {isEditing ? (
               <>
-                <button
+                <Button
+                  title="Save"
+                  variant="success"                  
                   onClick={savePatientUpdates}
                   disabled={isLoading}
-                  className="inline-flex items-center px-4 py-2 bg-green-500 hover:bg-green-600 rounded-md text-white text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <FaSave className="mr-2" />
-                  {isLoading ? 'Saving...' : 'Save Changes'}
-                </button>
-                <button
+                  loading={isLoading}
+                  icon={isLoading ? <FaSync className="animate-spin" /> : <FaSave />}                 
+                />
+                <Button
+                  title="Cancel"
+                  variant="ghost"
+                  size="sm"
                   onClick={toggleEditMode}
                   disabled={isLoading}
-                  className="inline-flex items-center px-4 py-2 bg-gray-200 hover:bg-gray-300 rounded-md text-gray-700 text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <FaTimes className="mr-2" />
-                  Cancel
-                </button>
+                  icon={<FaTimes />}
+                 
+                />
               </>
             ) : (
-              <button
+              <Button
+                title="Edit Details"
+                variant="ghost"
                 onClick={toggleEditMode}
-                className="inline-flex items-center px-4 py-2 bg-white hover:bg-gray-100 rounded-md text-primaryColor text-sm font-medium transition-all"
-              >
-                <FaPencilAlt className="mr-2" />
-                Edit Details
-              </button>
+                icon={<FaPencilAlt />}
+                className="bg-white text-black"                           
+              />
             )}
           </div>
         </div>
       </div>
 
-      {/* Patient Details */}
+      {/* Body */}
       <div className="p-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Personal Information */}
-          <div className="bg-gray-50 p-5 rounded-lg border border-gray-100 shadow-sm">
-            <h2 className="text-lg font-medium text-gray-900 mb-4 flex items-center border-b border-gray-200 pb-2">
-              <FaUser className="h-5 w-5 mr-2 text-primaryColor" />
-              Personal Information
-            </h2>
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Full Name</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="name"
-                      value={editedPatient?.name}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.name}</p>
-                  )}
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Phone Number</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="phoneNumber"
-                      value={editedPatient?.phoneNumber}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.phoneNumber}</p>
-                  )}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Gender</p>
-                  {isEditing ? (
-                    <select
-                      name="gender"
-                      value={editedPatient?.gender}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    >
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                      <option value="other">Other</option>
-                    </select>
-                  ) : (
-                    <p className="text-sm font-medium">
-                      {editedPatient?.gender.charAt(0).toUpperCase() +
-                        editedPatient?.gender.slice(1)}
-                    </p>
-                  )}
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Date of Birth</p>
-                  {isEditing ? (
-                    <input
-                      type="date"
-                      name="dob"
-                      value={
-                        editedPatient?.dob
-                          ? new Date(editedPatient?.dob).toISOString().split('T')[0]
-                          : ''
-                      }
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">
-                      {formatDate(editedPatient?.dob)} ({calculateAge(editedPatient?.dob)} years)
-                    </p>
-                  )}
-                </div>
-              </div>
-              <div>
-                <p className="text-xs text-gray-500 mb-1">Blood Group</p>
-                {isEditing ? (
-                  <select
-                    name="bloodGroup"
-                    value={editedPatient?.bloodGroup || ''}
-                    onChange={handleInputChange}
-                    className="text-sm font-medium w-full border rounded px-2 py-1"
-                  >
-                    <option value="">Select Blood Group</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A-</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B-</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB-</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O-</option>
-                  </select>
-                ) : (
-                  <p className="text-sm font-medium">{editedPatient?.bloodGroup || notSpecified}</p>
-                )}
-              </div>
-            </div>
+        {error && (
+          <div className="bg-red-100 border border-red-300 rounded-lg p-3 flex items-start mb-6">
+            <FaExclamationTriangle className="text-red-500 mr-3 mt-0.5 flex-shrink-0 h-5 w-5" />
+            <p className="text-red-800 text-sm font-medium">{error}</p>
           </div>
+        )}
 
-          {/* Contact Information */}
-          <div className="bg-gray-50 p-5 rounded-lg border border-gray-100 shadow-sm">
-            <h2 className="text-lg font-medium text-gray-900 mb-4 flex items-center border-b border-gray-200 pb-2">
-              <FaMapMarkerAlt className="h-5 w-5 mr-2 text-primaryColor" />
-              Contact Information
-            </h2>
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs text-gray-500 mb-1">Address</p>
-                {isEditing ? (
-                  <textarea
-                    name="address"
-                    value={editedPatient?.address || ''}
-                    onChange={handleInputChange}
-                    className="text-sm font-medium w-full border rounded px-2 py-1"
-                  />
-                ) : (
-                  <p className="text-sm font-medium">{editedPatient?.address || notSpecified}</p>
-                )}
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">City</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="city"
-                      value={editedPatient?.city || ''}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.city || notSpecified}</p>
-                  )}
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">District</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="district"
-                      value={editedPatient?.district || ''}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.district || notSpecified}</p>
-                  )}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">State</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="state"
-                      value={editedPatient?.state || ''}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.state || notSpecified}</p>
-                  )}
-                </div>
-                <div>
-                  <p className="text-xs text-gray-500 mb-1">Pin Code</p>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="pinCode"
-                      value={editedPatient?.pinCode || ''}
-                      onChange={handleInputChange}
-                      className="text-sm font-medium w-full border rounded px-2 py-1"
-                    />
-                  ) : (
-                    <p className="text-sm font-medium">{editedPatient?.pinCode || notSpecified}</p>
-                  )}
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <PatientInfoSection
+            title="Personal Information"
+            icon={<FaUser className="h-5 w-5 mr-3 text-primaryColor" />}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InfoField
+                label="Gender"
+                name="gender"
+                value={editedPatient.gender}
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                type="select"
+                options={genderOptions}
+              >
+                {editedPatient.gender
+                  ? editedPatient.gender.charAt(0).toUpperCase() + editedPatient.gender.slice(1)
+                  : null}
+              </InfoField>
+              <InfoField
+                label="Date of Birth"
+                name="dob"
+                value={
+                  editedPatient.dob ? new Date(editedPatient.dob).toISOString().split('T')[0] : ''
+                }
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                type="date"
+              >
+                {formatDate(editedPatient.dob)}
+              </InfoField>
             </div>
-          </div>
+            <InfoField
+              label="Blood Group"
+              name="bloodGroup"
+              value={editedPatient.bloodGroup}
+              isEditing={isEditing}
+              onChange={handleInputChange}
+              type="select"
+              options={bloodGroupOptions}
+            >
+              <span
+                className={`px-3 py-1 text-xs rounded-full font-semibold ${getBloodGroupColor(editedPatient?.bloodGroup)}`}
+              >
+                {editedPatient?.bloodGroup || 'Not specified'}
+              </span>
+            </InfoField>
+          </PatientInfoSection>
+
+          <PatientInfoSection
+            title="Contact Information"
+            icon={<FaMapMarkerAlt className="h-5 w-5 mr-3 text-primaryColor" />}
+          >
+            <InfoField
+              label="Phone Number"
+              name="phoneNumber"
+              value={editedPatient.phoneNumber}
+              isEditing={isEditing}
+              onChange={handleInputChange}
+              placeholder="Enter phone number"
+              type="tel"
+            />
+            <InfoField
+              label="Address"
+              name="address"
+              value={editedPatient.address}
+              isEditing={isEditing}
+              onChange={handleInputChange}
+              placeholder="Enter full address"
+              type="textarea"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <InfoField
+                label="City"
+                name="city"
+                value={editedPatient.city}
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                placeholder="Enter city"
+              />
+              <InfoField
+                label="State"
+                name="state"
+                value={editedPatient.state}
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                placeholder="Enter state"
+              />
+              <InfoField
+                label="District"
+                name="district"
+                value={editedPatient.district}
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                placeholder="Enter district"
+              />
+              <InfoField
+                label="Pin Code"
+                name="pinCode"
+                value={editedPatient.pinCode}
+                isEditing={isEditing}
+                onChange={handleInputChange}
+                placeholder="Enter pin code"
+              />
+            </div>
+          </PatientInfoSection>
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@ import {
 } from 'react-icons/fa';
 
 import Loading from '../../../../../components/Loader/Loading';
-import {Button} from '../../../../../components/UI/Button';
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const UserStats = ({ onUserAdded }) => {

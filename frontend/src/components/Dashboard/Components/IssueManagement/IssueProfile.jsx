@@ -5,7 +5,7 @@ import { FaEdit, FaTrash, FaUserPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 import AssignIssue from './AssignIssue';
 import UpdateIssue from './UpdateIssue';
 

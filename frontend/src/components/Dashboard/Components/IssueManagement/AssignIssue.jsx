@@ -5,7 +5,7 @@ import { FaUserPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
-import {Button} from '../../../UI/Button';
+import { Button } from '../../../UI/Button';
 
 const AssignIssue = ({ issueId, onClose, onIssueUpdated }) => {
   const [assignedTo, setAssignedTo] = useState('');

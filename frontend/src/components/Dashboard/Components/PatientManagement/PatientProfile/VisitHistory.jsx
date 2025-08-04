@@ -6,6 +6,8 @@ import {
   FaHistory,
   FaNotesMedical,
   FaRegCalendarCheck,
+  FaTimes,
+  FaTrash,
   FaUserMd,
   FaUserTimes,
 } from 'react-icons/fa';
@@ -16,7 +18,8 @@ import { authContext } from '../../../../../context/AuthContext';
 import ScheduleVisitModal from './ScheduleVisitModal';
 
 const VisitHistory = ({ visitHistory, patientId }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isUnassignModalOpen, setIsUnassignModalOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [selectedVisit, setSelectedVisit] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -49,7 +52,12 @@ const VisitHistory = ({ visitHistory, patientId }) => {
   const openUnassignModal = (doctorId, doctorName, visitId) => {
     setSelectedDoctor({ id: doctorId, name: doctorName });
     setSelectedVisit(visitId);
-    setIsModalOpen(true);
+    setIsUnassignModalOpen(true);
+  };
+
+  const openDeleteModal = (visitId) => {
+    setSelectedVisit(visitId);
+    setIsDeleteModalOpen(true);
   };
 
   const handleNewVisit = () => {
@@ -83,12 +91,43 @@ const VisitHistory = ({ visitHistory, patientId }) => {
     }
   };
 
+  const handleDeleteVisit = async (visitId) => {
+    setIsLoading(true);
+    try {
+      const response = await fetch(`${BASE_URL}/patients/deleteVisit/${visitId}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+
+      if (!response.ok) {
+        toast.error('Failed to delete visit');
+        return false;
+      }
+
+      toast.success('Visit deleted successfully!');
+      return true;
+    } catch (error) {
+      toast.error('Error deleting visit');
+      return false;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleUnassignClick = async () => {
     const success = await handleUnassignDoctor(selectedDoctor.id, selectedVisit);
     if (success) {
       window.location.reload();
     }
-    setIsModalOpen(false);
+    setIsUnassignModalOpen(false);
+  };
+
+  const handleDeleteClick = async () => {
+    const success = await handleDeleteVisit(selectedVisit);
+    if (success) {
+      window.location.reload();
+    }
+    setIsDeleteModalOpen(false);
   };
 
   const openDiagnosisModal = (diagnosis) => {
@@ -112,6 +151,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                 onClick={handleNewVisit}
                 icon={<FaRegCalendarCheck />}
                 iconSize={10}
+                className="shadow-sm hover:shadow transform hover:scale-[1.02]"
               />
             )}
           </div>
@@ -129,7 +169,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
               onClick={handleNewVisit}
               icon={<FaRegCalendarCheck />}
               iconSize={12}
-              className="shadow-sm hover:shadow"
+              className="shadow-sm hover:shadow transform hover:scale-[1.02]"
             />
           </div>
         ) : (
@@ -232,6 +272,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                               }
                               variant="outline"
                               onClick={() => openDiagnosisModal(diagnosis)}
+                              className="text-sm"
                             />
                           ))}
                         </div>
@@ -239,8 +280,17 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                         <span className="text-sm text-gray-500 italic">No diagnoses recorded</span>
                       )}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm">
-                      <div className="flex flex-col gap-1">
+                    <td className="px-4 py-4 whitespace-nowrap text-sm">
+                      <div className="flex flex-row gap-2">
+                        {role === 'receptionist' && (
+                          <Button
+                            title="Delete Visit"
+                            variant="danger"
+                            onClick={() => openDeleteModal(visit._id)}
+                            icon={<FaTrash />}
+                            iconSize={12}
+                          />
+                        )}
                         {visit.doctors && visit.doctors.length > 0 && (
                           <div className="space-y-2 w-full">
                             {visit.doctors.map((doctor) => (
@@ -253,7 +303,6 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                                 }
                                 icon={<FaUserTimes />}
                                 iconSize={12}
-                                className="w-full justify-center bg-red-50 hover:bg-red-100 text-red-700 border border-red-200"
                               />
                             ))}
                           </div>
@@ -269,7 +318,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
       </div>
 
       {/* Unassign Confirmation Modal */}
-      {isModalOpen && (
+      {isUnassignModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg max-w-md w-full mx-4 shadow-xl overflow-hidden">
             <div className="bg-red-50 p-4 border-b border-red-100">
@@ -290,8 +339,8 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                 <Button
                   title="Cancel"
                   variant="ghost"
-                  onClick={() => setIsModalOpen(false)}
-                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200"
+                  onClick={() => setIsUnassignModalOpen(false)}
+                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
                 <Button
                   title="Unassign Doctor"
@@ -301,7 +350,46 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                   loading={isLoading}
                   icon={<FaUserTimes />}
                   iconSize={12}
-                  className="bg-red-600 hover:bg-red-700"
+                  className="bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Visit Confirmation Modal */}
+      {isDeleteModalOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg max-w-md w-full mx-4 shadow-xl overflow-hidden">
+            <div className="bg-red-50 p-4 border-b border-red-100">
+              <div className="flex items-center">
+                <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-3">
+                  <FaExclamationTriangle className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900">Confirm Visit Deletion</h3>
+              </div>
+            </div>
+            <div className="p-6">
+              <p className="mb-6 text-gray-700">
+                Are you sure you want to delete this visit? This action cannot be undone.
+              </p>
+              <div className="flex justify-end gap-3">
+                <Button
+                  title="Cancel"
+                  variant="ghost"
+                  onClick={() => setIsDeleteModalOpen(false)}
+                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                />
+                <Button
+                  title="Delete Visit"
+                  variant="danger"
+                  onClick={handleDeleteClick}
+                  disabled={isLoading}
+                  loading={isLoading}
+                  icon={<FaTrash />}
+                  iconSize={12}
+                  className="bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -311,59 +399,66 @@ const VisitHistory = ({ visitHistory, patientId }) => {
 
       {/* Diagnosis Details Modal */}
       {isDiagnosisModalOpen && selectedDiagnosis && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg max-w-md w-full mx-4 shadow-xl overflow-hidden">
+        <div
+          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="diagnosis-modal-title"
+        >
+          <div className="bg-white rounded-xl max-w-xl w-full mx-auto shadow-2xl overflow-hidden">
+            {/* Header */}
             <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20 flex items-center justify-between">
               <div className="flex items-center">
                 <FaNotesMedical className="h-6 w-6 text-primaryColor mr-3" />
-                <h3 className="text-lg font-bold text-gray-900">Diagnosis Details</h3>
+                <h3 id="diagnosis-modal-title" className="text-xl font-semibold text-gray-900">
+                  Diagnosis Details
+                </h3>
               </div>
-              <Button
+              <button
                 title="Close"
-                variant="ghost"
                 onClick={() => setIsDiagnosisModalOpen(false)}
-                icon={<FaUserTimes />}
-                iconSize={12}
-                className="text-gray-600 hover:text-gray-800"
-              />
+                className="p-2 rounded-full text-gray-600 hover:text-gray-800 hover:bg-primaryColor/10 transition-colors duration-200"
+                aria-label="Close diagnosis modal"
+              >
+                <FaTimes className="h-5 w-5" />
+              </button>
             </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <p className="text-sm font-medium text-gray-700">Diagnosis</p>
-                <p className="text-gray-900">{selectedDiagnosis.diagnosis || 'N/A'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Symptoms</p>
-                <p className="text-gray-900">{selectedDiagnosis.symptoms || 'N/A'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Prescription</p>
-                <p className="text-gray-900">{selectedDiagnosis.prescription || 'N/A'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Notes</p>
-                <p className="text-gray-900">{selectedDiagnosis.notes || 'N/A'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Diagnosed By</p>
-                <p className="text-gray-900">{selectedDiagnosis.doctorId || 'Unknown Doctor'}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-700">Diagnosed At</p>
-                <p className="text-gray-900">
-                  {selectedDiagnosis.diagnosedAt
-                    ? new Date(selectedDiagnosis.diagnosedAt).toLocaleString()
-                    : 'N/A'}
-                </p>
-              </div>
+
+            {/* Content */}
+            <div className="p-6 space-y-5">
+              {[
+                { label: 'Diagnosis', value: selectedDiagnosis.diagnosis || 'N/A' },
+                { label: 'Symptoms', value: selectedDiagnosis.symptoms || 'N/A' },
+                { label: 'Prescription', value: selectedDiagnosis.prescription || 'N/A' },
+                { label: 'Notes', value: selectedDiagnosis.notes || 'N/A' },
+                { label: 'Diagnosed By', value: selectedDiagnosis.doctorId || 'Unknown Doctor' },
+                {
+                  label: 'Diagnosed At',
+                  value: selectedDiagnosis.diagnosedAt
+                    ? new Date(selectedDiagnosis.diagnosedAt).toLocaleString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : 'N/A',
+                },
+              ].map((item, index) => (
+                <div key={index} className="flex flex-col">
+                  <p className="text-sm font-medium text-gray-600">{item.label}</p>
+                  <p className="mt-1 text-gray-900 font-medium">{item.value}</p>
+                </div>
+              ))}
             </div>
+
+            {/* Footer */}
             <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-end">
-              <Button
-                title="Close"
-                variant="ghost"
-                onClick={() => setIsDiagnosisModalOpen(false)}
-                className="bg-gray-100 hover:bg-gray-200 border border-gray-200"
-              />
+             <Button 
+              title="Close"
+              variant="danger"
+              onClick={() => setIsDiagnosisModalOpen(false)}             
+             />
             </div>
           </div>
         </div>

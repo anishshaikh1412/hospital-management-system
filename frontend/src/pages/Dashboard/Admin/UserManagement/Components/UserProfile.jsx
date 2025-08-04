@@ -16,7 +16,7 @@ import {
 import { useParams } from 'react-router-dom';
 
 import Loading from '../../../../../components/Loader/Loading';
-import {Button} from '../../../../../components/UI/Button';
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import UserEditModal from './UserEditModal';
 

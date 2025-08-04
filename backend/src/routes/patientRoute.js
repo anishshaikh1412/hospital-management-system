@@ -12,6 +12,7 @@ import {
   assignDoctorToPatient,
   unassignDoctorFromPatient,
   addVisit,
+  deleteVisit,
 } from "../controllers/patientController.js";
 import {
   getStatsByDate,
@@ -59,6 +60,13 @@ router.post(
   restrict("doctor", "receptionist"),
   validateQuery(addVisitQuerySchema),
   addVisit,
+);
+
+router.delete(
+  "/deleteVisit/:visitId",
+  authenticate,
+  restrict("doctor", "receptionist"),
+  deleteVisit,
 );
 
 router.get(

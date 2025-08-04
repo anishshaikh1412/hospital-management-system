@@ -82,8 +82,8 @@ const InventoryStats = () => {
   };
 
   const getHealthIcon = (percentage) => {
-    if (percentage >= 90) return ;
-    if (percentage >= 70) return ;
+    if (percentage >= 90) return;
+    if (percentage >= 70) return;
     return;
   };
 

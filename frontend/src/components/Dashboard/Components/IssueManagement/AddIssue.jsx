@@ -198,7 +198,6 @@ const AddIssue = ({ onIssueCreated }) => {
                   variant="danger"
                   size="md"
                   onClick={() => setShowModal(false)}
-                  
                 />
                 <Button
                   title="Submit issue"

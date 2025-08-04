@@ -12,6 +12,7 @@ import {
   FaPills,
   FaPrescriptionBottleAlt,
   FaSignOutAlt,
+  FaTimes,
   FaUser,
   FaUserCircle,
   FaUserFriends,

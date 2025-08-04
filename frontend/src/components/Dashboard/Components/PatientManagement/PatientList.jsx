@@ -197,8 +197,8 @@ const PatientList = ({ refresh }) => {
         <>
           {/* Table for larger screens */}
           <div className="hidden sm:block overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-300">
+              <thead className="bg-gray-200">
                 <tr>
                   <th className="px-4 sm:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Patient
@@ -217,11 +217,11 @@ const PatientList = ({ refresh }) => {
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-gray-50 divide-y divide-gray-200">
                 {filteredPatients.map((patient) => (
                   <tr
                     key={patient._id}
-                    className="hover:bg-gray-50 transition-colors cursor-pointer"
+                    className="hover:bg-gray-100 transition-colors cursor-pointer"
                     onClick={() => navigate(`profile/${patient._id}`, { replace: false })}
                   >
                     <td className="px-4 sm:px-6 py-4 whitespace-nowrap">

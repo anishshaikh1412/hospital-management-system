@@ -85,7 +85,7 @@ const PaymentList = ({ onPaymentSelect }) => {
         <label className="block text-sm font-semibold text-gray-700">Visit Type</label>
         <div className="relative">
           <select
-            value={filters.visitType || ''}
+            value={filters?.visitType || ''}
             onChange={(e) => setFilters((prev) => ({ ...prev, visitType: e.target.value }))}
             className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none appearance-none transition-all duration-300 hover:border-emerald-400"
           >
@@ -230,7 +230,7 @@ const PaymentList = ({ onPaymentSelect }) => {
                           <FaCalendarAlt className="mr-2 text-emerald-500" />
                           {new Date(payment.paidAt).toLocaleDateString()}
                         </p>
-                        <p>Visit Type: {payment.visitId.visitType}</p>
+                        <p>Visit Type: {payment.visitId?.visitType}</p>
                       </div>
                     </div>
                   </div>

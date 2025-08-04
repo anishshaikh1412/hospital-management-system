@@ -24,6 +24,16 @@ const Button = ({
   `;
 
   const variants = {
+    default: `
+      bg-gradient-to-br from-violet-500 via-purple-600 to-purple-700
+      text-gray-800
+      shadow-md shadow-gray-500/25
+      hover:shadow-lg hover:shadow-gray-500/40
+      focus:ring-gray-500
+      before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/20 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300
+      hover:before:opacity-100
+      disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:text-gray-200
+    `,
     primary: `
       bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700
       text-white
@@ -132,7 +142,7 @@ const Button = ({
         ) : (
           <>
             {icon && (
-              <span >
+              <span>
                 {React.cloneElement(icon, { className: `w-${iconSize / 4} h-${iconSize / 4}` })}
               </span>
             )}

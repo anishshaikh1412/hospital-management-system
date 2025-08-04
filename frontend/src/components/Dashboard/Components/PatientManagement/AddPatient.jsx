@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
+import { FaHospitalUser,FaTimes } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { Button } from '../../../UI/Button';
 
 // eslint-disable-next-line react/prop-types
 const AddPatient = ({ onPatientAdded }) => {
@@ -59,43 +61,26 @@ const AddPatient = ({ onPatientAdded }) => {
 
   return (
     <div className="w-full">
-      <button
+      <Button
         onClick={toggleForm}
-        className="bg-primaryColor hover:bg-blue-700 text-white font-medium px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg transition-colors duration-300 flex items-center shadow-md text-sm sm:text-base"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 sm:h-5 sm:w-5 mr-2"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-        </svg>
-        Add New Patient
-      </button>
+        variant="primary"
+        title="Add New Patient"
+        className="w-full p-4"
+        icon={<FaHospitalUser />}
+        iconSize={20}
+      />
 
       {showForm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-lg md:max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center p-4 sm:p-6 border-b">
-              <h2 className="text-lg sm:text-xl font-bold text-gray-800">Register New Patient</h2>
-              <button onClick={toggleForm} className="text-gray-500 hover:text-gray-700">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 sm:h-6 sm:w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-lg md:max-w-3xl max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center p-4 sm:p-6 border-b bg-primaryColor">
+              <h2 className="text-lg sm:text-xl font-bold text-white ">Register New Patient</h2>
+              <Button
+                onClick={toggleForm}
+                variant="danger"
+                title="Close"
+                icon={<FaTimes/>}
+              />
             </div>
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6">
@@ -242,19 +227,8 @@ const AddPatient = ({ onPatientAdded }) => {
               </div>
 
               <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3 mt-6">
-                <button
-                  type="button"
-                  onClick={toggleForm}
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 border border-gray-300 rounded-md text-gray-700 bg-white hover:bg-gray-50 text-sm sm:text-base"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-3 py-1.5 sm:px-4 sm:py-2 bg-primaryColor text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor text-sm sm:text-base"
-                >
-                  Register Patient
-                </button>
+                <Button onClick={toggleForm} variant="danger" title="Cancel" />
+                <Button type="submit" variant="primary" title="Add Patient" />
               </div>
             </form>
           </div>
