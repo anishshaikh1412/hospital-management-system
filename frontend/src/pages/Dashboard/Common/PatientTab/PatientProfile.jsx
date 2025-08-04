@@ -53,7 +53,6 @@ const PatientProfile = () => {
     if (id) {
       fetchPatientDetails();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const handleEditPatient = async (updatedPatient) => {
@@ -73,7 +72,6 @@ const PatientProfile = () => {
       }
 
       const data = await response.json();
-
       if (data.success) {
         setPatient(data.data || updatedPatient);
         return { success: true, data: data.data || updatedPatient };
@@ -99,7 +97,6 @@ const PatientProfile = () => {
 
   return (
     <div className="space-y-4 sm:space-y-6 max-w-[90%] sm:max-w-7xl mx-auto px-2 sm:px-4">
-      {/* Add Diagnosis Button */}
       {patient && role === 'doctor' && (
         <div className="flex justify-end -mb-8 sm:-mb-20">
           <Button
@@ -111,7 +108,6 @@ const PatientProfile = () => {
         </div>
       )}
 
-      {/* Loading and Error States */}
       {loading && !patient ? (
         <Loading />
       ) : error && !patient ? (
@@ -128,7 +124,6 @@ const PatientProfile = () => {
         </div>
       ) : patient ? (
         <>
-          {/* Tab Navigation */}
           <div className="border-b border-gray-400 py-4">
             <nav
               className="-mb-2px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
@@ -157,19 +152,21 @@ const PatientProfile = () => {
             </nav>
           </div>
 
-          {/* Tab Content */}
           <div className="mt-3 sm:mt-6">
             {activeTab === 'patientDetails' && (
               <PatientCard patient={patient} onUpdatePatient={handleEditPatient} />
             )}
             {activeTab === 'visitHistory' && (
-              <VisitHistory visitHistory={visitHistory} patientId={id} />
+              <VisitHistory
+                visitHistory={visitHistory}
+                patientId={id}
+                onRefresh={fetchPatientDetails}
+              />
             )}
           </div>
         </>
       ) : null}
 
-      {/* Diagnosis Form Modal */}
       {isDiagnosisFormOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
           <div className="w-full max-w-[85%] sm:max-w-lg md:max-w-4xl m-2 sm:m-4 overflow-y-auto max-h-[85vh] sm:max-h-[90vh]">

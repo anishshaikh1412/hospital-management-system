@@ -123,7 +123,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
   };
 
   const handleNext = (e) => {
-    e.preventDefault(); // Prevent form submission
+    e.preventDefault();
     if (currentStep === 2 && !formData.visitType) {
       setError('Please select a visit type to continue');
       return;
@@ -148,7 +148,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
     setError(null);
 
     try {
-      // Step 1: Create the visit
       const visitResponse = await fetch(
         `${BASE_URL}/patients/addVisit?patientId=${patientId}&visitType=${formData.visitType}`,
         {
@@ -170,7 +169,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
       const visitData = await visitResponse.json();
       const visitId = visitData.data?._id;
 
-      // Step 2: Assign doctor if selected
       if (selectedDoctor && visitId) {
         const assignResponse = await fetch(
           `${BASE_URL}/patients/assign?doctorId=${selectedDoctor}&visitId=${visitId}`,
@@ -216,7 +214,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
       aria-labelledby="schedule-visit-modal-title"
     >
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[100vh] overflow-hidden">
-        {/* Header */}
         <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
@@ -239,7 +236,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
             </button>
           </div>
 
-          {/* Progress Steps */}
           <div className="flex justify-between items-center mt-4 bg-white rounded-lg p-3 shadow-sm">
             {steps.map((step, index) => (
               <div key={step.id} className="flex items-center">
@@ -273,10 +269,8 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
           </div>
         </div>
 
-        {/* Content */}
         <div className="overflow-y-auto max-h-[calc(90vh-180px)] p-6">
           <form onSubmit={handleSubmit}>
-            {/* Step 1: Patient Information */}
             {currentStep === 1 && (
               <div className="space-y-6">
                 <div className="text-center">
@@ -331,7 +325,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
               </div>
             )}
 
-            {/* Step 2: Visit Details */}
             {currentStep === 2 && (
               <div className="space-y-6">
                 <div className="text-center">
@@ -350,7 +343,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                 )}
 
                 <div className="space-y-6">
-                  {/* Visit Type Selection */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-800 mb-2">
                       <FaNotesMedical className="inline h-4 w-4 mr-2 text-primaryColor" />
@@ -400,7 +392,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     </div>
                   </div>
 
-                  {/* Visit Date */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-800 mb-2">
                       <FaCalendarDay className="inline h-4 w-4 mr-2 text-primaryColor" />
@@ -416,7 +407,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     />
                   </div>
 
-                  {/* Visit Notes */}
                   <div>
                     <label className="block text-sm font-semibold text-gray-800 mb-2">
                       <FaStickyNote className="inline h-4 w-4 mr-2 text-primaryColor" />
@@ -435,7 +425,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
               </div>
             )}
 
-            {/* Step 3: Assign Doctor */}
             {currentStep === 3 && (
               <div className="space-y-6">
                 <div className="text-center">
@@ -462,7 +451,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {/* Search Doctors */}
                     <div>
                       <label className="block text-sm font-semibold text-gray-800 mb-2">
                         <FaSearch className="inline h-4 w-4 mr-2 text-primaryColor" />
@@ -480,7 +468,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                       </div>
                     </div>
 
-                    {/* Doctor Selection */}
                     <div>
                       <label className="block text-sm font-semibold text-gray-800 mb-2">
                         <FaUserMd className="inline h-4 w-4 mr-2 text-primaryColor" />
@@ -557,7 +544,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                       )}
                     </div>
 
-                    {/* Selected Doctor Summary */}
                     {selectedDoctorObject && (
                       <div className="bg-primaryColor/10 border border-primaryColor/20 rounded-lg p-4">
                         <div className="flex items-center gap-2 mb-2">
@@ -584,7 +570,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
               </div>
             )}
 
-            {/* Action Buttons */}
             <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-between">
               {currentStep > 1 && (
                 <Button

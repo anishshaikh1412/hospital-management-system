@@ -11,13 +11,14 @@ import {
   FaUserMd,
   FaUserTimes,
 } from 'react-icons/fa';
+
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
-import ScheduleVisitModal from './ScheduleVisitModal';
 import AssignDoctorModal from './AssignDoctorModal';
+import ScheduleVisitModal from './ScheduleVisitModal';
 
-const VisitHistory = ({ visitHistory, patientId }) => {
+const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
   const [isUnassignModalOpen, setIsUnassignModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
@@ -122,16 +123,16 @@ const VisitHistory = ({ visitHistory, patientId }) => {
 
   const handleUnassignClick = async () => {
     const success = await handleUnassignDoctor(selectedDoctor.id, selectedVisit);
-    if (success) {
-      window.location.reload();
+    if (success && onRefresh) {
+      onRefresh();
     }
     setIsUnassignModalOpen(false);
   };
 
   const handleDeleteClick = async () => {
     const success = await handleDeleteVisit(selectedVisit);
-    if (success) {
-      window.location.reload();
+    if (success && onRefresh) {
+      onRefresh();
     }
     setIsDeleteModalOpen(false);
   };
@@ -483,7 +484,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
           onClose={() => setShowScheduleVisitModal(false)}
           onSuccess={() => {
             setShowScheduleVisitModal(false);
-            window.location.reload();
+            onRefresh();
           }}
         />
       )}
@@ -495,7 +496,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
           onClose={() => setShowAssignDoctorModal(false)}
           onSuccess={() => {
             setShowAssignDoctorModal(false);
-            window.location.reload();
+            onRefresh();
           }}
         />
       )}

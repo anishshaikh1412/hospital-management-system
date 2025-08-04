@@ -10,6 +10,7 @@ import BreadcrumbNavigation from './Components/BreadcrumbNavigation';
 import ContextualInfoCard from './Components/ContextualInfoCard';
 import ProfileDropdown from './Components/ProfileDropdown';
 import SearchBar from './Components/SearchBar';
+import { Button } from '../../UI/Button';
 
 const Header = () => {
   const { role, token, handleLogout } = useContext(authContext);
@@ -248,21 +249,8 @@ const Header = () => {
             <h2 className="text-lg font-bold text-gray-800 mb-4">Confirm Logout</h2>
             <p className="text-gray-700 mb-6">Are you sure you want to log out?</p>
             <div className="flex justify-end gap-3">
-              <button
-                onClick={() => setShowLogoutModal(false)}
-                className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  setShowLogoutModal(false);
-                  confirmLogout();
-                }}
-                className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors hover:shadow-lg hover:shadow-red-200"
-              >
-                Logout
-              </button>
+              <Button title="Cancel" onClick={() => setShowLogoutModal(false)} variant="outline" />
+              <Button title="Logout" onClick={handleLogoutClick} variant="danger" />
             </div>
           </div>
         </div>

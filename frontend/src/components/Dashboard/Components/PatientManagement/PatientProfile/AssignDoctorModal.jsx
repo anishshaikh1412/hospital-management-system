@@ -9,7 +9,6 @@ import {
   FaSearch,
   FaSync,
   FaTimes,
-  FaTimesCircle,
   FaUserMd,
 } from 'react-icons/fa';
 
@@ -53,23 +52,27 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!selectedDoctor) {
+      setError('Please select a doctor to assign');
+      toast.error('Please select a doctor to assign');
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
 
     try {
-      if (selectedDoctor && visitId) {
-        const assignResponse = await fetch(
-          `${BASE_URL}/patients/assign?doctorId=${selectedDoctor}&visitId=${visitId}`,
-          {
-            method: 'PATCH',
-            credentials: 'include',
-          }
-        );
-
-        if (!assignResponse.ok) {
-          const assignErrorData = await assignResponse.json();
-          throw new Error(assignErrorData.message || 'Failed to assign doctor');
+      const assignResponse = await fetch(
+        `${BASE_URL}/patients/assign?doctorId=${selectedDoctor}&visitId=${visitId}`,
+        {
+          method: 'PATCH',
+          credentials: 'include',
         }
+      );
+
+      if (!assignResponse.ok) {
+        const assignErrorData = await assignResponse.json();
+        throw new Error(assignErrorData.message || 'Failed to assign doctor');
       }
 
       toast.success('Doctor assigned successfully!');
@@ -100,7 +103,7 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
       aria-modal="true"
       aria-labelledby="assign-doctor-modal-title"
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden">
         {/* Header */}
         <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20">
           <div className="flex justify-between items-center">
@@ -129,13 +132,6 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
         <div className="overflow-y-auto max-h-[calc(90vh-120px)] p-6">
           <form onSubmit={handleSubmit}>
             <div className="space-y-6">
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">Assign Doctor</h3>
-                <p className="text-sm text-gray-600">
-                  Select a doctor for this appointment (optional)
-                </p>
-              </div>
-
               {error && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
                   <FaExclamationTriangle className="h-5 w-5 text-red-500 mt-0.5" />
@@ -187,31 +183,6 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                       </div>
                     ) : (
                       <div className="space-y-2 max-h-48 overflow-y-auto border border-gray-200 rounded-lg p-2">
-                        <div
-                          className={`p-3 rounded-lg cursor-pointer hover:bg-gray-50 ${
-                            selectedDoctor === ''
-                              ? 'bg-primaryColor/10 border border-primaryColor'
-                              : 'border border-gray-200'
-                          }`}
-                          onClick={() => setSelectedDoctor('')}
-                        >
-                          <div className="flex items-center gap-3">
-                            <div
-                              className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                                selectedDoctor === '' ? 'bg-primaryColor' : 'bg-gray-400'
-                              }`}
-                            >
-                              <FaTimesCircle className="h-4 w-4 text-white" />
-                            </div>
-                            <div>
-                              <p className="font-medium text-gray-800">No Doctor Assignment</p>
-                              <p className="text-xs text-gray-500">Leave this visit unassigned</p>
-                            </div>
-                            {selectedDoctor === '' && (
-                              <FaCheckCircle className="h-4 w-4 text-primaryColor ml-auto" />
-                            )}
-                          </div>
-                        </div>
                         {filteredDoctors.map((doctor) => (
                           <div
                             key={doctor._id}
@@ -284,7 +255,7 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
                 title="Assign Doctor"
                 variant="primary"
                 type="submit"
-                disabled={isLoading || submitting}
+                disabled={isLoading || submitting || !selectedDoctor}
                 loading={submitting}
                 icon={submitting ? <FaSync className="animate-spin" /> : <FaCheck />}
                 iconSize={12}
