@@ -1,13 +1,14 @@
 /* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
 import { useContext, useEffect, useState } from 'react';
+import { FaSync } from 'react-icons/fa';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import DiagnosisForm from '../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm';
-import AssignDoctorModal from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/AssignDoctor';
 import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
 import VisitHistory from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory';
 import Loading from '../../../../components/Loader/Loading';
+import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
 
@@ -20,9 +21,8 @@ const PatientProfile = () => {
   const [error, setError] = useState(null);
   const [patient, setPatient] = useState(null);
   const [visitHistory, setVisitHistory] = useState([]);
-  const [isAssignDoctorOpen, setIsAssignDoctorOpen] = useState(false);
   const [isDiagnosisFormOpen, setIsDiagnosisFormOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('patientDetails');
+  const [activeTab, setActiveTab] = useState('visitHistory');
 
   const fetchPatientDetails = async () => {
     setLoading(true);
@@ -88,10 +88,6 @@ const PatientProfile = () => {
     }
   };
 
-  const handleAssignDoctor = () => {
-    setIsAssignDoctorOpen(true);
-  };
-
   const handleDiagnosisAdded = () => {
     setIsDiagnosisFormOpen(false);
     fetchPatientDetails();
@@ -106,12 +102,12 @@ const PatientProfile = () => {
       {/* Add Diagnosis Button */}
       {patient && role === 'doctor' && (
         <div className="flex justify-end -mb-8 sm:-mb-20">
-          <button
+          <Button
+            title="Add Diagnosis"
+            variant="primary"
             onClick={() => setIsDiagnosisFormOpen(true)}
-            className="px-3 py-1.5 sm:px-8 sm:py-4 bg-primaryColor text-white rounded-lg shadow-sm hover:bg-primaryColor/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor transition-all transform hover:scale-[1.02] sm:hover:scale-[1.05] text-xs sm:text-sm font-medium"
-          >
-            Add Diagnosis
-          </button>
+            className="shadow-sm hover:shadow transform hover:scale-[1.02] sm:hover:scale-[1.05]"
+          />
         </div>
       )}
 
@@ -121,41 +117,43 @@ const PatientProfile = () => {
       ) : error && !patient ? (
         <div className="text-center py-4 sm:py-8 text-red-600">
           <p className="text-xs sm:text-base">{error}</p>
-          <button
+          <Button
+            title="Retry"
+            variant="primary"
             onClick={fetchPatientDetails}
-            className="mt-2 sm:mt-4 px-2 py-1 sm:px-4 sm:py-2 bg-blue-500 text-white rounded hover:bg-blue-600 text-xs sm:text-sm"
-          >
-            Retry
-          </button>
+            className="mt-2 sm:mt-4 bg-blue-500 hover:bg-blue-600"
+            icon={<FaSync />}
+            iconSize={12}
+          />
         </div>
       ) : patient ? (
         <>
           {/* Tab Navigation */}
-          <div className="border-b border-gray-200">
+          <div className="border-b border-gray-400 py-4">
             <nav
-              className="-mb-px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
+              className="-mb-2px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
               aria-label="Tabs"
             >
-              <button
+              <Button
+                title="Patient Details"
+                variant={activeTab === 'patientDetails' ? 'primary' : 'ghost'}
                 onClick={() => setActiveTab('patientDetails')}
-                className={`${
+                className={
                   activeTab === 'patientDetails'
                     ? 'border-primaryColor text-primaryColor'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                } whitespace-nowrap py-2 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm`}
-              >
-                Patient Details
-              </button>
-              <button
+                }
+              />
+              <Button
+                title="Visit History"
+                variant={activeTab === 'visitHistory' ? 'primary' : 'ghost'}
                 onClick={() => setActiveTab('visitHistory')}
-                className={`${
+                className={
                   activeTab === 'visitHistory'
                     ? 'border-primaryColor text-primaryColor'
                     : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                } whitespace-nowrap py-2 sm:py-4 px-1 border-b-2 font-medium text-xs sm:text-sm`}
-              >
-                Visit History
-              </button>
+                }
+              />
             </nav>
           </div>
 
@@ -165,24 +163,11 @@ const PatientProfile = () => {
               <PatientCard patient={patient} onUpdatePatient={handleEditPatient} />
             )}
             {activeTab === 'visitHistory' && (
-              <VisitHistory
-                visitHistory={visitHistory}
-                patientId={id}
-                onAssignDoctor={handleAssignDoctor}
-              />
+              <VisitHistory visitHistory={visitHistory} patientId={id} />
             )}
           </div>
         </>
       ) : null}
-
-      {/* Assign Doctor Modal */}
-      {isAssignDoctorOpen && (
-        <AssignDoctorModal
-          patientId={id}
-          visitId={visitHistory.length > 0 ? visitHistory[0]._id : null}
-          onClose={() => setIsAssignDoctorOpen(false)}
-        />
-      )}
 
       {/* Diagnosis Form Modal */}
       {isDiagnosisFormOpen && (

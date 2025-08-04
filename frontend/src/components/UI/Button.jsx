@@ -1,13 +1,12 @@
-import { FaPlus } from 'react-icons/fa';
-
+import React from 'react';
 const Button = ({
-  title = 'Click Me',
+  title = '',
   className = '',
   onClick,
   disabled = false,
   loading = false,
-  children,
-  icon = <FaPlus className="w-4 h-4" />,
+  icon,
+  iconSize = 16,
   variant = 'primary',
   size = 'md',
 }) => {
@@ -59,7 +58,7 @@ const Button = ({
       bg-gradient-to-br from-emerald-500 via-green-500 to-teal-600
       text-white
       shadow-lg shadow-emerald-500/25
-      hover:shadow-xl hover:shadow-emerald-500/40
+      hover:shadow-xl hover:shadow-emerald-500/40      
       focus:ring-emerald-500
       before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/20 before:to-transparent before:opacity-0 before:transition-opacity before:duration-300
       hover:before:opacity-100
@@ -94,7 +93,9 @@ const Button = ({
   };
 
   const sizes = {
+    xs: 'px-2 py-1 text-xs',
     sm: 'px-3 py-1.5 text-xs',
+    base: 'px-4 py-2 text-sm',
     md: 'px-6 py-3 text-sm',
     lg: 'px-8 py-4 text-base',
     xl: 'px-10 py-5 text-lg',
@@ -108,7 +109,7 @@ const Button = ({
         ${baseClasses}
         ${variants[variant]}
         ${sizes[size]}
-        ${isDisabled ? 'opacity-60 hover:scale-100 hover:shadow-none' : ''}
+        ${isDisabled ? 'opacity-60' : ''}
         ${className}
       `}
       onClick={onClick}
@@ -130,9 +131,12 @@ const Button = ({
           </span>
         ) : (
           <>
-            {icon && <span>{icon}</span>}
-            {children && <span className="relative">{children}</span>}
-            <span className="flex items-center justify-center">{title}</span>
+            {icon && (
+              <span >
+                {React.cloneElement(icon, { className: `w-${iconSize / 4} h-${iconSize / 4}` })}
+              </span>
+            )}
+            <span className="relative">{title}</span>
           </>
         )}
       </div>

@@ -10,23 +10,22 @@ import {
   FaUserTimes,
 } from 'react-icons/fa';
 
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
+import ScheduleVisitModal from './ScheduleVisitModal';
 
-import VisitForm from './VisitForm';
-
-const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
+const VisitHistory = ({ visitHistory, patientId }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [selectedVisit, setSelectedVisit] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [showVisitForm, setShowVisitForm] = useState(false);
-  const [isDiagnosisModalOpen, setIsDiagnosisModalOpen] = useState(false); // New state for diagnosis modal
-  const [selectedDiagnosis, setSelectedDiagnosis] = useState(null); // Store selected diagnosis
+  const [isDiagnosisModalOpen, setIsDiagnosisModalOpen] = useState(false);
+  const [selectedDiagnosis, setSelectedDiagnosis] = useState(null);
+  const [showScheduleVisitModal, setShowScheduleVisitModal] = useState(false);
 
   const { role } = useContext(authContext);
 
-  // Helper functions
   const formatDate = (dateString) => {
     if (!dateString) return 'N/A';
     const date = new Date(dateString);
@@ -54,11 +53,7 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
   };
 
   const handleNewVisit = () => {
-    setShowVisitForm(true);
-  };
-
-  const handleCancelNewVisit = () => {
-    setShowVisitForm(false);
+    setShowScheduleVisitModal(true);
   };
 
   const handleUnassignDoctor = async (doctorId, visitId) => {
@@ -96,24 +91,10 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
     setIsModalOpen(false);
   };
 
-  // Open diagnosis modal
   const openDiagnosisModal = (diagnosis) => {
     setSelectedDiagnosis(diagnosis);
     setIsDiagnosisModalOpen(true);
   };
-
-  if (showVisitForm) {
-    return (
-      <VisitForm
-        patientId={patientId}
-        onCancel={handleCancelNewVisit}
-        onSuccess={() => {
-          setShowVisitForm(false);
-          window.location.reload();
-        }}
-      />
-    );
-  }
 
   return (
     <>
@@ -124,24 +105,14 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
               <FaHistory className="h-5 w-5 mr-2 text-primaryColor" />
               Patient Visit History
             </h2>
-
             {role === 'receptionist' && (
-              <div className="flex gap-3">
-                <button
-                  onClick={handleNewVisit}
-                  className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-sm font-medium transition-all inline-flex items-center shadow-sm hover:shadow"
-                >
-                  <FaRegCalendarCheck className="mr-2" />
-                  Schedule New Visit
-                </button>
-                <button
-                  onClick={onAssignDoctor}
-                  className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-sm font-medium transition-all inline-flex items-center shadow-sm hover:shadow"
-                >
-                  <FaUserMd className="mr-2" />
-                  Assign Doctor
-                </button>
-              </div>
+              <Button
+                title="Schedule New Visit"
+                variant="primary"
+                onClick={handleNewVisit}
+                icon={<FaRegCalendarCheck />}
+                iconSize={10}
+              />
             )}
           </div>
         </div>
@@ -151,13 +122,15 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
             <FaRegCalendarCheck className="h-16 w-16 mx-auto mb-4 text-gray-300" />
             <p className="text-xl font-medium">No visit records yet</p>
             <p className="mt-1 mb-4">Add a new visit to start tracking patient medical history</p>
-            <button
+            <Button
+              title="Schedule First Visit"
+              variant="primary"
+              size="sm"
               onClick={handleNewVisit}
-              className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 rounded-md text-white text-sm font-medium transition-all inline-flex items-center shadow-sm hover:shadow"
-            >
-              <FaRegCalendarCheck className="mr-2" />
-              Schedule First Visit
-            </button>
+              icon={<FaRegCalendarCheck />}
+              iconSize={12}
+              className="shadow-sm hover:shadow"
+            />
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -252,13 +225,14 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                       {visit.diagnoses && visit.diagnoses.length > 0 ? (
                         <div className="flex flex-wrap gap-1">
                           {visit.diagnoses.map((diagnosis) => (
-                            <button
+                            <Button
                               key={diagnosis._id}
+                              title={
+                                diagnosis.diagnosis === 'N/A' ? 'View Details' : diagnosis.diagnosis
+                              }
+                              variant="outline"
                               onClick={() => openDiagnosisModal(diagnosis)}
-                              className="px-2 py-1 text-xs bg-primaryColor/5 text-primaryColor border border-primaryColor/10 rounded-md hover:bg-primaryColor/10 transition-colors cursor-pointer"
-                            >
-                              {diagnosis.diagnosis === 'N/A' ? 'View Details' : diagnosis.diagnosis}
-                            </button>
+                            />
                           ))}
                         </div>
                       ) : (
@@ -270,16 +244,17 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                         {visit.doctors && visit.doctors.length > 0 && (
                           <div className="space-y-2 w-full">
                             {visit.doctors.map((doctor) => (
-                              <button
+                              <Button
                                 key={doctor.doctorId}
+                                title={`Unassign Dr. ${doctor.doctorName}`}
+                                variant="danger"
                                 onClick={() =>
                                   openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)
                                 }
-                                className="inline-flex items-center px-3 py-2 bg-red-50 hover:bg-red-100 text-red-700 rounded-md font-medium transition-colors text-xs w-full justify-center border border-red-200"
-                              >
-                                <FaUserTimes className="mr-1 h-3 w-3" />
-                                Unassign Dr. {doctor.doctorName}
-                              </button>
+                                icon={<FaUserTimes />}
+                                iconSize={12}
+                                className="w-full justify-center bg-red-50 hover:bg-red-100 text-red-700 border border-red-200"
+                              />
                             ))}
                           </div>
                         )}
@@ -312,50 +287,22 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                 from this visit? This action cannot be undone.
               </p>
               <div className="flex justify-end gap-3">
-                <button
+                <Button
+                  title="Cancel"
+                  variant="ghost"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-800 font-medium transition-all border border-gray-200"
-                >
-                  Cancel
-                </button>
-                <button
+                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200"
+                />
+                <Button
+                  title="Unassign Doctor"
+                  variant="danger"
                   onClick={handleUnassignClick}
                   disabled={isLoading}
-                  className={`px-4 py-2 bg-red-600 hover:bg-red-700 rounded-md text-white font-medium transition-all flex items-center ${
-                    isLoading ? 'opacity-70 cursor-not-allowed' : ''
-                  }`}
-                >
-                  {isLoading ? (
-                    <>
-                      <svg
-                        className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Processing...
-                    </>
-                  ) : (
-                    <>
-                      <FaUserTimes className="mr-2" />
-                      Unassign Doctor
-                    </>
-                  )}
-                </button>
+                  loading={isLoading}
+                  icon={<FaUserTimes />}
+                  iconSize={12}
+                  className="bg-red-600 hover:bg-red-700"
+                />
               </div>
             </div>
           </div>
@@ -371,12 +318,14 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
                 <FaNotesMedical className="h-6 w-6 text-primaryColor mr-3" />
                 <h3 className="text-lg font-bold text-gray-900">Diagnosis Details</h3>
               </div>
-              <button
+              <Button
+                title="Close"
+                variant="ghost"
                 onClick={() => setIsDiagnosisModalOpen(false)}
-                className="text-gray-600 hover:text-gray-800 transition-colors"
-              >
-                <FaUserTimes className="h-5 w-5" />
-              </button>
+                icon={<FaUserTimes />}
+                iconSize={12}
+                className="text-gray-600 hover:text-gray-800"
+              />
             </div>
             <div className="p-6 space-y-4">
               <div>
@@ -409,15 +358,27 @@ const VisitHistory = ({ visitHistory, patientId, onAssignDoctor }) => {
               </div>
             </div>
             <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-end">
-              <button
+              <Button
+                title="Close"
+                variant="ghost"
                 onClick={() => setIsDiagnosisModalOpen(false)}
-                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-800 font-medium transition-all border border-gray-200"
-              >
-                Close
-              </button>
+                className="bg-gray-100 hover:bg-gray-200 border border-gray-200"
+              />
             </div>
           </div>
         </div>
+      )}
+
+      {/* Schedule Visit Modal */}
+      {showScheduleVisitModal && (
+        <ScheduleVisitModal
+          patientId={patientId}
+          onClose={() => setShowScheduleVisitModal(false)}
+          onSuccess={() => {
+            setShowScheduleVisitModal(false);
+            window.location.reload();
+          }}
+        />
       )}
     </>
   );

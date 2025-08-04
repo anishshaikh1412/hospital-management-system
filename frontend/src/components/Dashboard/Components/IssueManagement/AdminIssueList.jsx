@@ -4,6 +4,7 @@ import {
   FaCalendarAlt,
   FaChevronRight,
   FaExclamationCircle,
+  FaEye,
   FaFilter,
   FaSearch,
   FaSync,
@@ -14,6 +15,7 @@ import {
 
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
+import {Button} from '../../../UI/Button';
 import IssueItem from './IssueItem';
 
 const AdminIssueList = ({ refresh }) => {
@@ -113,13 +115,15 @@ const AdminIssueList = ({ refresh }) => {
       {/* Header with statistics */}
       <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-6 rounded-t-lg">
         <div className="flex justify-between items-center mb-4">
-          <button
+          <Button
+            title="Refresh"
+            variant="primary"
+            size="sm"
             onClick={handleRefresh}
-            className="flex items-center bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-1 rounded-md text-white transition duration-200"
-          >
-            <FaSync size={14} className="mr-2" />
-            <span>Refresh</span>
-          </button>
+            icon={<FaSync />}
+            iconSize={14}
+            className="bg-white bg-opacity-20 hover:bg-opacity-30 text-white"
+          />
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -159,25 +163,30 @@ const AdminIssueList = ({ refresh }) => {
               />
             </div>
 
-            <button
+            <Button
+              title="Filters"
+              variant="ghost"
+              size="md"
               onClick={() => setIsFilterExpanded(!isFilterExpanded)}
-              className="flex items-center justify-center md:justify-start px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 border border-gray-300 transition duration-150"
-            >
-              <FaFilter size={14} className="mr-2" />
-              <span>Filters</span>
-            </button>
+              icon={<FaFilter />}
+              iconSize={14}
+              className="bg-gray-100 hover:bg-gray-200 text-gray-700"
+            />
           </div>
 
           {isFilterExpanded && (
             <div className="bg-gray-50 rounded-md p-4 border border-gray-200 mb-4 animate-fadeIn">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="font-medium text-gray-700">Advanced Filters</h3>
-                <button
+                <Button
+                  title="Reset Filters"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => clearFilters()}
-                  className="text-sm text-blue-600 hover:text-blue-800"
-                >
-                  Reset Filters
-                </button>
+                  icon={<FaTimes />}
+                  iconSize={12}
+                  className="text-blue-600 hover:text-blue-800"
+                />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -223,12 +232,13 @@ const AdminIssueList = ({ refresh }) => {
                 </div>
 
                 <div className="flex items-end">
-                  <button
+                  <Button
+                    title="Apply Filters"
+                    variant="ghost"
+                    size="md"
                     onClick={() => setIsFilterExpanded(false)}
-                    className="w-full py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none"
-                  >
-                    Apply Filters
-                  </button>
+                    className="w-full bg-white hover:bg-gray-50 text-gray-700"
+                  />
                 </div>
               </div>
             </div>
@@ -240,36 +250,45 @@ const AdminIssueList = ({ refresh }) => {
               {searchTerm && (
                 <div className="bg-blue-50 text-blue-800 text-sm rounded-full px-3 py-1 flex items-center">
                   Search: {searchTerm}
-                  <button
+                  <Button
+                    title="Clear Search"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setSearchTerm('')}
+                    icon={<FaTimes />}
+                    iconSize={12}
                     className="ml-2 text-blue-600 hover:text-blue-800"
-                  >
-                    <FaTimes size={12} />
-                  </button>
+                  />
                 </div>
               )}
 
               {statusFilter !== 'all' && (
                 <div className="bg-blue-50 text-blue-800 text-sm rounded-full px-3 py-1 flex items-center">
                   Status: {statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1)}
-                  <button
+                  <Button
+                    title="Clear Status Filter"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setStatusFilter('all')}
+                    icon={<FaTimes />}
+                    iconSize={12}
                     className="ml-2 text-blue-600 hover:text-blue-800"
-                  >
-                    <FaTimes size={12} />
-                  </button>
+                  />
                 </div>
               )}
 
               {sortBy !== 'newest' && (
                 <div className="bg-blue-50 text-blue-800 text-sm rounded-full px-3 py-1 flex items-center">
                   Sort: {sortBy.charAt(0).toUpperCase() + sortBy.slice(1)}
-                  <button
+                  <Button
+                    title="Clear Sort"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setSortBy('newest')}
+                    icon={<FaTimes />}
+                    iconSize={12}
                     className="ml-2 text-blue-600 hover:text-blue-800"
-                  >
-                    <FaTimes size={12} />
-                  </button>
+                  />
                 </div>
               )}
             </div>
@@ -293,12 +312,13 @@ const AdminIssueList = ({ refresh }) => {
             <p className="text-gray-600 font-medium">No issues found matching your criteria.</p>
             <p className="text-gray-500 mt-1">Try adjusting your filters or search terms.</p>
             {(searchTerm || statusFilter !== 'all') && (
-              <button
+              <Button
+                title="Clear All Filters"
+                variant="primary"
+                size="md"
                 onClick={clearFilters}
-                className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-150"
-              >
-                Clear All Filters
-              </button>
+                className="mt-4"
+              />
             )}
           </div>
         ) : (
@@ -342,12 +362,15 @@ const AdminIssueList = ({ refresh }) => {
                         <FaCalendarAlt className="mr-1" />
                         {new Date(issue.createdAt).toLocaleDateString()}
                       </div>
-                      <button
+                      <Button
+                        title="View Details"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => setSelectedIssue(issue)}
-                        className="ml-2 px-3 py-1 bg-blue-50 text-blue-700 rounded-md hover:bg-blue-100 transition"
-                      >
-                        View
-                      </button>
+                        icon={<FaEye />}
+                        iconSize={14}
+                        className="ml-2 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                      />
                     </div>
                   </div>
                   <div className="hidden md:grid grid-cols-12 items-center p-4">
@@ -377,34 +400,45 @@ const AdminIssueList = ({ refresh }) => {
                       {new Date(issue.createdAt).toLocaleDateString()}
                     </div>
                     <div className="col-span-1 text-center">
-                      <button
-                        onClick={() => setSelectedIssue(issue)}
-                        className="p-2 rounded-md text-blue-600 hover:bg-blue-50 transition duration-150"
+                      <Button
                         title="View Details"
-                      >
-                        <FaChevronRight size={16} />
-                      </button>
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setSelectedIssue(issue)}
+                        icon={<FaChevronRight />}
+                        iconSize={16}
+                        className="text-blue-600 hover:bg-blue-50"
+                      />
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Pagination placeholder */}
+            {/* Pagination */}
             <div className="flex justify-between items-center pt-4 mt-4 border-t border-gray-200">
               <div className="text-sm text-gray-600">
                 Showing {sortedIssues.length} of {issues.length} issues
               </div>
               <div className="flex space-x-1">
-                <button className="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700 hover:bg-gray-50">
-                  Previous
-                </button>
-                <button className="px-3 py-1 border border-blue-600 rounded-md bg-blue-600 text-white hover:bg-blue-700">
-                  1
-                </button>
-                <button className="px-3 py-1 border border-gray-300 rounded-md bg-white text-gray-700 hover:bg-gray-50">
-                  Next
-                </button>
+                <Button
+                  title="Previous"
+                  variant="ghost"
+                  size="sm"
+                  className="bg-white text-gray-700 hover:bg-gray-50"
+                />
+                <Button
+                  title="1"
+                  variant="primary"
+                  size="sm"
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
+                />
+                <Button
+                  title="Next"
+                  variant="ghost"
+                  size="sm"
+                  className="bg-white text-gray-700 hover:bg-gray-50"
+                />
               </div>
             </div>
           </div>
@@ -417,12 +451,15 @@ const AdminIssueList = ({ refresh }) => {
           <div className="bg-white rounded-lg shadow-2xl w-full max-w-2xl max-h-screen overflow-auto">
             <div className="bg-gray-50 border-b border-gray-200 px-6 py-4 flex justify-between items-center">
               <h3 className="text-lg font-semibold text-gray-800">Issue Details</h3>
-              <button
+              <Button
+                title="Close"
+                variant="ghost"
+                size="sm"
                 onClick={() => setSelectedIssue(null)}
-                className="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-200"
-              >
-                <FaTimes size={18} />
-              </button>
+                icon={<FaTimes />}
+                iconSize={18}
+                className="text-gray-500 hover:text-gray-700 hover:bg-gray-200"
+              />
             </div>
             <div className="p-6">
               <div className="mb-4">
@@ -437,20 +474,16 @@ const AdminIssueList = ({ refresh }) => {
                 </span>
                 <h3 className="text-xl font-bold mt-1">{selectedIssue.title}</h3>
               </div>
-              <IssueItem
-                issue={selectedIssue}
-                onClose={() => setSelectedIssue(null)}
-                compact={false}
-                isModal={true}
-              />
+              <IssueItem issue={selectedIssue} onIssueUpdated={fetchIssues} />
             </div>
             <div className="bg-gray-50 border-t border-gray-200 px-6 py-3 flex justify-end">
-              <button
+              <Button
+                title="Close"
+                variant="ghost"
+                size="md"
                 onClick={() => setSelectedIssue(null)}
-                className="mr-3 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50"
-              >
-                Close
-              </button>
+                className="bg-white text-gray-700 hover:bg-gray-50"
+              />
             </div>
           </div>
         </div>

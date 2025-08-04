@@ -1,12 +1,22 @@
+/* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaChevronLeft, FaChevronRight, FaFilter, FaSearch, FaSort, FaSync } from 'react-icons/fa';
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaFilter,
+  FaSearch,
+  FaSort,
+  FaSync,
+  FaTimes,
+} from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
-import { BASE_URL } from '../../../../../config';
 import Loading from '../../../../../components/Loader/Loading';
+import {Button} from '../../../../../components/UI/Button';
+import { BASE_URL } from '../../../../../config';
 
-const UserTable = () => {
+const UserTable = ({ onUserAdded }) => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -20,7 +30,7 @@ const UserTable = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, [searchQuery, roleFilter, page, sortBy, order, limit]);
+  }, [searchQuery, roleFilter, page, sortBy, order, limit, onUserAdded]);
 
   const fetchUsers = async () => {
     setLoading(true);
@@ -81,24 +91,29 @@ const UserTable = () => {
   return (
     <div className="bg-white shadow-lg overflow-hidden">
       {/* Header */}
-      <div className="bg-blue-900 p-6">
+      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6">
         <div className="flex justify-between items-center">
           <h2 className="text-2xl font-bold text-white">Users List</h2>
           <div className="flex space-x-2">
-            <button
-              className="bg-white bg-opacity-20 text-white px-3 py-2 rounded-lg hover:bg-opacity-30 transition duration-200 flex items-center space-x-2"
+            <Button
+              title="Filters"
+              variant="outline"
+              size="md"
               onClick={() => setShowFilters(!showFilters)}
-            >
-              <FaFilter />
-              <span className="hidden md:inline">Filters</span>
-            </button>
-            <button
-              className="bg-white bg-opacity-20 text-white px-3 py-2 rounded-lg hover:bg-opacity-30 transition duration-200 flex items-center space-x-2"
+              icon={<FaFilter />}
+              iconSize={16}
+              className="bg-white bg-opacity-20 text-white hover:bg-opacity-30"
+            />
+            <Button
+              title="Refresh"
+              variant="outline"
+              size="md"
               onClick={fetchUsers}
-            >
-              <FaSync className={loading ? 'animate-spin' : ''} />
-              <span className="hidden md:inline">Refresh</span>
-            </button>
+              icon={<FaSync />}
+              iconSize={16}
+              loading={loading}
+              className="bg-white bg-opacity-20 text-white hover:bg-opacity-30"
+            />
           </div>
         </div>
 
@@ -219,16 +234,19 @@ const UserTable = () => {
                       ></path>
                     </svg>
                     <p className="mt-2 text-sm">No users found</p>
-                    <button
-                      className="mt-3 px-4 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 text-sm"
+                    <Button
+                      title="Clear Filters"
+                      variant="ghost"
+                      size="sm"
                       onClick={() => {
                         setSearchQuery('');
                         setRoleFilter('');
                         fetchUsers();
                       }}
-                    >
-                      Clear filters
-                    </button>
+                      icon={<FaTimes />}
+                      iconSize={14}
+                      className="mt-3 bg-blue-50 text-blue-600 hover:bg-blue-100"
+                    />
                   </div>
                 </td>
               </tr>
@@ -273,39 +291,52 @@ const UserTable = () => {
             </span>
           </div>
           <div className="flex items-center space-x-2">
-            <button
-              className={`flex items-center px-3 py-2 rounded-md text-sm font-medium ${page === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-50'}`}
-              disabled={page === 1}
+            <Button
+              title="Previous"
+              variant="ghost"
+              size="sm"
               onClick={() => setPage(page - 1)}
-            >
-              <FaChevronLeft className="mr-1" size={14} />
-              Previous
-            </button>
+              disabled={page === 1}
+              icon={<FaChevronLeft />}
+              iconSize={14}
+              className={
+                page === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-50'
+              }
+            />
             <div className="hidden md:flex">
               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                 const pageNum = i + 1;
                 return (
-                  <button
+                  <Button
                     key={pageNum}
-                    className={`px-3 py-2 rounded-md text-sm font-medium ${
-                      pageNum === page ? 'bg-blue-600 text-white' : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                    title={pageNum.toString()}
+                    variant={pageNum === page ? 'primary' : 'ghost'}
+                    size="sm"
                     onClick={() => setPage(pageNum)}
-                  >
-                    {pageNum}
-                  </button>
+                    className={
+                      pageNum === page
+                        ? 'bg-blue-600 text-white hover:bg-blue-700'
+                        : 'text-gray-700 hover:bg-gray-50'
+                    }
+                  />
                 );
               })}
               {totalPages > 5 && <span className="px-3 py-2 text-gray-700">...</span>}
             </div>
-            <button
-              className={`flex items-center px-3 py-2 rounded-md text-sm font-medium ${page === totalPages ? 'text-gray-400 cursor-not-allowed' : 'text-gray-700 hover:bg-gray-50'}`}
-              disabled={page === totalPages}
+            <Button
+              title="Next"
+              variant="ghost"
+              size="sm"
               onClick={() => setPage(page + 1)}
-            >
-              Next
-              <FaChevronRight className="ml-1" size={14} />
-            </button>
+              disabled={page === totalPages}
+              icon={<FaChevronRight />}
+              iconSize={14}
+              className={
+                page === totalPages
+                  ? 'text-gray-400 cursor-not-allowed'
+                  : 'text-gray-700 hover:bg-gray-50'
+              }
+            />
           </div>
         </div>
       </div>

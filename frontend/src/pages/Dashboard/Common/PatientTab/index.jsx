@@ -25,7 +25,6 @@ const PatientTab = () => {
         </div>
       )}
       <PatientList refresh={refresh} />
-
       {role === 'admin' && (
         <div className="p-4 space-y-4">
           <StatsByMonth />

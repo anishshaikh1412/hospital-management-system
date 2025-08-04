@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
@@ -11,10 +12,10 @@ import {
 } from 'react-icons/fa';
 
 import Loading from '../../../../../components/Loader/Loading';
-import { Button } from '../../../../../components/UI/Button';
+import {Button} from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
-const UserStats = () => {
+const UserStats = ({ onUserAdded }) => {
   const [stats, setStats] = useState({
     totalUsers: 0,
     totalDoctors: 0,
@@ -50,21 +51,29 @@ const UserStats = () => {
     }
   };
 
-  // Calculate the percentage of each role based on total users
   const calculatePercentage = (count) => {
     if (stats.totalUsers === 0) return 0;
     return Math.round((count / stats.totalUsers) * 100);
   };
 
+  const roleColors = {
+    admin: 'bg-red-500',
+    doctor: 'bg-blue-500',
+    receptionist: 'bg-green-500',
+    pharmacist: 'bg-yellow-500',
+    labtechnician: 'bg-purple-500',
+    totalUsers: 'bg-blue-500',
+  };
+
   const statCards = [
     { icon: <FaUsers size={24} />, label: 'Total Users', count: stats.totalUsers, color: 'blue' },
-    { icon: <FaUserMd size={24} />, label: 'Doctors', count: stats.totalDoctors, color: 'green' },
+    { icon: <FaUserMd size={24} />, label: 'Doctors', count: stats.totalDoctors, color: 'blue' },
     { icon: <FaUserShield size={24} />, label: 'Admins', count: stats.totalAdmins, color: 'red' },
     {
       icon: <FaUserNurse size={24} />,
       label: 'Receptionists',
       count: stats.totalReceptionists,
-      color: 'purple',
+      color: 'green',
     },
     {
       icon: <FaUserCog size={24} />,
@@ -76,16 +85,16 @@ const UserStats = () => {
       icon: <FaFlask size={24} />,
       label: 'Lab Technicians',
       count: stats.totalLabTechnicians,
-      color: 'indigo',
+      color: 'purple',
     },
   ];
 
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6 border-b border-gray-200">
-        <h2 className="text-2xl font-bold text-gray-800">Staff Overview</h2>
-        <p className="text-gray-600 mt-1">Displaying current user statistics across all roles</p>
+      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 border-b border-gray-200">
+        <h2 className="text-2xl font-bold text-white">Staff Overview</h2>
+        <p className="text-gray-200 mt-1">Displaying current user statistics across all roles</p>
       </div>
 
       {isLoading ? (
@@ -95,7 +104,7 @@ const UserStats = () => {
           {/* Total Users Summary */}
           <div className="mb-8 bg-blue-50 rounded-lg p-4 border border-blue-100">
             <div className="flex items-center">
-              <div className="bg-blue-500 p-3 rounded-lg">
+              <div className={`bg-${roleColors.totalUsers} p-3 rounded-lg`}>
                 <FaUsers className="text-white" size={24} />
               </div>
               <div className="ml-4">
@@ -119,7 +128,9 @@ const UserStats = () => {
               >
                 <div className={`bg-${stat.color}-100 p-4 flex items-center justify-between`}>
                   <div className="flex items-center">
-                    <div className={`bg-gray-600 p-3 rounded-lg`}>
+                    <div
+                      className={`bg-${roleColors[stat.label.toLowerCase().replace(' ', '')]} p-3 rounded-lg`}
+                    >
                       <div className="text-white">{stat.icon}</div>
                     </div>
                     <div className="ml-3">
@@ -135,7 +146,7 @@ const UserStats = () => {
                 </div>
                 <div className="h-2 bg-gray-200">
                   <div
-                    className={`h-full bg-gray-800`}
+                    className={`h-full bg-${roleColors[stat.label.toLowerCase().replace(' ', '')]}`}
                     style={{ width: `${calculatePercentage(stat.count)}%` }}
                   ></div>
                 </div>
@@ -145,13 +156,14 @@ const UserStats = () => {
 
           <div className="mt-8 text-center">
             <Button
+              title="Refresh Stats"
               variant="primary"
               size="md"
               onClick={fetchUserStats}
-              className="w-full max-w-xs"
               loading={isLoading}
               icon={<FaSync />}
-              title="Refresh Stats"
+              iconSize={16}
+              className="w-full max-w-xs bg-blue-600 hover:bg-blue-700"
             />
           </div>
         </div>

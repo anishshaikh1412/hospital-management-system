@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaPlus, FaTimes } from 'react-icons/fa';
+import { FaPlus } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../UI/Button';
@@ -198,7 +198,7 @@ const AddIssue = ({ onIssueCreated }) => {
                   variant="danger"
                   size="md"
                   onClick={() => setShowModal(false)}
-                  icon={<FaTimes className="w-4 h-4" />}
+                  
                 />
                 <Button
                   title="Submit issue"

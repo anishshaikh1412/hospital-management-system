@@ -1,18 +1,19 @@
+/* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaUsers } from 'react-icons/fa';
+import { FaCheck, FaTimes, FaUsers } from 'react-icons/fa';
 
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
-import { Button } from '../../../../components/UI/Button';
+import {Button} from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import UserStats from './Components/UserStats';
 import UserTable from './Components/UserTable';
 
 const UserManagement = () => {
-  // eslint-disable-next-line no-unused-vars, unused-imports/no-unused-vars
   const [loading, setLoading] = useState(false);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [newUser, setNewUser] = useState({ email: '', role: '' });
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleAddUser = async () => {
     if (!newUser.email || !newUser.role) {
@@ -33,9 +34,9 @@ const UserManagement = () => {
 
       if (!response.ok) throw new Error('Failed to add user');
 
-      // Refresh the user list
       setShowAddUserModal(false);
       setNewUser({ email: '', role: '' });
+      setRefreshKey((prev) => prev + 1);
       toast.success('User added successfully!');
     } catch (error) {
       toast.error(error.message || 'Failed to add user');
@@ -46,51 +47,43 @@ const UserManagement = () => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-      {/* Header Section with improved TabHeader */}
+      {/* Header Section */}
       <TabHeader title="User Management" description="Manage system users and their roles" />
 
-      <div className="flex items-center justify-center w-full mt-10 px-6 py-4 bg-gray-50 border-t border-b border-gray-100">
+      <div className="flex items-center justify-center w-full mt-10 px-6 py-4 bg-gray-50 border-t border-gray-200">
         <Button
-          className="w-full bg-blue-500 text-white py-4"
+          title="Add New User"
+          variant="primary"
+          size="md"
           onClick={() => setShowAddUserModal(true)}
           disabled={loading}
           loading={loading}
-          title="Add New User"
+          icon={<FaUsers />}
+          iconSize={16}
+          className="w-full max-w-xs bg-blue-600 hover:bg-blue-700"
         />
       </div>
 
       <div className="py-2">
-        <UserStats />
+        <UserStats onUserAdded={refreshKey} />
       </div>
 
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4 px-6 py-4 bg-gray-50 border-t border-b border-gray-100"></div>
-
-      <UserTable />
+      <UserTable onUserAdded={refreshKey} />
 
       {showAddUserModal && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-20">
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
           <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md mx-4 relative">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-xl font-semibold text-gray-800">Add New User</h3>
-              <button
+              <Button
+                title="Close"
+                variant="ghost"
+                size="sm"
                 onClick={() => setShowAddUserModal(false)}
-                className="text-gray-500 hover:text-gray-700"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
+                icon={<FaTimes />}
+                iconSize={18}
+                className="text-gray-500 hover:text-gray-700 hover:bg-gray-200"
+              />
             </div>
 
             <div className="flex justify-center mb-6">
@@ -131,20 +124,24 @@ const UserManagement = () => {
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row justify-end gap-3">
-              <button
-                className="px-4 py-2 text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors duration-200 font-medium"
-                onClick={() => setShowAddUserModal(false)}
-              >
-                Cancel
-              </button>
               <Button
-                className="bg-blue-600 text-white"
+                title="Cancel"
+                variant="ghost"
+                size="md"
+                onClick={() => setShowAddUserModal(false)}
+                disabled={loading}
+              />
+              <Button
+                title="Add User"
+                variant="primary"
+                size="md"
                 onClick={handleAddUser}
                 disabled={loading}
                 loading={loading}
-              >
-                Add User
-              </Button>
+                icon={<FaCheck />}
+                iconSize={16}
+                className="bg-blue-600 hover:bg-blue-700"
+              />
             </div>
           </div>
         </div>

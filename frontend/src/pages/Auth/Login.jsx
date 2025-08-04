@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUserCircle } from 'react-icons/fa';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
 import { BASE_URL } from '../../config.js';
@@ -12,10 +12,8 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation();
   const { dispatch, token, role, isLoading } = useContext(authContext);
 
-  // ✅ Role-based redirection paths
   const redirectToDashboard = (role) => {
     const rolePaths = {
       doctor: '/doctor/dashboard/home',
@@ -25,12 +23,10 @@ const Login = () => {
       labtechnician: '/lab-technician/dashboard/home',
     };
 
-    // Default to the role path or fallback to home
-    const redirectPath = location.state?.from || rolePaths[role] || '/';
+    const redirectPath = rolePaths[role] || '/';
     navigate(redirectPath, { replace: true });
   };
 
-  // ✅ If user is already authenticated, redirect to the dashboard
   useEffect(() => {
     if (!isLoading && token && role) {
       redirectToDashboard(role);
@@ -89,16 +85,13 @@ const Login = () => {
 
   return (
     <section className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12 relative overflow-hidden">
-      {/* Enhanced dynamic background */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        {/* Larger floating elements with animation */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-b from-blue-300 to-indigo-400 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2 opacity-20 animate-pulse"></div>
         <div
           className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-t from-purple-300 to-indigo-400 rounded-full filter blur-3xl transform -translate-x-1/2 translate-y-1/2 opacity-20 animate-pulse"
           style={{ animationDelay: '2s' }}
         ></div>
 
-        {/* Additional background elements */}
         <div
           className="absolute top-1/3 left-1/4 w-72 h-72 bg-gradient-to-tr from-indigo-200 to-blue-300 rounded-full filter blur-3xl opacity-10 animate-pulse"
           style={{ animationDelay: '1s' }}
@@ -108,11 +101,9 @@ const Login = () => {
           style={{ animationDelay: '3s' }}
         ></div>
 
-        {/* Subtle light rays */}
         <div className="absolute top-0 left-1/3 w-1/3 h-screen bg-gradient-to-b from-white/30 to-transparent opacity-20 transform -rotate-15"></div>
         <div className="absolute top-0 right-1/4 w-1/4 h-screen bg-gradient-to-b from-white/20 to-transparent opacity-10 transform rotate-15"></div>
 
-        {/* Subtle grid pattern overlay */}
         <div
           className="absolute inset-0 opacity-5"
           style={{
@@ -211,7 +202,6 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Subtle glow effect under the card */}
         <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-4/5 h-16 bg-indigo-300/20 filter blur-xl rounded-full"></div>
       </div>
     </section>

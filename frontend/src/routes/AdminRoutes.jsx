@@ -6,6 +6,8 @@ import Settings from '../pages/Dashboard/Admin/Settings';
 import UserManagement from '../pages/Dashboard/Admin/UserManagement';
 import UserProfile from '../pages/Dashboard/Admin/UserManagement/Components/UserProfile';
 import InventoryTab from '../pages/Dashboard/Common/InventoryTab';
+import InventoryLowStock from '../pages/Dashboard/Common/InventoryTab/InventoryLowStock';
+import InventoryStats from '../pages/Dashboard/Common/InventoryTab/InventoryStats';
 import IssueTab from '../pages/Dashboard/Common/IssueTab';
 import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
@@ -32,6 +34,8 @@ const AdminRoutes = () => {
         <Route path="dashboard/payments" element={<PaymentTab />} />
         <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
         <Route path="dashboard/inventory" element={<InventoryTab />} />
+        <Route path="dashboard/inventory/stats" element={<InventoryStats />} />
+        <Route path="dashboard/inventory/low-stock" element={<InventoryLowStock />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/profile/:id" element={<PatientProfile />} />
         <Route path="dashboard/expenses" element={<div>Manage Expenses</div>} />

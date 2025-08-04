@@ -52,7 +52,6 @@ const Router = () => {
       <Route path="/lab-technician/*" element={<LabTechnicianRoutes />} />
       <Route path="/receptionist/*" element={<ReceptionistRoutes />} />
 
-      {/* {/* WildCard Route: Redirect all unmateched route to home  */}
       <Route path="/" element={<Home />} />
 
       {/* 404 Page */}
