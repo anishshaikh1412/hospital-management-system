@@ -132,7 +132,7 @@ export const addVisit = async (req, res) => {
 // delete visit for patient
 export const deleteVisit = async (req, res) => {
   try {
-    const {visitId} = req.params;
+    const { visitId } = req.params;
 
     const visit = await Visit.findById(visitId);
     if (!visit) {
@@ -145,7 +145,7 @@ export const deleteVisit = async (req, res) => {
       return res
         .status(404)
         .json({ success: false, message: "Patient not found" });
-    }  
+    }
     // Delete the visit record
     await Visit.findByIdAndDelete(visitId);
     res.status(200).json({

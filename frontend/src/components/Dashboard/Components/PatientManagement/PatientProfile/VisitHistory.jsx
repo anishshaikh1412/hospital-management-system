@@ -11,11 +11,11 @@ import {
   FaUserMd,
   FaUserTimes,
 } from 'react-icons/fa';
-
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
 import ScheduleVisitModal from './ScheduleVisitModal';
+import AssignDoctorModal from './AssignDoctorModal';
 
 const VisitHistory = ({ visitHistory, patientId }) => {
   const [isUnassignModalOpen, setIsUnassignModalOpen] = useState(false);
@@ -26,6 +26,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
   const [isDiagnosisModalOpen, setIsDiagnosisModalOpen] = useState(false);
   const [selectedDiagnosis, setSelectedDiagnosis] = useState(null);
   const [showScheduleVisitModal, setShowScheduleVisitModal] = useState(false);
+  const [showAssignDoctorModal, setShowAssignDoctorModal] = useState(false);
 
   const { role } = useContext(authContext);
 
@@ -58,6 +59,11 @@ const VisitHistory = ({ visitHistory, patientId }) => {
   const openDeleteModal = (visitId) => {
     setSelectedVisit(visitId);
     setIsDeleteModalOpen(true);
+  };
+
+  const openAssignDoctorModal = (visitId) => {
+    setSelectedVisit(visitId);
+    setShowAssignDoctorModal(true);
   };
 
   const handleNewVisit = () => {
@@ -150,8 +156,8 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                 variant="primary"
                 onClick={handleNewVisit}
                 icon={<FaRegCalendarCheck />}
-                iconSize={10}
-                className="shadow-sm hover:shadow transform hover:scale-[1.02]"
+                iconSize={16}
+                className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
               />
             )}
           </div>
@@ -165,11 +171,10 @@ const VisitHistory = ({ visitHistory, patientId }) => {
             <Button
               title="Schedule First Visit"
               variant="primary"
-              size="sm"
               onClick={handleNewVisit}
               icon={<FaRegCalendarCheck />}
-              iconSize={12}
-              className="shadow-sm hover:shadow transform hover:scale-[1.02]"
+              iconSize={16}
+              className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
             />
           </div>
         ) : (
@@ -281,31 +286,42 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                       )}
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap text-sm">
-                      <div className="flex flex-row gap-2">
+                      <div className="flex flex-col gap-2">
                         {role === 'receptionist' && (
-                          <Button
-                            title="Delete Visit"
-                            variant="danger"
-                            onClick={() => openDeleteModal(visit._id)}
-                            icon={<FaTrash />}
-                            iconSize={12}
-                          />
-                        )}
-                        {visit.doctors && visit.doctors.length > 0 && (
-                          <div className="space-y-2 w-full">
-                            {visit.doctors.map((doctor) => (
+                          <>
+                            <Button
+                              title="Delete Visit"
+                              variant="danger"
+                              onClick={() => openDeleteModal(visit._id)}
+                              icon={<FaTrash />}
+                              iconSize={12}
+                              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
+                            />
+                            {!visit.doctors || visit.doctors.length === 0 ? (
                               <Button
-                                key={doctor.doctorId}
-                                title={`Unassign Dr. ${doctor.doctorName}`}
-                                variant="danger"
-                                onClick={() =>
-                                  openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)
-                                }
-                                icon={<FaUserTimes />}
+                                title="Assign Doctor"
+                                variant="primary"
+                                onClick={() => openAssignDoctorModal(visit._id)}
+                                icon={<FaUserMd />}
                                 iconSize={12}
+                                className="px-3 py-1 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
                               />
-                            ))}
-                          </div>
+                            ) : (
+                              visit.doctors.map((doctor) => (
+                                <Button
+                                  key={doctor.doctorId}
+                                  title={`Unassign Dr. ${doctor.doctorName}`}
+                                  variant="danger"
+                                  onClick={() =>
+                                    openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)
+                                  }
+                                  icon={<FaUserTimes />}
+                                  iconSize={12}
+                                  className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
+                                />
+                              ))
+                            )}
+                          </>
                         )}
                       </div>
                     </td>
@@ -340,7 +356,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                   title="Cancel"
                   variant="ghost"
                   onClick={() => setIsUnassignModalOpen(false)}
-                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
                 <Button
                   title="Unassign Doctor"
@@ -350,7 +366,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                   loading={isLoading}
                   icon={<FaUserTimes />}
                   iconSize={12}
-                  className="bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -379,7 +395,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                   title="Cancel"
                   variant="ghost"
                   onClick={() => setIsDeleteModalOpen(false)}
-                  className="bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
                 <Button
                   title="Delete Visit"
@@ -389,7 +405,7 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                   loading={isLoading}
                   icon={<FaTrash />}
                   iconSize={12}
-                  className="bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
+                  className="px-4 py-2 bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -406,7 +422,6 @@ const VisitHistory = ({ visitHistory, patientId }) => {
           aria-labelledby="diagnosis-modal-title"
         >
           <div className="bg-white rounded-xl max-w-xl w-full mx-auto shadow-2xl overflow-hidden">
-            {/* Header */}
             <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20 flex items-center justify-between">
               <div className="flex items-center">
                 <FaNotesMedical className="h-6 w-6 text-primaryColor mr-3" />
@@ -423,8 +438,6 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                 <FaTimes className="h-5 w-5" />
               </button>
             </div>
-
-            {/* Content */}
             <div className="p-6 space-y-5">
               {[
                 { label: 'Diagnosis', value: selectedDiagnosis.diagnosis || 'N/A' },
@@ -451,14 +464,13 @@ const VisitHistory = ({ visitHistory, patientId }) => {
                 </div>
               ))}
             </div>
-
-            {/* Footer */}
             <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-end">
-             <Button 
-              title="Close"
-              variant="danger"
-              onClick={() => setIsDiagnosisModalOpen(false)}             
-             />
+              <Button
+                title="Close"
+                variant="danger"
+                onClick={() => setIsDiagnosisModalOpen(false)}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg"
+              />
             </div>
           </div>
         </div>
@@ -471,6 +483,18 @@ const VisitHistory = ({ visitHistory, patientId }) => {
           onClose={() => setShowScheduleVisitModal(false)}
           onSuccess={() => {
             setShowScheduleVisitModal(false);
+            window.location.reload();
+          }}
+        />
+      )}
+
+      {/* Assign Doctor Modal */}
+      {showAssignDoctorModal && (
+        <AssignDoctorModal
+          visitId={selectedVisit}
+          onClose={() => setShowAssignDoctorModal(false)}
+          onSuccess={() => {
+            setShowAssignDoctorModal(false);
             window.location.reload();
           }}
         />

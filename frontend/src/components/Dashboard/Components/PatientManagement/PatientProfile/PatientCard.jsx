@@ -7,7 +7,7 @@ import {
   FaPencilAlt,
   FaPhone,
   FaSave,
-  FaSync, 
+  FaSync,
   FaTimes,
   FaUser,
 } from 'react-icons/fa';
@@ -281,11 +281,11 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
               <>
                 <Button
                   title="Save"
-                  variant="success"                  
+                  variant="success"
                   onClick={savePatientUpdates}
                   disabled={isLoading}
                   loading={isLoading}
-                  icon={isLoading ? <FaSync className="animate-spin" /> : <FaSave />}                 
+                  icon={isLoading ? <FaSync className="animate-spin" /> : <FaSave />}
                 />
                 <Button
                   title="Cancel"
@@ -294,7 +294,6 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                   onClick={toggleEditMode}
                   disabled={isLoading}
                   icon={<FaTimes />}
-                 
                 />
               </>
             ) : (
@@ -303,7 +302,7 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                 variant="ghost"
                 onClick={toggleEditMode}
                 icon={<FaPencilAlt />}
-                className="bg-white text-black"                           
+                className="bg-white text-black"
               />
             )}
           </div>

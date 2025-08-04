@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaHospitalUser,FaTimes } from 'react-icons/fa';
+import { FaHospitalUser, FaTimes } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../UI/Button';
@@ -75,12 +75,7 @@ const AddPatient = ({ onPatientAdded }) => {
           <div className="bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-lg md:max-w-3xl max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center p-4 sm:p-6 border-b bg-primaryColor">
               <h2 className="text-lg sm:text-xl font-bold text-white ">Register New Patient</h2>
-              <Button
-                onClick={toggleForm}
-                variant="danger"
-                title="Close"
-                icon={<FaTimes/>}
-              />
+              <Button onClick={toggleForm} variant="danger" title="Close" icon={<FaTimes />} />
             </div>
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6">
