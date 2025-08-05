@@ -184,12 +184,12 @@ const WeeklyPaymentGraph = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg overflow-hidden transform transition-all duration-300 hover:shadow-xl">
-      <div className="p-6 border-b border-gray-200 flex items-center justify-between">
+    <div className="bg-white overflow-hidden transform transition-all duration-300 hover:shadow-xl">
+      <div className=" border-b border-gray-200 flex items-center justify-between">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 flex items-center">
             <FaCalendarAlt className="mr-3 text-blue-500" />
-            Weekly Payment Trends
+            Daily Payment Trends
           </h2>
           <p className="text-sm text-gray-600 mt-1">
             Week {weekNumber} | {formatDate(currentWeek.start)} to {formatDate(currentWeek.end)}

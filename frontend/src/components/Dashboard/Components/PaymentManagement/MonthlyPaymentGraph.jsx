@@ -125,12 +125,12 @@ const MonthlyPaymentSummary = () => {
   const totalPayments = summaryData?.data?.reduce((sum, item) => sum + item.count, 0) || 0;
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200">
+    <div className="bg-white overflow-hidden">
       {/* Header */}
-      <div className="bg-blue-50 p-6 border-b border-gray-200 flex justify-between items-center">
+      <div className="bg-white p-2 flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold text-blue-800 flex items-center gap-2">
-            <FaChartBar /> Payment Summary
+            Monthly Payment Summary
           </h2>
           <p className="text-sm text-blue-600 mt-1 flex items-center gap-2">
             <FaCalendar /> Year: {year}

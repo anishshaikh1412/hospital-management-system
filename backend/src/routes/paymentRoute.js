@@ -29,14 +29,6 @@ router.get(
 );
 
 router.get(
-  "/:id",
-  authenticate,
-  restrict("admin", "receptionist"),
-  validateParams(paymentIdParamSchema),
-  getPaymentById,
-);
-
-router.get(
   "/summary/year",
   authenticate,
   restrict("admin", "receptionist"),
@@ -52,4 +44,11 @@ router.get(
   getPaymentsByDateRange,
 );
 
+router.get(
+  "/:id",
+  authenticate,
+  restrict("admin", "receptionist"),
+  validateParams(paymentIdParamSchema),
+  getPaymentById,
+);
 export default router;

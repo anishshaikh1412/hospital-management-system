@@ -111,8 +111,8 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
         setDeleteModal(false);
         toast.success('Patient deleted successfully');
         setTimeout(() => {
-          navigate('/dashboard/patients', { replace: true });
-        }, 500);
+          window.history.back();
+        }, 800);
       }
     } catch (err) {
       setError('An unexpected error occurred. Please try again.');

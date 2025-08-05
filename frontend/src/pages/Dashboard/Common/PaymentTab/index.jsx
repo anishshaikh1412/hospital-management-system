@@ -1,15 +1,14 @@
 import { useContext, useState } from 'react';
 import { FaMoneyCheckAlt } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
-import MonthlyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/MonthlyPaymentGraph';
 import PaymentList from '../../../../components/Dashboard/Components/PaymentManagement/PaymentList';
-import WeeklyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/WeeklyPaymentGraph';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import { Button } from '../../../../components/UI/Button';
 import { authContext } from '../../../../context/AuthContext';
-
 import PaymentPatientProfile from './PaymentPatientProfile';
 
-const PaymentDashboard = () => {
+const PaymentTab = () => {
   const [selectedPaymentId, setSelectedPaymentId] = useState(null);
   const { role } = useContext(authContext);
 
@@ -18,33 +17,32 @@ const PaymentDashboard = () => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
-      {/* Header */}
-      <TabHeader
-        title="Payment Management"
-        subtitle="View and manage payment records."
-        icon={<FaMoneyCheckAlt />}
-      />
+        <TabHeader
+          title="Payment Management"
+          subtitle="View and manage payment records."
+          icon={<FaMoneyCheckAlt />}
+        />
+      <div className="w-full p-4 border-b border-gray-200">
+        {role === 'admin' && (
+          <Link to="/admin/dashboard/payments/stats">
+            <Button
+            variant="primary"
+            title="View Payment Stats"
+            icon={<FaMoneyCheckAlt />}
+            className="w-full"
+            />
+          </Link>
+        )}
+      </div>
 
-      {role === 'admin' && (
-        <>
-          <div className="overflow-x-hidden">
-            <WeeklyPaymentGraph />
-          </div>
-
-          <div className="overflow-x-hidden">
-            <MonthlyPaymentGraph />
-          </div>
-        </>
-      )}
-      {/* Payment List Section */}
-      <div className="overflow-x-hidden">
+      <div className="overflow-x-hidden space-y-4">
         <PaymentList onPaymentSelect={handlePaymentSelect} />
         {selectedPaymentId && (
           <PaymentPatientProfile paymentId={selectedPaymentId} onClose={handleCloseProfile} />
         )}
-      </div>
+      </div>     
     </div>
   );
 };
 
-export default PaymentDashboard;
+export default PaymentTab;

@@ -38,7 +38,7 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
   const fetchPaymentDetails = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${BASE_URL}/payments/id/${paymentId}`, {
+      const res = await fetch(`${BASE_URL}/payments/${paymentId}`, {
         method: 'GET',
         credentials: 'include',
       });

@@ -13,6 +13,7 @@ import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
 import PaymentTab from '../pages/Dashboard/Common/PaymentTab';
 import PaymentPatientProfile from '../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile';
+import PaymentStats from '../pages/Dashboard/Common/PaymentTab/PaymentStats';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -33,6 +34,7 @@ const AdminRoutes = () => {
         <Route path="dashboard/user/:id" element={<UserProfile />} />
         <Route path="dashboard/payments" element={<PaymentTab />} />
         <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
+        <Route path="dashboard/payments/stats" element={<PaymentStats />} />
         <Route path="dashboard/inventory" element={<InventoryTab />} />
         <Route path="dashboard/inventory/stats" element={<InventoryStats />} />
         <Route path="dashboard/inventory/low-stock" element={<InventoryLowStock />} />
