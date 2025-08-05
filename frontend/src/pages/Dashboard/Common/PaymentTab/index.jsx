@@ -17,7 +17,7 @@ const PaymentDashboard = () => {
   const handleCloseProfile = () => setSelectedPaymentId(null);
 
   return (
-    <div className="space-y-4 ">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
       {/* Header */}
       <TabHeader
         title="Payment Management"

@@ -83,7 +83,7 @@ const Profile = () => {
   ];
 
   return (
-    <section className="pb-0 pt-0 bg-gradient-to-br from-blue-50 to-indigo-50 min-h-screen">
+    <section className="py-4 bg-white min-h-screen">
       <TabHeader
         title="Profile Management"
         subtitle="Manage and maintain your profile"

@@ -3,10 +3,8 @@ import Inventory from "../models/inventorySchema.js";
 // expenses by Date
 export const getExpenseByDate = async (req, res) => {
   try {
-    // Destructure and validate query parameters
     const { date, startDate, endDate, page = 1, limit = 20 } = req.query;
 
-    // Validate pagination params
     const pageNum = parseInt(page, 10);
     const limitNum = parseInt(limit, 10);
     if (isNaN(pageNum) || pageNum < 1 || isNaN(limitNum) || limitNum < 1) {
@@ -23,7 +21,6 @@ export const getExpenseByDate = async (req, res) => {
     }
     const skip = (pageNum - 1) * limitNum;
 
-    // Validate and process dates
     let start, end, responseDate;
     if (date) {
       start = new Date(date);
@@ -63,14 +60,12 @@ export const getExpenseByDate = async (req, res) => {
       });
     }
 
-    // Query database
     const filter = { purchaseDate: { $gte: start, $lt: end } };
     const [items, totalItems] = await Promise.all([
       Inventory.find(filter).skip(skip).limit(limitNum).lean(),
       Inventory.countDocuments(filter),
     ]);
 
-    // Calculate total cost
     const totalCost = items.reduce(
       (sum, item) => sum + (item.totalCost || 0),
       0,

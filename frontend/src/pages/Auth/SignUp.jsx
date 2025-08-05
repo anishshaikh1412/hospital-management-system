@@ -9,6 +9,7 @@ import HashLoader from 'react-spinners/HashLoader';
 import signupImg from '../../assets/images/signup.gif';
 import { BASE_URL } from '../../config.js';
 import uploadImageToCloudinary from '../../utils/uploadCloudinary.js';
+import { Button } from '../../components/UI/Button.jsx';
 
 const SignUp = () => {
   const [formData, setFormData] = useState({
@@ -326,13 +327,13 @@ const SignUp = () => {
                   </div>
 
                   {/* Submit Button */}
-                  <button
+                  <Button
                     type="submit"
-                    disabled={loading || photoUploading}
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-white bg-primaryColor hover:bg-primaryColor/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor disabled:opacity-50"
-                  >
-                    {loading ? <HashLoader size={25} color="#ffffff" /> : 'Complete Registration'}
-                  </button>
+                    title={loading ? <HashLoader size={20} color="#fff" /> : 'Sign Up'}
+                    variant="primary"
+                    className="w-full"
+                    disabled={loading}
+                  />
                 </form>
               </div>
             </div>

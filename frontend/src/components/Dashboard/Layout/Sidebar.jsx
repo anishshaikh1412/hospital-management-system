@@ -253,16 +253,8 @@ const Sidebar = () => {
             <h2 className="text-lg font-bold text-gray-800 mb-4">Confirm Logout</h2>
             <p className="text-gray-700 mb-6">Are you sure you want to log out?</p>
             <div className="flex justify-end gap-3">
-             <Button
-                title="Cancel"
-                onClick={() => setShowLogoutModal(false)}
-                variant='outline'
-              />
-              <Button
-                title="Logout"
-                onClick={handleLogoutClick}
-                variant='danger'
-              />
+              <Button title="Cancel" onClick={() => setShowLogoutModal(false)} variant="outline" />
+              <Button title="Logout" onClick={handleLogoutClick} variant="danger" />
             </div>
           </div>
         </div>

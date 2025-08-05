@@ -3,6 +3,7 @@ import express from "express";
 import {
   registerPatient,
   renewPatient,
+  deletePatient,
   getPatientDetails,
   getAllPatients,
   updatePatientDetails,
@@ -52,6 +53,14 @@ router.post(
   restrict("doctor", "receptionist"),
   validateBody(renewPatientSchema),
   renewPatient,
+);
+
+router.delete(
+  "/delete/:id",
+  authenticate,
+  restrict("doctor", "receptionist", "admin"),
+  validateParams(idParamSchema),
+  deletePatient,
 );
 
 router.post(

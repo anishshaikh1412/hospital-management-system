@@ -4,6 +4,7 @@ import { FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUserCircle } from 'react-icons
 import { Link, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
+import { Button } from '../../components/UI/Button.jsx';
 import { BASE_URL } from '../../config.js';
 import { authContext } from '../../context/AuthContext.jsx';
 
@@ -84,7 +85,7 @@ const Login = () => {
   };
 
   return (
-    <section className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12 relative overflow-hidden">
+    <section className="max-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-b from-blue-300 to-indigo-400 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2 opacity-20 animate-pulse"></div>
         <div
@@ -190,14 +191,13 @@ const Login = () => {
                   Login with OTP
                 </Link>
               </div>
-
-              <button
+              <Button
                 type="submit"
+                title={loading ? <HashLoader size={20} color="#fff" /> : 'Login'}
+                variant="primary"
+                className="w-full"
                 disabled={loading}
-                className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-white bg-gradient-to-r from-primaryColor to-primaryColor/90 hover:from-primaryColor/90 hover:to-primaryColor focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor transition-all transform hover:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-sm font-medium"
-              >
-                {loading ? <HashLoader size={25} color="#ffffff" /> : 'Sign in to your account'}
-              </button>
+              />
             </form>
           </div>
         </div>

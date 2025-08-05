@@ -2,7 +2,7 @@
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaArrowLeft, FaBoxOpen,FaFilter, FaSearch, FaSync, FaTimes } from 'react-icons/fa';
+import { FaArrowLeft, FaBoxOpen, FaFilter, FaSearch, FaSync, FaTimes } from 'react-icons/fa';
 
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';

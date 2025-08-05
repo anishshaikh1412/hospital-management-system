@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   FaArrowLeft,
@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router-dom';
 import Loading from '../../../../components/Loader/Loading';
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
+import { authContext } from '../../../../context/AuthContext';
 
 const InventoryLowStock = () => {
   const [items, setItems] = useState([]);
@@ -29,6 +30,7 @@ const InventoryLowStock = () => {
   const [sortBy, setSortBy] = useState('stock'); // stock, name, expiryDate
   const [sortOrder, setSortOrder] = useState('asc');
   const navigate = useNavigate();
+  const { role } = useContext(authContext);
 
   useEffect(() => {
     fetchLowStockItems();
@@ -132,8 +134,8 @@ const InventoryLowStock = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-gray-50 to-slate-100 p-0">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen">
+      <div className="max-w-full py-4 mx-auto">
         {/* Header Section */}
         <div className="bg-white rounded-xl shadow-lg border border-gray-200 mb-8 overflow-hidden">
           <div className="bg-gradient-to-r from-red-50 via-orange-50 to-yellow-50 p-6 border-b border-gray-200">
@@ -169,7 +171,7 @@ const InventoryLowStock = () => {
               <Button
                 title="Back to Inventory"
                 variant="ghost"
-                onClick={() => navigate('/admin/dashboard/inventory')}
+                onClick={() => navigate(`${role}/dashboard/inventory`)}
                 icon={<FaArrowLeft />}
                 iconSize={12}
                 className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm self-start"

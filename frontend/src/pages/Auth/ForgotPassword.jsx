@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
 import { BASE_URL } from '../../config.js';
+import { Button } from '../../components/UI/Button.jsx';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -103,13 +104,13 @@ const ForgotPassword = () => {
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
+                title={loading ? <HashLoader size={20} color="#fff" /> : 'Request OTP'}
+                variant="primary"
+                className="w-full"
                 disabled={loading}
-                className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-white bg-gradient-to-r from-primaryColor to-primaryColor/90 hover:from-primaryColor/90 hover:to-primaryColor focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor transition-all transform hover:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-sm font-medium"
-              >
-                {loading ? <HashLoader size={25} color="#ffffff" /> : 'Send Reset OTP'}
-              </button>
+              />
 
               <p className="text-center text-sm text-gray-600">
                 Remember your password?{' '}

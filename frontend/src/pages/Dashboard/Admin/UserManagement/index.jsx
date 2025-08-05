@@ -46,7 +46,7 @@ const UserManagement = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
       {/* Header Section */}
       <TabHeader title="User Management" description="Manage system users and their roles" />
 

@@ -169,14 +169,16 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
             <FaRegCalendarCheck className="h-16 w-16 mx-auto mb-4 text-gray-300" />
             <p className="text-xl font-medium">No visit records yet</p>
             <p className="mt-1 mb-4">Add a new visit to start tracking patient medical history</p>
-            <Button
-              title="Schedule First Visit"
-              variant="primary"
-              onClick={handleNewVisit}
-              icon={<FaRegCalendarCheck />}
-              iconSize={16}
-              className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
-            />
+            {role === 'receptionist' && (
+              <Button
+                title="Schedule First Visit"
+                variant="primary"
+                onClick={handleNewVisit}
+                icon={<FaRegCalendarCheck />}
+                iconSize={16}
+                className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
+              />
+            )}
           </div>
         ) : (
           <div className="overflow-x-auto">

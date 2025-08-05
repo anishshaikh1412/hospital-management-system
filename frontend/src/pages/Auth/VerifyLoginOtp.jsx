@@ -6,6 +6,7 @@ import HashLoader from 'react-spinners/HashLoader';
 
 import { BASE_URL } from '../../config.js';
 import { authContext } from '../../context/AuthContext.jsx';
+import { Button } from '../../components/UI/Button.jsx';
 
 const VerifyLoginOtp = () => {
   const [otp, setOtp] = useState('');
@@ -48,7 +49,7 @@ const VerifyLoginOtp = () => {
     setOtp(value);
   };
 
-  const startResendCountdown = (initialTime = 120) => {
+  const startResendCountdown = (initialTime = 100) => {
     setCountdown(initialTime);
     const timer = setInterval(() => {
       setCountdown((prev) => {
@@ -211,29 +212,29 @@ const VerifyLoginOtp = () => {
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
+                title={loading ? <HashLoader size={20} color="#fff" /> : 'Verify OTP'}
+                variant="primary"
+                className="w-full"
                 disabled={loading}
-                className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-white bg-gradient-to-r from-primaryColor to-primaryColor/90 hover:from-primaryColor/90 hover:to-primaryColor focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primaryColor transition-all transform hover:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 text-sm font-medium"
-              >
-                {loading ? <HashLoader size={25} color="#ffffff" /> : 'Verify OTP'}
-              </button>
+              />
 
               {countdown > 0 && (
-                <p className="text-center text-sm text-gray-600">
+                <p className="text-center text-sm text-gray-700 underline underline-offset-2">
                   Resend OTP in {countdown} seconds
                 </p>
               )}
 
               {countdown === 0 && email && (
-                <button
-                  type="button"
+                <Button
+                  type="submit"
                   onClick={handleResendOTP}
+                  title={loading ? <HashLoader size={20} color="#fff" /> : 'Resend OTP'}
+                  variant="ghost"
+                  className="w-full"
                   disabled={loading}
-                  className="w-full text-primaryColor hover:text-primaryColor/80 text-sm font-medium transition-colors"
-                >
-                  {loading ? <HashLoader size={25} color="#ffffff" /> : 'Resend OTP'}
-                </button>
+                />
               )}
             </form>
           </div>

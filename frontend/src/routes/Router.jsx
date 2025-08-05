@@ -15,7 +15,6 @@ import DoctorDetails from '../pages/Doctors/DoctorDetails';
 import Doctors from '../pages/Doctors/Doctors';
 import Home from '../pages/Home';
 import Services from '../pages/Services';
-
 import AdminRoutes from './AdminRoutes';
 import DoctorRoutes from './DoctorRoutes';
 import LabTechnicianRoutes from './LabTechnicianRoutes';

@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import {
   FaCalendarAlt,
   FaExclamationTriangle,
@@ -9,11 +10,13 @@ import {
   FaSave,
   FaSync,
   FaTimes,
+  FaTrashAlt,
   FaUser,
 } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 import { Button } from '../../../../../components/UI/Button';
-
+import { BASE_URL } from '../../../../../config';
 const InfoField = ({
   label,
   value,
@@ -94,6 +97,34 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
   const [editedPatient, setEditedPatient] = useState({ ...patient });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [deleteModal, setDeleteModal] = useState(false);
+  const navigate = useNavigate();
+  const handleDelete = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(`${BASE_URL}/patients/delete/${patient._id}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      if (response.status === 200) {
+        setDeleteModal(false);
+        toast.success('Patient deleted successfully');
+        setTimeout(() => {
+          navigate('/dashboard/patients', { replace: true });
+        }, 500);
+      }
+    } catch (err) {
+      setError('An unexpected error occurred. Please try again.');
+    } finally {
+      setDeleteModal(false);
+      setIsLoading(false);
+    }
+  };
+
+  const handleDeleteClick = () => {
+    setDeleteModal(true);
+  };
 
   // Helper Functions
   const formatDate = (dateString) => {
@@ -285,25 +316,32 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
                   onClick={savePatientUpdates}
                   disabled={isLoading}
                   loading={isLoading}
-                  icon={isLoading ? <FaSync className="animate-spin" /> : <FaSave />}
+                  icon={isLoading ? <FaSync /> : <FaSave />}
                 />
                 <Button
                   title="Cancel"
-                  variant="ghost"
-                  size="sm"
+                  variant="danger"
                   onClick={toggleEditMode}
                   disabled={isLoading}
                   icon={<FaTimes />}
                 />
               </>
             ) : (
-              <Button
-                title="Edit Details"
-                variant="ghost"
-                onClick={toggleEditMode}
-                icon={<FaPencilAlt />}
-                className="bg-white text-black"
-              />
+              <>
+                <Button
+                  title="Edit Details"
+                  variant="ghost"
+                  onClick={toggleEditMode}
+                  icon={<FaPencilAlt />}
+                  className="bg-white text-black"
+                />
+                <Button
+                  title="Delete Patient"
+                  variant="danger"
+                  icon={<FaTrashAlt />}
+                  onClick={handleDeleteClick}
+                />
+              </>
             )}
           </div>
         </div>
@@ -426,6 +464,33 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
           </PatientInfoSection>
         </div>
       </div>
+
+      {deleteModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
+          <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+            <h2 className="text-xl font-semibold mb-4">Delete Patient</h2>
+            <p className="text-gray-700 mb-6">
+              Are you sure you want to delete this patient? This action cannot be undone. Its
+              visits, diagnosis, and other related data will also be deleted.
+            </p>
+            <div className="flex justify-end space-x-3">
+              <Button
+                title="Cancel"
+                variant="ghost"
+                onClick={() => setDeleteModal(false)}
+                icon={<FaTimes />}
+              />
+              <Button
+                title="Delete"
+                variant="danger"
+                onClick={handleDelete}
+                loading={isLoading}
+                icon={isLoading ? <FaSync /> : <FaTrashAlt />}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

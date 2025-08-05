@@ -13,7 +13,7 @@ const PatientTab = () => {
   const [refresh, setRefresh] = useState(false);
 
   return (
-    <div className="space-y-4 shadow-sm rounded-xl bg-white p-0">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
       <TabHeader
         title="Patient Management"
         subtitle="Manage Patients and their medical records."

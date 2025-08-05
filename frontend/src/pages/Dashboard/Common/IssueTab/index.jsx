@@ -12,7 +12,7 @@ const IssueTab = () => {
   const [refresh, setRefresh] = useState(false);
 
   return (
-    <div className="space-y-4">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
       {/* Tab Header */}
       <TabHeader
         title="Issue Management"

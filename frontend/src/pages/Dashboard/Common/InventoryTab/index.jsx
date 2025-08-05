@@ -15,7 +15,7 @@ const InventoryTab = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="space-y-4">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
       {/* Tab Header */}
       <TabHeader
         title="Inventory Management"
@@ -24,15 +24,17 @@ const InventoryTab = () => {
       />
 
       <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        {isAddModalOpen && (
-          <AddInventoryItem
-            onClose={() => setIsAddModalOpen(false)}
-            onItemAdded={() => {
-              setRefresh(!refresh);
-              setIsAddModalOpen(false);
-            }}
-          />
-        )}
+        {isAddModalOpen ||
+          role === 'admin' ||
+          (role === 'pharmacist' && (
+            <AddInventoryItem
+              onClose={() => setIsAddModalOpen(false)}
+              onItemAdded={() => {
+                setRefresh(!refresh);
+                setIsAddModalOpen(false);
+              }}
+            />
+          ))}
         {role === 'admin' && (
           <>
             <Button

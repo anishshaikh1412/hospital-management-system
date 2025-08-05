@@ -79,6 +79,25 @@ export const registerPatient = async (req, res) => {
   }
 };
 
+// delete patient by id, its visits and payments and diagnosis
+export const deletePatient = async (req, res) => {
+  try {
+    const patientId = req.params.id;
+
+    const patient = await Patient.findById(patientId);
+    if (!patient) {
+      return res.status(404).json({ message: "Patient not found" });
+    }
+    await Patient.findByIdAndDelete(patientId);
+    await Visit.deleteMany({ patientId });
+    await Payment.deleteMany({ patientId });
+    res.status(200).json({ message: "Patient deleted successfully" });
+  } catch (error) {
+    console.error("Error deleting patient:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+};
+
 // add new visit for patient
 export const addVisit = async (req, res) => {
   try {

@@ -2,7 +2,7 @@
 /* eslint-disable no-unused-vars */
 import { useContext, useEffect, useState } from 'react';
 import { FaSync } from 'react-icons/fa';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 import DiagnosisForm from '../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm';
 import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
@@ -15,7 +15,6 @@ import { authContext } from '../../../../context/AuthContext';
 // eslint-disable-next-line sonarjs/cognitive-complexity
 const PatientProfile = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { role } = useContext(authContext);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -96,7 +95,7 @@ const PatientProfile = () => {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-[90%] sm:max-w-7xl mx-auto px-2 sm:px-4">
+    <div className="space-y-4 sm:space-y-6 max-w-[95%] mx-auto px-2 sm:px-4">
       {patient && role === 'doctor' && (
         <div className="flex justify-end -mb-8 sm:-mb-20">
           <Button
