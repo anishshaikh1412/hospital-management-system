@@ -21,7 +21,6 @@ const formatIndianRupee = (amount) => {
   }).format(amount);
 };
 
-
 const PaymentList = ({ onPaymentSelect }) => {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -168,8 +167,8 @@ const PaymentList = ({ onPaymentSelect }) => {
       </div>
 
       <div className="col-span-1 md:col-span-2 flex justify-end space-x-4">
-        <Button title="Cancel" variant="danger" onClick={handleCancelFilters} />        
-        <Button variant="primary" onClick={handleApplyFilters} title="Apply Filters" />         
+        <Button title="Cancel" variant="danger" onClick={handleCancelFilters} />
+        <Button variant="primary" onClick={handleApplyFilters} title="Apply Filters" />
       </div>
     </div>
   );

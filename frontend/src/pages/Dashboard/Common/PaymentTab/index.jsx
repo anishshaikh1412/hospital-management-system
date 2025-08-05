@@ -17,19 +17,19 @@ const PaymentTab = () => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
-        <TabHeader
-          title="Payment Management"
-          subtitle="View and manage payment records."
-          icon={<FaMoneyCheckAlt />}
-        />
+      <TabHeader
+        title="Payment Management"
+        subtitle="View and manage payment records."
+        icon={<FaMoneyCheckAlt />}
+      />
       <div className="w-full p-4 border-b border-gray-200">
         {role === 'admin' && (
           <Link to="/admin/dashboard/payments/stats">
             <Button
-            variant="primary"
-            title="View Payment Stats"
-            icon={<FaMoneyCheckAlt />}
-            className="w-full"
+              variant="primary"
+              title="View Payment Stats"
+              icon={<FaMoneyCheckAlt />}
+              className="w-full"
             />
           </Link>
         )}
@@ -40,7 +40,7 @@ const PaymentTab = () => {
         {selectedPaymentId && (
           <PaymentPatientProfile paymentId={selectedPaymentId} onClose={handleCloseProfile} />
         )}
-      </div>     
+      </div>
     </div>
   );
 };
