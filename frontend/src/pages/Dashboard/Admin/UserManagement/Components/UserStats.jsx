@@ -92,9 +92,9 @@ const UserStats = ({ onUserAdded }) => {
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 border-b border-gray-200">
-        <h2 className="text-2xl font-bold text-white">Staff Overview</h2>
-        <p className="text-gray-200 mt-1">Displaying current user statistics across all roles</p>
+      <div className="bg-gray-200 p-6 border border-gray-400">
+        <h2 className="text-2xl font-bold text-black">Staff Overview</h2>
+        <p className="text-black mt-1">Displaying current user statistics across all roles</p>
       </div>
 
       {isLoading ? (

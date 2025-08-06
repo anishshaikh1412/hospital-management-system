@@ -130,7 +130,7 @@ const PaymentList = ({ onPaymentSelect }) => {
 
   const renderFilters = () => (
     <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <h3 className="text-xl font-bold text-gray-900">Filter Payments</h3>
           <button
@@ -179,7 +179,7 @@ const PaymentList = ({ onPaymentSelect }) => {
                 onChange={(e) =>
                   setTempFilters((prev) => ({ ...prev, minAmount: Number(e.target.value) }))
                 }
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
+                className="flex-1 px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
               />
               <input
                 type="number"
@@ -188,7 +188,7 @@ const PaymentList = ({ onPaymentSelect }) => {
                 onChange={(e) =>
                   setTempFilters((prev) => ({ ...prev, maxAmount: Number(e.target.value) }))
                 }
-                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
+                className="flex-1 px-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
               />
             </div>
           </div>

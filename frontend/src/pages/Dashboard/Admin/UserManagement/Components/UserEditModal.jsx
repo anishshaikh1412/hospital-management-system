@@ -49,7 +49,7 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-lg shadow-lg p-6 max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold text-gray-800 flex items-center">
             <FaEdit className="h-5 w-5 mr-2 text-primaryColor" />
@@ -58,7 +58,6 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
           <Button
             title="Close"
             variant="ghost"
-            size="sm"
             onClick={onClose}
             icon={<FaTimes />}
             iconSize={12}
@@ -180,7 +179,6 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
             <Button
               title="Cancel"
               variant="ghost"
-              size="sm"
               onClick={onClose}
               disabled={submitting}
               className="bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-700"
@@ -188,7 +186,6 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
             <Button
               title="Save Changes"
               variant="primary"
-              size="sm"
               type="submit"
               disabled={submitting}
               loading={submitting}

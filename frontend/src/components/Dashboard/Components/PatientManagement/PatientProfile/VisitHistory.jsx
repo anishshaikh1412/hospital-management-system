@@ -151,7 +151,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
               <FaHistory className="h-5 w-5 mr-2 text-primaryColor" />
               Patient Visit History
             </h2>
-            {role === 'receptionist' && (
+            {role === 'receptionist' || role === 'admin' && (
               <Button
                 title="Schedule New Visit"
                 variant="primary"
@@ -169,7 +169,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
             <FaRegCalendarCheck className="h-16 w-16 mx-auto mb-4 text-gray-300" />
             <p className="text-xl font-medium">No visit records yet</p>
             <p className="mt-1 mb-4">Add a new visit to start tracking patient medical history</p>
-            {role === 'receptionist' && (
+            {role === 'receptionist' || role === 'admin' && (
               <Button
                 title="Schedule First Visit"
                 variant="primary"
@@ -290,7 +290,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap text-sm">
                       <div className="flex flex-col gap-2">
-                        {role === 'receptionist' && (
+                        {role === 'receptionist' || role === 'admin' && (
                           <>
                             <Button
                               title="Delete Visit"

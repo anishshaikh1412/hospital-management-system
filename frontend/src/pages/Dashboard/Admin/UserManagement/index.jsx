@@ -50,7 +50,7 @@ const UserManagement = () => {
       {/* Header Section */}
       <TabHeader title="User Management" description="Manage system users and their roles" />
 
-      <div className="flex items-center justify-center w-full mt-10 px-6 py-4 bg-gray-50 border-t border-gray-200">
+      <div className="flex items-center justify-center w-full mt-10 px-6 py-2 bg-white">
         <Button
           title="Add New User"
           variant="primary"
