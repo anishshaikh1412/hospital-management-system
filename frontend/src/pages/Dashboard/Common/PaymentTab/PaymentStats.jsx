@@ -15,7 +15,7 @@ const PaymentStats = () => {
       />
 
       <div className="space-y-4">
-        <div className="flex justify-end items-center">         
+        <div className="flex justify-end items-center">
           <Button
             variant="outline"
             title="Back to Payments"
