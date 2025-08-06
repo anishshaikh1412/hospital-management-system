@@ -16,7 +16,7 @@ import { BASE_URL } from '../../../../config';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-const WeeklyPaymentGraph = () => {
+const DailyPaymentGraph = () => {
   const [chartData, setChartData] = useState(null);
   const [totalAmount, setTotalAmount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -85,7 +85,7 @@ const WeeklyPaymentGraph = () => {
         labels: days,
         datasets: [
           {
-            label: 'Total Amount ($)',
+            label: 'Total Amount (₹)',
             data: amounts,
             backgroundColor: 'rgba(59, 130, 246, 0.7)', // Softer blue
             borderColor: 'rgba(37, 99, 235, 1)',
@@ -154,7 +154,7 @@ const WeeklyPaymentGraph = () => {
         beginAtZero: true,
         title: {
           display: true,
-          text: 'Amount ($)',
+          text: 'Amount (₹)',
           font: { size: 14, weight: 'bold' },
           color: '#374151', // gray-700
         },
@@ -165,7 +165,7 @@ const WeeklyPaymentGraph = () => {
         ticks: {
           font: { size: 12 },
           color: '#4b5563', // gray-600
-          callback: (value) => `$${value.toLocaleString()}`,
+          callback: (value) => `₹${value.toLocaleString()}`,
         },
       },
       x: {
@@ -191,11 +191,19 @@ const WeeklyPaymentGraph = () => {
             <FaCalendarAlt className="mr-3 text-blue-500" />
             Daily Payment Trends
           </h2>
-          <p className="text-sm text-gray-600 mt-1">
-            Week {weekNumber} | {formatDate(currentWeek.start)} to {formatDate(currentWeek.end)}
+          <p className="text-sm text-gray-900 mt-1">
+            Week {weekNumber}  - From{' '}
+            <span className="underline underline-offset-2 font-bold">
+              {' '}
+              {formatDate(currentWeek.start)} {'  '}
+            </span>
+            to{'  '}
+            <span className="underline underline-offset-2 font-bold">
+              {formatDate(currentWeek.end)}
+            </span>
           </p>
           <p className="text-lg font-semibold text-gray-800 mt-2">
-            Total Amount: <span className="text-blue-600">${totalAmount.toLocaleString()}</span>
+            Total Amount: <span className="text-blue-600">₹{totalAmount.toLocaleString()}</span>
           </p>
         </div>
       </div>
@@ -237,4 +245,4 @@ const WeeklyPaymentGraph = () => {
   );
 };
 
-export default WeeklyPaymentGraph;
+export default DailyPaymentGraph;

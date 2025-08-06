@@ -7,7 +7,7 @@ import {
   deleteExpense,
   getExpenseStats,
 } from "../controllers/expenseController.js";
-import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   getExpenseByDateQuerySchema,
   getExpenseByIdParamsSchema,
@@ -27,28 +27,28 @@ const router = express.Router();
 router.get(
   "/date",
   authenticate,
-  restrict("admin", "pharmacist"),
+  authorize("admin", "pharmacist"),
   validateQuery(getExpenseByDateQuerySchema),
   getExpenseByDate,
 );
 router.get(
   "/stats",
   authenticate,
-  restrict("admin", "pharmacist"),
+  authorize("admin", "pharmacist"),
   validateQuery(getExpenseStatsQuerySchema),
   getExpenseStats,
 );
 router.get(
   "/:id",
   authenticate,
-  restrict("admin", "pharmacist"),
+  authorize("admin", "pharmacist"),
   validateParams(getExpenseByIdParamsSchema),
   getExpenseById,
 );
 router.put(
   "/:id",
   authenticate,
-  restrict("admin", "pharmacist"),
+  authorize("admin", "pharmacist"),
   validateParams(updateExpenseParamsSchema),
   validateBody(updateExpenseBodySchema),
   updateExpense,
@@ -56,7 +56,7 @@ router.put(
 router.delete(
   "/:id",
   authenticate,
-  restrict("admin", "pharmacist"),
+  authorize("admin", "pharmacist"),
   validateParams(deleteExpenseParamsSchema),
   deleteExpense,
 );

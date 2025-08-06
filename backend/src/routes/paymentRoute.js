@@ -6,7 +6,7 @@ import {
   getPaymentsByDateRange,
   getMonthlyPaymentSummaryByYear,
 } from "../controllers/paymentController.js";
-import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   paymentIdParamSchema,
   dateRangeQuerySchema,
@@ -23,15 +23,15 @@ const router = express.Router();
 router.get(
   "/",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   validateQuery(paymentQuerySchema),
   getAllPayments,
 );
 
 router.get(
-  "/summary/year",
+  "/by-year",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   validateQuery(yearQuerySchema),
   getMonthlyPaymentSummaryByYear,
 );
@@ -39,7 +39,7 @@ router.get(
 router.get(
   "/by-date",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   validateQuery(dateRangeQuerySchema),
   getPaymentsByDateRange,
 );
@@ -47,7 +47,7 @@ router.get(
 router.get(
   "/:id",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   validateParams(paymentIdParamSchema),
   getPaymentById,
 );

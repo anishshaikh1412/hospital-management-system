@@ -12,8 +12,8 @@ const BreadcrumbNavigation = ({ role, location, navigate }) => {
   const breadcrumbParts = getBreadcrumb();
 
   return (
-    <div className="flex items-center text-gray-600 py-1">
-      <div className="flex items-center px-2 sm:px-3 py-0.5 sm:py-1 bg-gray-50 rounded-lg">
+    <div className="flex items-center text-gray-700 py-1">
+      <div className="flex items-center px-2 sm:px-3 py-0.5 sm:py-1">
         <button
           onClick={() => navigate(`/${role}/dashboard`)}
           className="text-gray-500 hover:text-blue-600 transition-colors duration-200 text-xs sm:text-sm flex items-center"

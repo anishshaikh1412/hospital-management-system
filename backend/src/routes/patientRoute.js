@@ -19,7 +19,7 @@ import {
   getStatsByDate,
   getStatsByYear,
 } from "../controllers/patientSummaryController.js";
-import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   registerPatientSchema,
   renewPatientSchema,
@@ -42,7 +42,7 @@ const router = express.Router();
 router.post(
   "/register",
   authenticate,
-  restrict("doctor", "receptionist"),
+  authorize("doctor", "receptionist"),
   validateBody(registerPatientSchema),
   registerPatient,
 );
@@ -50,7 +50,7 @@ router.post(
 router.post(
   "/renew",
   authenticate,
-  restrict("doctor", "receptionist"),
+  authorize("doctor", "receptionist"),
   validateBody(renewPatientSchema),
   renewPatient,
 );
@@ -58,7 +58,7 @@ router.post(
 router.delete(
   "/delete/:id",
   authenticate,
-  restrict("doctor", "receptionist", "admin"),
+  authorize("doctor", "receptionist", "admin"),
   validateParams(idParamSchema),
   deletePatient,
 );
@@ -66,7 +66,7 @@ router.delete(
 router.post(
   "/addVisit",
   authenticate,
-  restrict("doctor", "receptionist"),
+  authorize("doctor", "receptionist"),
   validateQuery(addVisitQuerySchema),
   addVisit,
 );
@@ -74,27 +74,27 @@ router.post(
 router.delete(
   "/deleteVisit/:visitId",
   authenticate,
-  restrict("doctor", "receptionist"),
+  authorize("doctor", "receptionist"),
   deleteVisit,
 );
 
 router.get(
   "/details",
   authenticate,
-  restrict("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
+  authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
   getPatientDetails,
 );
 router.get(
   "/",
   authenticate,
-  restrict("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
+  authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
   getAllPatients,
 );
 
 router.patch(
   "/update/:id",
   authenticate,
-  restrict("doctor", "receptionist"),
+  authorize("doctor", "receptionist"),
   validateParams(idParamSchema),
   validateBody(updatePatientSchema),
   updatePatientDetails,
@@ -103,7 +103,7 @@ router.patch(
 router.post(
   "/diagnosis",
   authenticate,
-  restrict("doctor"),
+  authorize("doctor"),
   validateBody(addDiagnosisSchema),
   addDiagnosis,
 );
@@ -111,7 +111,7 @@ router.post(
 router.patch(
   "/diagnosis",
   authenticate,
-  restrict("doctor"),
+  authorize("doctor"),
   validateQuery(updateDiagnosisQuerySchema),
   validateBody(updateDiagnosisSchema),
   updateDiagnosis,
@@ -120,7 +120,7 @@ router.patch(
 router.delete(
   "/diagnosis",
   authenticate,
-  restrict("doctor"),
+  authorize("doctor"),
   validateQuery(updateDiagnosisQuerySchema),
   deleteDiagnosis,
 );
@@ -128,14 +128,14 @@ router.delete(
 router.patch(
   "/assign",
   authenticate,
-  restrict("receptionist"),
+  authorize("receptionist"),
   validateQuery(doctorAssignQuerySchema),
   assignDoctorToPatient,
 );
 router.patch(
   "/unassign",
   authenticate,
-  restrict("receptionist"),
+  authorize("receptionist"),
   validateQuery(doctorAssignQuerySchema),
   unassignDoctorFromPatient,
 );
@@ -143,13 +143,13 @@ router.patch(
 router.get(
   "/stats/date",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   getStatsByDate,
 );
 router.get(
   "/stats/year",
   authenticate,
-  restrict("admin", "receptionist"),
+  authorize("admin", "receptionist"),
   getStatsByYear,
 );
 

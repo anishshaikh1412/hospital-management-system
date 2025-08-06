@@ -59,7 +59,7 @@ const MonthlyPaymentSummary = () => {
     labels: summaryData?.data?.map((item) => item.month) || [],
     datasets: [
       {
-        label: 'Total Amount ($)',
+        label: 'Total Amount (₹)',
         data: summaryData?.data?.map((item) => item.totalAmount) || [],
         backgroundColor: 'rgba(37, 99, 235, 0.7)',
         borderColor: 'rgba(37, 99, 235, 1)',
@@ -83,7 +83,7 @@ const MonthlyPaymentSummary = () => {
       },
       title: {
         display: true,
-        text: `Payment Summary - ${year}`,
+        text: `Payment Summary - ₹{year}`,
         color: '#1F2937',
         font: {
           size: 16,
@@ -160,7 +160,7 @@ const MonthlyPaymentSummary = () => {
           <FaMoneyBillWave className="text-green-500 w-10 h-10 mr-4" />
           <div>
             <p className="text-sm text-gray-500">Total Amount</p>
-            <p className="text-2xl font-bold text-blue-800">${totalAmount.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-blue-800">₹{totalAmount.toLocaleString()}</p>
           </div>
         </div>
         <div className="bg-white p-4 rounded-lg shadow-md flex items-center">

@@ -88,7 +88,7 @@ const Button = ({
       bg-transparent
       border-2 border-blue-500
       text-blue-600
-      hover:bg-blue-500 hover:text-white
+      hover:bg-gray-100 hover:text-black
       hover:shadow-lg hover:shadow-blue-500/25      
       focus:ring-blue-500
       disabled:border-gray-300 disabled:text-gray-400 disabled:shadow-none

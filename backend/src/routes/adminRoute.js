@@ -11,7 +11,7 @@ import {
   getFeeByVisitType,
   upsertFee,
 } from "../controllers/adminController.js";
-import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   addUserBodySchema,
   userIdParamSchema,
@@ -30,8 +30,8 @@ import {
 
 const router = express.Router();
 
-// Central middleware for auth and restriction
-router.use(authenticate, restrict("admin"));
+// Central middleware for auth and authorizeion
+router.use(authenticate, authorize("admin"));
 
 // Add user
 router.post(

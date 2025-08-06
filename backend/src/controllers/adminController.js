@@ -55,13 +55,10 @@ export const deleteUser = async (req, res) => {
         .status(404)
         .json({ success: false, message: "User not found" });
     }
-
-    const deletedUser = await User.findByIdAndDelete(id);
-    if (!deletedUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    // Delete associated Auth and UserDetails documents
+    await Auth.findByIdAndDelete(user.authId);
+    await UserDetails.findByIdAndDelete(user.userDetailsId);
+    await User.findByIdAndDelete(id);    
 
     res
       .status(200)
@@ -117,6 +114,7 @@ export const getAllUsers = async (req, res) => {
   }
 };
 
+// Admin gets the user details
 export const getUser = async (req, res) => {
   try {
     const userId = req.params.id || req.query.id;
@@ -153,10 +151,6 @@ export const getUser = async (req, res) => {
     const userDetails = await UserDetails.findById(user.userDetailsId)
       .select("-__v -createdAt -updatedAt")
       .lean();
-
-    // if (!userDetails) {
-    //   return res.status(404).json({ success: false, message: "User details not found" });
-    // }
 
     const userInfo = {
       ...user, // Basic User data

@@ -9,7 +9,7 @@ import {
   getLowStockItems,
   getInventoryStats,
 } from "../controllers/inventoryController.js";
-import { authenticate, restrict } from "../middleware/auth/authMiddleware.js";
+import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   inventoryIdParamSchema,
   updateInventorySchema,
@@ -25,39 +25,39 @@ const router = express.Router();
 router.get(
   "/",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   getAllInventory,
 );
 router.get(
   "/low-stock",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   getLowStockItems,
 );
 router.get(
   "/stats",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   getInventoryStats,
 );
 router.get(
   "/:id",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   validateParams(inventoryIdParamSchema),
   getInventoryItem,
 );
 router.post(
   "/add",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   validateBody(addInventorySchema),
   addInventoryItem,
 );
 router.patch(
   "/:id",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   validateParams(inventoryIdParamSchema),
   validateBody(updateInventorySchema),
   updateInventoryItem,
@@ -65,7 +65,7 @@ router.patch(
 router.delete(
   "/:id",
   authenticate,
-  restrict("admin", "receptionist", "doctor", "pharmacist"),
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
   validateParams(inventoryIdParamSchema),
   deleteInventoryItem,
 );

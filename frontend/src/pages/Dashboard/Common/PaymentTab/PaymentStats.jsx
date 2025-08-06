@@ -1,7 +1,7 @@
 import { FaChartLine } from 'react-icons/fa';
 
+import DailyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/DailyPaymentGraph';
 import MonthlyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/MonthlyPaymentGraph';
-import WeeklyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/WeeklyPaymentGraph';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 
 const PaymentStats = () => {
@@ -15,7 +15,7 @@ const PaymentStats = () => {
 
       <div className="space-y-4">
         <div className="overflow-x-hidden">
-          <WeeklyPaymentGraph />
+          <DailyPaymentGraph />
         </div>
         <div className="overflow-x-hidden">
           <MonthlyPaymentGraph />

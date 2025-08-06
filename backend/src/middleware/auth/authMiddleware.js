@@ -35,7 +35,7 @@ export const authenticate = async (req, res, next) => {
   }
 };
 
-export const restrict =
+export const authorize =
   (...roles) =>
   (req, res, next) => {
     try {
