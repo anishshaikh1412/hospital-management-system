@@ -1,8 +1,9 @@
-import { FaChartLine } from 'react-icons/fa';
+import { FaArrowCircleLeft, FaChartLine } from 'react-icons/fa';
 
 import DailyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/DailyPaymentGraph';
 import MonthlyPaymentGraph from '../../../../components/Dashboard/Components/PaymentManagement/MonthlyPaymentGraph';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import { Button } from '../../../../components/UI/Button';
 
 const PaymentStats = () => {
   return (
@@ -14,6 +15,14 @@ const PaymentStats = () => {
       />
 
       <div className="space-y-4">
+        <div className="flex justify-end items-center">         
+          <Button
+            variant="outline"
+            title="Back to Payments"
+            icon={<FaArrowCircleLeft />}
+            onClick={() => window.history.back()}
+          />
+        </div>
         <div className="overflow-x-hidden">
           <DailyPaymentGraph />
         </div>
