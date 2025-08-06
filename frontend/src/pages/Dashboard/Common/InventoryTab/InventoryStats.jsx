@@ -147,7 +147,7 @@ const InventoryStats = () => {
                 <Button
                   title="Back to Inventory"
                   variant="ghost"
-                  onClick={() => navigate(`${role}/dashboard/inventory`)}
+                  onClick={() => navigate(`/${role}/dashboard/inventory`)}
                   icon={<FaArrowLeft />}
                   iconSize={12}
                   className="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 shadow-sm"

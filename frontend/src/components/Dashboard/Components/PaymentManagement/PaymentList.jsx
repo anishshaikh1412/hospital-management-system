@@ -215,11 +215,7 @@ const PaymentList = ({ onPaymentSelect }) => {
         </div>
 
         <div className="flex justify-between items-center p-6 border-t border-gray-200 bg-gray-50">
-          <Button
-            title="Clear All"
-            variant="outline"
-            onClick={() => setTempFilters({})}
-          />
+          <Button title="Clear All" variant="outline" onClick={() => setTempFilters({})} />
           <div className="space-x-3">
             <Button title="Cancel" variant="outline" onClick={handleCancelFilters} />
             <Button variant="primary" onClick={handleApplyFilters} title="Apply Filters" />

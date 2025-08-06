@@ -17,7 +17,7 @@ export const getMyProfile = async (req, res) => {
     }
 
     res.status(200).json({
-      success: true, 
+      success: true,
       message: "User profile retrieved successfully",
       data: user,
     });

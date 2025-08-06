@@ -10,16 +10,10 @@ import {
 import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { toast } from 'react-hot-toast';
-import {
-  FaArrowLeft,
-  FaArrowRight,
-  FaCalendar,
-  FaChartBar,
-  FaMoneyBillWave,
-  FaSpinner,
-} from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaCalendar, FaChartBar, FaMoneyBillWave } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -175,10 +169,7 @@ const MonthlyPaymentSummary = () => {
       {/* Chart Container */}
       <div className="p-6 h-[500px]">
         {loading ? (
-          <div className="flex flex-col items-center justify-center h-full space-y-4 text-blue-600">
-            <FaSpinner className="w-10 h-10 animate-spin" />
-            <span className="text-lg font-medium">Loading payment summary...</span>
-          </div>
+          <Loading />
         ) : summaryData?.data?.length ? (
           <Bar data={chartData} options={options} />
         ) : (

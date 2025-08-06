@@ -22,6 +22,13 @@ import {
 
 const router = express.Router();
 
+router.post(
+  "/add",
+  authenticate,
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
+  validateBody(addInventorySchema),
+  addInventoryItem,
+);
 router.get(
   "/",
   authenticate,
@@ -40,20 +47,6 @@ router.get(
   authorize("admin", "receptionist", "doctor", "pharmacist"),
   getInventoryStats,
 );
-router.get(
-  "/:id",
-  authenticate,
-  authorize("admin", "receptionist", "doctor", "pharmacist"),
-  validateParams(inventoryIdParamSchema),
-  getInventoryItem,
-);
-router.post(
-  "/add",
-  authenticate,
-  authorize("admin", "receptionist", "doctor", "pharmacist"),
-  validateBody(addInventorySchema),
-  addInventoryItem,
-);
 router.patch(
   "/:id",
   authenticate,
@@ -68,6 +61,13 @@ router.delete(
   authorize("admin", "receptionist", "doctor", "pharmacist"),
   validateParams(inventoryIdParamSchema),
   deleteInventoryItem,
+);
+router.get(
+  "/:id",
+  authenticate,
+  authorize("admin", "receptionist", "doctor", "pharmacist"),
+  validateParams(inventoryIdParamSchema),
+  getInventoryItem,
 );
 
 export default router;

@@ -117,12 +117,12 @@ const AdminIssueList = ({ refresh }) => {
         <div className="flex justify-between items-center mb-4">
           <Button
             title="Refresh"
-            variant="primary"
-            size="sm"
+            variant="outline"
+            size="base"
             onClick={handleRefresh}
             icon={<FaSync />}
             iconSize={14}
-            className="bg-white bg-opacity-20 hover:bg-opacity-30 text-white"
+            className="bg-white text-black hover:bg-blue-50"
           />
         </div>
 

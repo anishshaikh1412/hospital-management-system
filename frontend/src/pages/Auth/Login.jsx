@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUserCircle } from 'react-icons/fa';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
 import { Button } from '../../components/UI/Button.jsx';
@@ -14,7 +14,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const { dispatch, token, role, isLoading } = useContext(authContext);
-
+  const location = useLocation();
   const redirectToDashboard = (role) => {
     const rolePaths = {
       doctor: '/doctor/dashboard/home',
@@ -30,9 +30,12 @@ const Login = () => {
 
   useEffect(() => {
     if (!isLoading && token && role) {
-      redirectToDashboard(role);
+      const currentPath = location.pathname;
+      if (currentPath.startsWith('/auth')) {
+        redirectToDashboard(role);
+      }
     }
-  }, [token, role]);
+  }, [isLoading, token, role]);
 
   const handleInputChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));

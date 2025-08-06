@@ -169,10 +169,7 @@ export const deleteVisit = async (req, res) => {
     await Visit.findByIdAndDelete(visitId);
     // delete all payments associated with this visit
     await Payment.deleteMany({ visitId });
-    // delete diagnosis associated with this visit
-    visit.diagnoses = [];
-    visit.prescribedMedicines = []; 
-    await visit.save();
+
     res.status(200).json({
       success: true,
       message: "Visit deleted successfully",

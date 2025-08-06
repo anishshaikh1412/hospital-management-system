@@ -10,9 +10,10 @@ import {
 import { useEffect, useState } from 'react';
 import { Bar } from 'react-chartjs-2';
 import { toast } from 'react-hot-toast';
-import { FaCalendarAlt, FaChevronLeft, FaChevronRight, FaSync } from 'react-icons/fa';
+import { FaCalendarAlt, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -192,7 +193,7 @@ const DailyPaymentGraph = () => {
             Daily Payment Trends
           </h2>
           <p className="text-sm text-gray-900 mt-1">
-            Week {weekNumber}  - From{' '}
+            Week {weekNumber} - From{' '}
             <span className="underline underline-offset-2 font-bold">
               {' '}
               {formatDate(currentWeek.start)} {'  '}
@@ -227,10 +228,7 @@ const DailyPaymentGraph = () => {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center space-x-3 text-gray-600 py-12">
-            <FaSync className="animate-spin text-3xl text-blue-500" />
-            <span className="font-medium text-lg">Loading weekly data...</span>
-          </div>
+          <Loading />
         ) : chartData ? (
           <div className="bg-blue-50/50 p-4 rounded-lg h-[450px] shadow-inner border border-blue-100">
             <Bar data={chartData} options={options} />

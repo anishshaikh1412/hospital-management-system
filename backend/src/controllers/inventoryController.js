@@ -59,9 +59,9 @@ export const getAllInventory = async (req, res) => {
 
     if (type) filter.type = type;
     if (brand) filter.brand = brand;
-    if (name) filter.name = { $regex: name, $options: "i" }; // case insensitive search
+    if (name) filter.name = { $regex: name, $options: "i" };
     if (search) {
-      const searchRegex = new RegExp(search, "i"); // case insensitive regex
+      const searchRegex = new RegExp(search, "i");
       filter.$or = [
         { name: searchRegex },
         { description: searchRegex },
@@ -75,7 +75,6 @@ export const getAllInventory = async (req, res) => {
     const sortOrder = order === "asc" ? 1 : -1;
     const sortOptions = { [sortBy]: sortOrder };
 
-    // For name sorting, add a secondary sort by createdAt to maintain consistency
     if (sortBy === "name") {
       sortOptions.createdAt = -1;
     }

@@ -58,7 +58,7 @@ export const deleteUser = async (req, res) => {
     // Delete associated Auth and UserDetails documents
     await Auth.findByIdAndDelete(user.authId);
     await UserDetails.findByIdAndDelete(user.userDetailsId);
-    await User.findByIdAndDelete(id);    
+    await User.findByIdAndDelete(id);
 
     res
       .status(200)

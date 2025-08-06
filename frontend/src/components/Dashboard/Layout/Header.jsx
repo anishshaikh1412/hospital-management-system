@@ -6,11 +6,11 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { BASE_URL } from '../../../config';
 import { authContext } from '../../../context/AuthContext';
+import { Button } from '../../UI/Button';
 import BreadcrumbNavigation from './Components/BreadcrumbNavigation';
 import ContextualInfoCard from './Components/ContextualInfoCard';
 import ProfileDropdown from './Components/ProfileDropdown';
 import SearchBar from './Components/SearchBar';
-import { Button } from '../../UI/Button';
 
 const Header = () => {
   const { role, token, handleLogout } = useContext(authContext);

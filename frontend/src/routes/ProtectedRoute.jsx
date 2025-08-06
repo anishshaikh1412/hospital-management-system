@@ -2,11 +2,15 @@
 import { useContext } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
+import Loading from '../components/Loader/Loading';
 import { authContext } from '../context/AuthContext';
-
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { token, role } = useContext(authContext);
+  const { token, role, isLoading } = useContext(authContext);
   const location = useLocation();
+
+  if (isLoading) {
+    return <Loading />;
+  }
 
   const isAllowed = token && allowedRoles.includes(role);
 

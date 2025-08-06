@@ -43,6 +43,8 @@ export const AuthContextProvider = ({ children }) => {
 
   useEffect(() => {
     const checkUserSession = async () => {
+      if (state.token) return;
+      dispatch({ type: 'LOGIN_START' });
       try {
         const response = await fetch(`${BASE_URL}/users/profile`, {
           method: 'GET',
