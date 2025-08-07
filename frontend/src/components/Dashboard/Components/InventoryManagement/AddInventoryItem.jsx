@@ -33,7 +33,7 @@ const AddInventoryItem = ({ onItemAdded }) => {
 
     setLoading(true);
     try {
-      const response = await fetch(`${BASE_URL}/inventory`, {
+      const response = await fetch(`${BASE_URL}/inventory/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

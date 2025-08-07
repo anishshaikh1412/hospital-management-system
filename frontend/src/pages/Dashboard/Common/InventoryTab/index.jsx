@@ -24,17 +24,14 @@ const InventoryTab = () => {
       />
 
       <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        {isAddModalOpen ||
-          role === 'admin' ||
-          (role === 'pharmacist' && (
-            <AddInventoryItem
-              onClose={() => setIsAddModalOpen(false)}
-              onItemAdded={() => {
-                setRefresh(!refresh);
-                setIsAddModalOpen(false);
-              }}
-            />
-          ))}
+        
+        {role === 'admin' || role === 'pharmacist' ? (
+          <AddInventoryItem
+            isOpen={isAddModalOpen}
+            onClose={() => setIsAddModalOpen(false)}
+            refresh={() => setRefresh(!refresh)}
+          />
+        ) : null}
         {role === 'admin' && (
           <>
             <Button
@@ -44,7 +41,7 @@ const InventoryTab = () => {
               icon={<FaCartArrowDown />}
             />
             <Button
-              title="Inventory Statistics"
+              title="Inventory Analytics"
               variant="primary"
               onClick={() => navigate('/admin/dashboard/inventory/stats')}
               icon={<FaStackOverflow />}

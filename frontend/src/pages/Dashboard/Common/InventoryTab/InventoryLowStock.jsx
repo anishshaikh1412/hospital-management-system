@@ -5,6 +5,7 @@ import {
   FaArrowLeft,
   FaBox,
   FaCalendarAlt,
+  FaChartBar,  
   FaExclamationTriangle,
   FaFilter,
   FaIndustry,
@@ -167,7 +168,7 @@ const InventoryLowStock = () => {
                   </div>
                 </div>
               </div>
-
+              <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center">
               <Button
                 title="Back to Inventory"
                 variant="ghost"
@@ -176,6 +177,15 @@ const InventoryLowStock = () => {
                 iconSize={12}
                 className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm self-start"
               />
+
+              <Button
+                title="Check Inventory Analytics"
+                variant="primary"
+                onClick={() => navigate(`/${role}/dashboard/inventory/stats`)}
+                icon={<FaChartBar />}
+                iconSize={18}
+              />
+              </div>
             </div>
           </div>
 

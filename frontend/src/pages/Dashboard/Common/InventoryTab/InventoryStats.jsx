@@ -1,8 +1,9 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState, useContext } from 'react';
+import { useContext,useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   FaArrowLeft,
+  FaBell,
   FaBox,
   FaCalendarAlt,
   FaChartBar,
@@ -151,6 +152,13 @@ const InventoryStats = () => {
                   icon={<FaArrowLeft />}
                   iconSize={12}
                   className="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 shadow-sm"
+                />
+                <Button
+                  title="Check Low Stock"
+                  variant="danger"
+                  onClick={() => navigate(`/${role}/dashboard/inventory/low-stock`)}
+                  icon={<FaBell />}
+                  iconSize={12}
                 />
               </div>
             </div>
@@ -405,32 +413,7 @@ const InventoryStats = () => {
                   )}
                 </div>
               </div>
-            </div>
-
-            {/* Summary Footer */}
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-gray-600">
-                <div className="flex items-center gap-4">
-                  <span>Last updated: {new Date().toLocaleString()}</span>
-                  <span>•</span>
-                  <span>Total categories: {stats.itemTypeBreakdown?.length || 0}</span>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 bg-green-500 rounded-full"></span>
-                    <span>Healthy (90%+)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 bg-yellow-500 rounded-full"></span>
-                    <span>Moderate (70-89%)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 bg-red-500 rounded-full"></span>
-                    <span>Critical (&lt;70%)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </div>         
           </div>
         )}
       </div>

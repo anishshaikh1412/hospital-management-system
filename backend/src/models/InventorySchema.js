@@ -17,7 +17,7 @@ const inventorySchema = new mongoose.Schema({
   pricePerUnit: { type: Number, required: true },
   supplier: { type: String },
   purchaseDate: { type: Date, default: Date.now },
-  maxmimumRetailPricePerUnit: { type: Number },
+  maxmimumRetailPricePerUnit: { type: Number, required: true },
   totalCost: { type: Number, required: true },
   addedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   createdAt: { type: Date, default: Date.now },

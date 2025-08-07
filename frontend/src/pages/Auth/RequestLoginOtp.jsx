@@ -4,8 +4,8 @@ import { FaEnvelope, FaUserCircle } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
-import { BASE_URL } from '../../config.js';
 import { Button } from '../../components/UI/Button.jsx';
+import { BASE_URL } from '../../config.js';
 
 const RequestLoginOtp = () => {
   const [email, setEmail] = useState('');
