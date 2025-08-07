@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import { FaUserCheck } from 'react-icons/fa';
 
 import AddPatient from '../../../../components/Dashboard/Components/PatientManagement/AddPatient';
-import PatientList from '../../../../components/Dashboard/Components/PatientManagement/PatientList';
+import PatientTable from '../../../../components/Dashboard/Components/PatientManagement/PatientTable';
 import StatsByDate from '../../../../components/Dashboard/Components/PatientManagement/StatsByDate';
 import StatsByMonth from '../../../../components/Dashboard/Components/PatientManagement/StatsByMonth';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
@@ -25,7 +25,7 @@ const PatientTab = () => {
             <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
           </div>
         ))}
-      <PatientList refresh={refresh} />
+      <PatientTable refresh={refresh} />
       {role === 'admin' ||
         (role === 'receptionist' && (
           <div className="p-4 space-y-4">

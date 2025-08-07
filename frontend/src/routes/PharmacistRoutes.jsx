@@ -9,6 +9,7 @@ import Profile from '../pages/Dashboard/Common/ProfileTab';
 import PharmacistDashboard from '../pages/Dashboard/Pharmacist/PharmacistDashboard';
 
 import ProtectedRoute from './ProtectedRoute';
+import InventoryItemDetails from '../pages/Dashboard/Common/InventoryTab/InventoryItemDetails';
 
 const AdminRoutes = () => {
   return (
@@ -24,9 +25,11 @@ const AdminRoutes = () => {
         <Route path="dashboard" element={<PharmacistDashboard />} />
         <Route path="dashboard/home" element={<PharmacistDashboard />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
-        <Route path="dashboard/patients/profile/:id" element={<PatientProfile />} />
+        <Route path="dashboard/patients/:id" element={<PatientProfile />} />
 
         <Route path="dashboard/inventory" element={<InventoryTab />} />
+        <Route path="dashboard/inventory/:id" element={<InventoryItemDetails />} />
+
         <Route path="dashboard/prescriptions" element={<div>Manage prescriptions</div>} />
         {/* <Route path="dashboard/notifications" element={<div>Manage Notifications</div>} /> */}
         <Route path="dashboard/issues" element={<IssueTab />} />

@@ -2,7 +2,7 @@
 import { jwtDecode } from 'jwt-decode';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaCamera, FaEnvelope, FaEye, FaEyeSlash, FaLock, FaPhone,FaUser } from 'react-icons/fa';
+import { FaCamera, FaEnvelope, FaEye, FaEyeSlash, FaLock, FaPhone, FaUser } from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 

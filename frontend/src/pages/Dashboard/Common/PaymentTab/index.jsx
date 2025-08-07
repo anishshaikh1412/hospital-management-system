@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import { FaMoneyCheckAlt } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
-import PaymentList from '../../../../components/Dashboard/Components/PaymentManagement/PaymentList';
+import PaymentTable from '../../../../components/Dashboard/Components/PaymentManagement/PaymentTable';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import { Button } from '../../../../components/UI/Button';
 import { authContext } from '../../../../context/AuthContext';
@@ -36,7 +36,7 @@ const PaymentTab = () => {
       </div>
 
       <div className="overflow-x-hidden space-y-4">
-        <PaymentList onPaymentSelect={handlePaymentSelect} />
+        <PaymentTable onPaymentSelect={handlePaymentSelect} />
         {selectedPaymentId && (
           <PaymentPatientProfile paymentId={selectedPaymentId} onClose={handleCloseProfile} />
         )}

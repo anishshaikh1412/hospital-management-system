@@ -208,7 +208,7 @@ export const getInventoryStats = async (req, res) => {
         },
       },
       { $sort: { _id: -1 } },
-      { $limit: 7 }, // last 7 days
+      { $limit: 7 },
     ]);
 
     res.status(200).json({

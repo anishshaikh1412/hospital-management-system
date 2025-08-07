@@ -26,10 +26,10 @@ const ReceptionistRoutes = () => {
         <Route path="dashboard" element={<ReceptionistDashboard />} />
         <Route path="dashboard/home" element={<ReceptionistDashboard />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
-        <Route path="dashboard/patients/profile/:id" element={<PatientProfile />} />
+        <Route path="dashboard/patients/:id" element={<PatientProfile />} />
         <Route path="dashboard/medical-records" element={<div>Manage Medical Records</div>} />
         <Route path="dashboard/payments" element={<PaymentTab />} />
-        <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
+        <Route path="dashboard/payments/:id" element={<PaymentPatientProfile />} />
         <Route path="dashboard/doctors" element={<DoctorTab />} />
         {/* <Route path="dashboard/notifications" element={<div>Manage Notifications</div>} /> */}
         <Route path="dashboard/issues" element={<IssueTab />} />

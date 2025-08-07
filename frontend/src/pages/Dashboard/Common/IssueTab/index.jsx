@@ -2,8 +2,8 @@ import { useContext, useState } from 'react';
 import { FaExclamationCircle } from 'react-icons/fa';
 
 import AddIssue from '../../../../components/Dashboard/Components/IssueManagement/AddIssue';
-import AdminIssueList from '../../../../components/Dashboard/Components/IssueManagement/AdminIssueList';
-import IssueList from '../../../../components/Dashboard/Components/IssueManagement/IssueList';
+import AdminIssueTable from '../../../../components/Dashboard/Components/IssueManagement/AdminIssueTable';
+import IssueTable from '../../../../components/Dashboard/Components/IssueManagement/IssueTable';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import { authContext } from '../../../../context/AuthContext';
 
@@ -23,9 +23,9 @@ const IssueTab = () => {
         <AddIssue onIssueCreated={() => setRefresh(!refresh)} />
       </div>
       {role === 'admin' ? (
-        <AdminIssueList refresh={refresh} onIssueUpdate={() => setRefresh(!refresh)} />
+        <AdminIssueTable refresh={refresh} onIssueUpdate={() => setRefresh(!refresh)} />
       ) : (
-        <IssueList refresh={refresh} />
+        <IssueTable refresh={refresh} />
       )}
     </div>
   );

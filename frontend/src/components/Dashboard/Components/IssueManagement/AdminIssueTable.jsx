@@ -18,7 +18,7 @@ import Loading from '../../../Loader/Loading';
 import { Button } from '../../../UI/Button';
 import IssueItem from './IssueItem';
 
-const AdminIssueList = ({ refresh }) => {
+const AdminIssueTable = ({ refresh }) => {
   const [issues, setIssues] = useState([]);
   const [selectedIssue, setSelectedIssue] = useState(null);
   const [stats, setStats] = useState(null);
@@ -492,4 +492,4 @@ const AdminIssueList = ({ refresh }) => {
   );
 };
 
-export default AdminIssueList;
+export default AdminIssueTable;

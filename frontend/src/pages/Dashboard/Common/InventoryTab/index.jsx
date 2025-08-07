@@ -3,7 +3,7 @@ import { FaCartArrowDown, FaPills, FaStackOverflow } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 import AddInventoryItem from '../../../../components/Dashboard/Components/InventoryManagement/AddInventoryItem';
-import InventoryList from '../../../../components/Dashboard/Components/InventoryManagement/InventoryList';
+import InventoryTable from '../../../../components/Dashboard/Components/InventoryManagement/InventoryTable';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import { Button } from '../../../../components/UI/Button';
 import { authContext } from '../../../../context/AuthContext';
@@ -49,7 +49,7 @@ const InventoryTab = () => {
         )}
       </div>
 
-      <InventoryList refresh={refresh} />
+      <InventoryTable refresh={refresh} />
     </div>
   );
 };
