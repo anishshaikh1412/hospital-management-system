@@ -151,16 +151,17 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
               <FaHistory className="h-5 w-5 mr-2 text-primaryColor" />
               Patient Visit History
             </h2>
-            {role === 'receptionist' || role === 'admin' && (
-              <Button
-                title="Schedule New Visit"
-                variant="primary"
-                onClick={handleNewVisit}
-                icon={<FaRegCalendarCheck />}
-                iconSize={16}
-                className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
-              />
-            )}
+            {role === 'receptionist' ||
+              (role === 'admin' && (
+                <Button
+                  title="Schedule New Visit"
+                  variant="primary"
+                  onClick={handleNewVisit}
+                  icon={<FaRegCalendarCheck />}
+                  iconSize={16}
+                  className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
+                />
+              ))}
           </div>
         </div>
 
@@ -169,16 +170,17 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
             <FaRegCalendarCheck className="h-16 w-16 mx-auto mb-4 text-gray-300" />
             <p className="text-xl font-medium">No visit records yet</p>
             <p className="mt-1 mb-4">Add a new visit to start tracking patient medical history</p>
-            {role === 'receptionist' || role === 'admin' && (
-              <Button
-                title="Schedule First Visit"
-                variant="primary"
-                onClick={handleNewVisit}
-                icon={<FaRegCalendarCheck />}
-                iconSize={16}
-                className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
-              />
-            )}
+            {role === 'receptionist' ||
+              (role === 'admin' && (
+                <Button
+                  title="Schedule First Visit"
+                  variant="primary"
+                  onClick={handleNewVisit}
+                  icon={<FaRegCalendarCheck />}
+                  iconSize={16}
+                  className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
+                />
+              ))}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -290,42 +292,47 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                     </td>
                     <td className="px-4 py-4 whitespace-nowrap text-sm">
                       <div className="flex flex-col gap-2">
-                        {role === 'receptionist' || role === 'admin' && (
-                          <>
-                            <Button
-                              title="Delete Visit"
-                              variant="danger"
-                              onClick={() => openDeleteModal(visit._id)}
-                              icon={<FaTrash />}
-                              iconSize={12}
-                              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
-                            />
-                            {!visit.doctors || visit.doctors.length === 0 ? (
+                        {role === 'receptionist' ||
+                          (role === 'admin' && (
+                            <>
                               <Button
-                                title="Assign Doctor"
-                                variant="primary"
-                                onClick={() => openAssignDoctorModal(visit._id)}
-                                icon={<FaUserMd />}
+                                title="Delete Visit"
+                                variant="danger"
+                                onClick={() => openDeleteModal(visit._id)}
+                                icon={<FaTrash />}
                                 iconSize={12}
-                                className="px-3 py-1 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
+                                className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
                               />
-                            ) : (
-                              visit.doctors.map((doctor) => (
+                              {!visit.doctors || visit.doctors.length === 0 ? (
                                 <Button
-                                  key={doctor.doctorId}
-                                  title={`Unassign Dr. ${doctor.doctorName}`}
-                                  variant="danger"
-                                  onClick={() =>
-                                    openUnassignModal(doctor.doctorId, doctor.doctorName, visit._id)
-                                  }
-                                  icon={<FaUserTimes />}
+                                  title="Assign Doctor"
+                                  variant="primary"
+                                  onClick={() => openAssignDoctorModal(visit._id)}
+                                  icon={<FaUserMd />}
                                   iconSize={12}
-                                  className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
+                                  className="px-3 py-1 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
                                 />
-                              ))
-                            )}
-                          </>
-                        )}
+                              ) : (
+                                visit.doctors.map((doctor) => (
+                                  <Button
+                                    key={doctor.doctorId}
+                                    title={`Unassign Dr. ${doctor.doctorName}`}
+                                    variant="danger"
+                                    onClick={() =>
+                                      openUnassignModal(
+                                        doctor.doctorId,
+                                        doctor.doctorName,
+                                        visit._id
+                                      )
+                                    }
+                                    icon={<FaUserTimes />}
+                                    iconSize={12}
+                                    className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-lg"
+                                  />
+                                ))
+                              )}
+                            </>
+                          ))}
                       </div>
                     </td>
                   </tr>

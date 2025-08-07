@@ -19,18 +19,20 @@ const PatientTab = () => {
         subtitle="Manage Patients and their medical records."
         icon={<FaUserCheck />}
       />
-      {role === 'receptionist' || role === 'admin' && (
-        <div className="p-2 space-y-4">
-          <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
-        </div>
-      )}
+      {role === 'receptionist' ||
+        (role === 'admin' && (
+          <div className="p-2 space-y-4">
+            <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
+          </div>
+        ))}
       <PatientList refresh={refresh} />
-    {role === 'admin' || role === 'receptionist' && (
-        <div className="p-4 space-y-4">
-          <StatsByMonth />
-          <StatsByDate />
-        </div>
-      )}
+      {role === 'admin' ||
+        (role === 'receptionist' && (
+          <div className="p-4 space-y-4">
+            <StatsByMonth />
+            <StatsByDate />
+          </div>
+        ))}
     </div>
   );
 };

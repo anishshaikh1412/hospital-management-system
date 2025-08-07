@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useContext,useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   FaArrowLeft,
@@ -413,7 +413,7 @@ const InventoryStats = () => {
                   )}
                 </div>
               </div>
-            </div>         
+            </div>
           </div>
         )}
       </div>

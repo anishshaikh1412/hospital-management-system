@@ -1,11 +1,11 @@
 /* eslint-disable react/prop-types */
-import { useContext,useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   FaArrowLeft,
   FaBox,
   FaCalendarAlt,
-  FaChartBar,  
+  FaChartBar,
   FaExclamationTriangle,
   FaFilter,
   FaIndustry,
@@ -169,22 +169,22 @@ const InventoryLowStock = () => {
                 </div>
               </div>
               <div className="flex flex-col lg:flex-row gap-3 items-start lg:items-center">
-              <Button
-                title="Back to Inventory"
-                variant="ghost"
-                onClick={() => navigate(`/${role}/dashboard/inventory`)}
-                icon={<FaArrowLeft />}
-                iconSize={12}
-                className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm self-start"
-              />
+                <Button
+                  title="Back to Inventory"
+                  variant="ghost"
+                  onClick={() => navigate(`/${role}/dashboard/inventory`)}
+                  icon={<FaArrowLeft />}
+                  iconSize={12}
+                  className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm self-start"
+                />
 
-              <Button
-                title="Check Inventory Analytics"
-                variant="primary"
-                onClick={() => navigate(`/${role}/dashboard/inventory/stats`)}
-                icon={<FaChartBar />}
-                iconSize={18}
-              />
+                <Button
+                  title="Check Inventory Analytics"
+                  variant="primary"
+                  onClick={() => navigate(`/${role}/dashboard/inventory/stats`)}
+                  icon={<FaChartBar />}
+                  iconSize={18}
+                />
               </div>
             </div>
           </div>

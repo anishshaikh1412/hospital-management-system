@@ -24,7 +24,6 @@ const InventoryTab = () => {
       />
 
       <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        
         {role === 'admin' || role === 'pharmacist' ? (
           <AddInventoryItem
             isOpen={isAddModalOpen}
