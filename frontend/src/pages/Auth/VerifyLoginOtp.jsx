@@ -206,7 +206,7 @@ const VerifyLoginOtp = () => {
                     onChange={handleInputChange}
                     required
                     autoFocus
-                    className="block w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-primaryColor focus:border-primaryColor transition-colors text-gray-900 placeholder:text-gray-500"
+                    className="block w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-primaryColor focus:outline-none transition-colors text-gray-900 placeholder:text-gray-500"
                     placeholder="Enter OTP"
                   />
                 </div>
