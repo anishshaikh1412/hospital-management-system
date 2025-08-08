@@ -28,7 +28,7 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
 
-  const itemTypes = ['Medical Supply', 'Equipment', 'Pharmaceutical', 'Other'];
+  const itemTypes = ['medicine', 'equipment', 'utility', 'consumable', 'other'];
   const brands = ['Generic', 'Brand A', 'Brand B', 'Brand C'];
 
   useEffect(() => {
@@ -55,11 +55,28 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
     e.preventDefault();
     setSubmitting(true);
     try {
+      // Ensure numeric fields are sent as numbers
+      const payload = {
+        ...editFormData,
+        stock:
+          editFormData.stock === '' || editFormData.stock === null
+            ? null
+            : Number(editFormData.stock),
+        pricePerUnit:
+          editFormData.pricePerUnit === '' || editFormData.pricePerUnit === null
+            ? null
+            : Number(editFormData.pricePerUnit),
+        MRPPerUnit:
+          editFormData.MRPPerUnit === '' || editFormData.MRPPerUnit === null
+            ? null
+            : Number(editFormData.MRPPerUnit),
+      };
+
       const response = await fetch(`${BASE_URL}/inventory/${itemId}`, {
-        method: 'PUT',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify(editFormData),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) throw new Error('Failed to update item');
@@ -119,7 +136,6 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-6xl mx-auto p-6">
-        {/* Header */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 mb-6">
           <div className="p-6 border-b border-gray-100">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -232,9 +248,12 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
                       <input
                         type="number"
                         min="0"
-                        value={editFormData.stock || ''}
+                        value={editFormData.stock ?? ''}
                         onChange={(e) =>
-                          setEditFormData({ ...editFormData, stock: e.target.value })
+                          setEditFormData({
+                            ...editFormData,
+                            stock: e.target.value === '' ? null : Number(e.target.value),
+                          })
                         }
                         className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
                         required
@@ -258,9 +277,31 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
                         type="number"
                         min="0"
                         step="0.01"
-                        value={editFormData.pricePerUnit || ''}
+                        value={editFormData.pricePerUnit ?? ''}
                         onChange={(e) =>
-                          setEditFormData({ ...editFormData, pricePerUnit: e.target.value })
+                          setEditFormData({
+                            ...editFormData,
+                            pricePerUnit: e.target.value === '' ? null : Number(e.target.value),
+                          })
+                        }
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        MRP per Unit (₹) *
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={editFormData.MRPPerUnit ?? ''}
+                        onChange={(e) =>
+                          setEditFormData({
+                            ...editFormData,
+                            MRPPerUnit: e.target.value === '' ? null : Number(e.target.value),
+                          })
                         }
                         className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
                         required
@@ -337,22 +378,22 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
                   <div className="text-blue-600 text-sm font-medium">Price per Unit</div>
                 </div>
 
+                <div className="bg-yellow-50 border border-yellow-100 rounded-xl p-6 text-center">
+                  <div className="w-12 h-12 bg-yellow-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <FaTags className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-yellow-900">
+                    ₹{item.MRPPerUnit.toFixed(2)}
+                  </div>
+                  <div className="text-yellow-600 text-sm font-medium">MRP per Unit</div>
+                </div>
+
                 <div className="bg-green-50 border border-green-100 rounded-xl p-6 text-center">
                   <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-3">
                     <FaWarehouse className="w-6 h-6 text-white" />
                   </div>
                   <div className="text-2xl font-bold text-green-900">{item.stock}</div>
                   <div className="text-green-600 text-sm font-medium">Units in Stock</div>
-                </div>
-
-                <div className="bg-purple-50 border border-purple-100 rounded-xl p-6 text-center">
-                  <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mx-auto mb-3">
-                    <FaTags className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="text-2xl font-bold text-purple-900">
-                    ₹{(item.pricePerUnit * item.stock).toFixed(2)}
-                  </div>
-                  <div className="text-purple-600 text-sm font-medium">Total Value</div>
                 </div>
               </div>
 

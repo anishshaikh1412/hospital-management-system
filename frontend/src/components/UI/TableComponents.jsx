@@ -1,6 +1,7 @@
 import debounce from 'lodash/debounce';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import {
+  FaCheck,
   FaChevronLeft,
   FaChevronRight,
   FaFilter,
@@ -71,33 +72,47 @@ const FilterPanel = ({
   if (!showFilters) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h3 className="text-xl font-bold text-gray-900">Filter Options</h3>
-          <button
-            onClick={() => setShowFilters(false)}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-            aria-label="Close filter modal"
-          >
-            <FaTimes size={20} />
-          </button>
+    <div className="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+      <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform transition-transform duration-300 scale-100">
+        {/* Modal Header */}
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-t-xl">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xl font-bold text-white flex items-center">
+              <FaFilter className="h-5 w-5 mr-2" />
+              Filter Options
+            </h3>
+            <Button
+              title="Close"
+              variant="ghost"
+              onClick={() => setShowFilters(false)}
+              icon={<FaTimes />}
+              iconSize={16}
+              className="text-white hover:bg-white/20 rounded-full p-2"
+              aria-label="Close filter modal"
+            />
+          </div>
         </div>
+
+        {/* Modal Body */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
           {filterOptions.map(({ key, label, type, options }) => (
             <div key={key} className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700">{label}</label>
+              <label htmlFor={key} className="block text-sm font-semibold text-gray-700">
+                {label}
+              </label>
               {type === 'select' ? (
                 <div className="relative">
                   <select
+                    id={key}
                     value={filters[key] || ''}
                     onChange={(e) => handleFilterChange(key, e.target.value)}
                     className="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400 appearance-none"
+                    aria-label={`Filter by ${label}`}
                   >
                     <option value="">{`All ${label}`}</option>
                     {options.map((option) => (
                       <option key={option} value={option}>
-                        {option}
+                        {option.charAt(0).toUpperCase() + option.slice(1)}
                       </option>
                     ))}
                   </select>
@@ -113,31 +128,42 @@ const FilterPanel = ({
                 </div>
               ) : type === 'number' ? (
                 <input
+                  id={key}
                   type="number"
-                  placeholder={`Min ${label}`}
+                  placeholder={`Enter ${label}`}
                   value={filters[key] || ''}
                   onChange={(e) => handleFilterChange(key, Number(e.target.value))}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
+                  aria-label={`Filter by ${label}`}
                 />
               ) : (
                 <input
+                  id={key}
                   type="date"
                   value={filters[key] || ''}
                   onChange={(e) => handleFilterChange(key, e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400"
+                  aria-label={`Filter by ${label}`}
                 />
               )}
             </div>
           ))}
         </div>
-        <div className="flex justify-between items-center p-6 border-t border-gray-200 bg-gray-50">
+
+        {/* Modal Footer */}
+        <div className="flex justify-end items-center space-x-4 p-6 border-t border-gray-200 bg-gray-50">
           <Button
             title="Clear Filters"
             variant="danger"
             onClick={onClearFilters}
             icon={<FaTimes />}
           />
-          <Button title="Apply Filters" variant="primary" onClick={onApplyFilters} />
+          <Button
+            title="Apply Filters"
+            variant="primary"
+            onClick={onApplyFilters}
+            icon={<FaCheck />}
+          />
         </div>
       </div>
     </div>
@@ -299,19 +325,20 @@ const Table = ({
   emptyMessage,
   emptySubMessage,
 }) => {
+  const [inputValue, setInputValue] = useState(searchTerm); // Separate state for input
   const debouncedSearch = useCallback(
     debounce((term) => {
       setSearchTerm(term);
       setIsSearching(false);
       setCurrentPage(1);
-    }, 600),
-    []
+    }, 500), // Set debounce to 500ms
+    [setSearchTerm, setIsSearching, setCurrentPage]
   );
 
   const handleSearchChange = (term) => {
-    setSearchTerm(term);
+    setInputValue(term); // Update input value instantly
     setIsSearching(true);
-    debouncedSearch(term);
+    debouncedSearch(term); // Debounce API call
   };
 
   const handleSort = (field) => {
@@ -328,6 +355,7 @@ const Table = ({
   const handleClearFilters = () => {
     setFilters({});
     setSearchTerm('');
+    setInputValue(''); // Clear input value
     setCurrentPage(1);
   };
 
@@ -390,7 +418,7 @@ const Table = ({
         </div>
         <div className="mt-4">
           <SearchBar
-            searchTerm={searchTerm}
+            searchTerm={inputValue} // Use inputValue for instant UI updates
             onSearchChange={handleSearchChange}
             placeholder={`Search ${title.toLowerCase()}...`}
             isSearching={isSearching}

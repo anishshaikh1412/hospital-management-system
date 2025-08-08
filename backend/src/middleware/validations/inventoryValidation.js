@@ -10,6 +10,7 @@ export const addInventorySchema = z.object({
     .optional(),
   expiryDate: z.string().optional(),
   pricePerUnit: z.number().min(0, "Price must be 0 or more"),
+  MRPPerUnit: z.number().min(0, "MRP must be 0 or more"),
   supplier: z.string().optional(),
   purchaseDate: z.string().optional(),
 });
@@ -26,6 +27,7 @@ export const updateInventorySchema = z.object({
     .optional(),
   expiryDate: z.string().optional(),
   pricePerUnit: z.number().min(0, "Price must be 0 or more").optional(),
+  MRPPerUnit: z.number().min(0, "MRP must be 0 or more").optional(),
   supplier: z.string().optional(),
   purchaseDate: z.string().optional(),
 });

@@ -190,11 +190,11 @@ const FeeManagement = () => {
                   {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
                   <span>{saving ? 'Saving...' : 'Save Changes'}</span>
                 </button> */}
-                <Button 
-                onClick={handleSave}
-                title={saving ? 'Saving...' : 'Save Changes'}
-                icon={saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
-                disabled={Object.keys(errors).length > 0 || saving} 
+                <Button
+                  onClick={handleSave}
+                  title={saving ? 'Saving...' : 'Save Changes'}
+                  icon={saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
+                  disabled={Object.keys(errors).length > 0 || saving}
                 />
               </div>
             </div>

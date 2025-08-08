@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useContext,useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaUserInjured } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
@@ -7,7 +7,6 @@ import { useNavigate } from 'react-router-dom';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
-import { formatDate } from '../../../UI/TableUtils';
 
 const PatientTable = ({ onPatientUpdated }) => {
   const [patients, setPatients] = useState([]);
@@ -36,7 +35,7 @@ const PatientTable = ({ onPatientUpdated }) => {
         limit: filters.limit,
         sortBy,
         order: sortOrder,
-        ...(searchTerm && { name: searchTerm }),
+        ...(searchTerm && { search: searchTerm }),
         ...(filters.gender && { gender: filters.gender }),
         ...(filters.minAge && { minAge: filters.minAge }),
         ...(filters.maxAge && { maxAge: filters.maxAge }),
@@ -48,26 +47,31 @@ const PatientTable = ({ onPatientUpdated }) => {
         headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error('Failed to fetch patients');
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to fetch patients');
+      }
 
       const data = await response.json();
       setPatients(data.patients || []);
       setTotalPages(data.totalPages || 1);
       setTotalItems(data.totalItems || data.patients.length);
     } catch (error) {
-      toast.error('Error fetching patients');
+      toast.error(error.message || 'Error fetching patients');
       console.error('Fetch Error:', error);
       setPatients([]);
+    } finally {
+      setLoading(false);
+      setIsSearching(false);
     }
-    setLoading(false);
   };
 
   const columns = [
     { key: 'index', label: '#' },
     { key: 'name', label: 'Name' },
-    { key: 'contact', label: 'Contact' },
+    { key: 'phoneNumber', label: 'Phone Number' },
     { key: 'gender', label: 'Gender' },
-    { key: 'lastVisit', label: 'Last Visit' },
+    { key: 'bloodGroup', label: 'Blood Group' },
   ];
 
   const filterOptions = [
@@ -99,23 +103,26 @@ const PatientTable = ({ onPatientUpdated }) => {
 
   const renderRow = (patient, index) => (
     <tr key={patient._id} className="hover:bg-gray-50 transition duration-150">
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{index + 1}</td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {(currentPage - 1) * filters.limit + index + 1}
+      </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <button
           className="text-blue-600 hover:underline"
           onClick={() => navigate(`/${role}/dashboard/patients/${patient._id}`)}
+          aria-label={`View details for ${patient.name || 'patient'}`}
         >
           {patient.name || 'N/A'}
         </button>
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-        {patient.contact || 'N/A'}
+        {patient.phoneNumber || 'N/A'}
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
         {patient.gender || 'N/A'}
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-        {formatDate(patient.lastVisit)}
+        {patient.bloodGroup || 'N/A'}
       </td>
     </tr>
   );

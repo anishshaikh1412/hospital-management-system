@@ -88,13 +88,9 @@ export const userIdParamSchema = z
   })
   .strict({ message: "Unknown fields are not allowed" });
 
-/**
- * Schema for getAllUsers query parameters (req.query)
- * @type {z.ZodObject}
- */
 export const getAllUsersQuerySchema = z
   .object({
-    ...paginationSchema.shape,
+    ...paginationSchema.shape, // assumes page, limit validations are in here
     sortBy: z
       .enum(["createdAt", "email", "name", "role"], {
         message: "Sort by must be one of: createdAt, email, name, role",
@@ -105,16 +101,15 @@ export const getAllUsersQuerySchema = z
         message: "Order must be one of: asc, desc",
       })
       .default("asc"),
-    name: searchStringSchema,
-    email: searchStringSchema,
+    search: z
+      .string()
+      .trim()
+      .min(1, { message: "Search cannot be empty" })
+      .optional(),
     role: roleEnum.optional(),
   })
   .strict({ message: "Unknown fields are not allowed" });
 
-/**
- * Schema for updating user verification (req.params)
- * @type {z.ZodObject}
- */
 export const updateUserVerificationParamsSchema = z
   .object({
     id: objectIdSchema,

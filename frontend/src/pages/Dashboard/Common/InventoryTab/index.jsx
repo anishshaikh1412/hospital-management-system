@@ -2,7 +2,7 @@ import { useContext, useState } from 'react';
 import { FaCartArrowDown, FaPills, FaStackOverflow } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
-import AddInventoryItem from '../../../../components/Dashboard/Components/InventoryManagement/AddInventoryItem';
+import AddInventory from '../../../../components/Dashboard/Components/InventoryManagement/AddInventory';
 import InventoryTable from '../../../../components/Dashboard/Components/InventoryManagement/InventoryTable';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import { Button } from '../../../../components/UI/Button';
@@ -16,7 +16,6 @@ const InventoryTab = () => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
-      {/* Tab Header */}
       <TabHeader
         title="Inventory Management"
         subtitle="Manage Inventory (Medicines, Lab Equipment, Utility)."
@@ -25,7 +24,7 @@ const InventoryTab = () => {
 
       <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
         {role === 'admin' || role === 'pharmacist' ? (
-          <AddInventoryItem
+          <AddInventory
             isOpen={isAddModalOpen}
             onClose={() => setIsAddModalOpen(false)}
             refresh={() => setRefresh(!refresh)}

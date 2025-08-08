@@ -16,7 +16,7 @@ const InventoryTable = ({ onInventoryUpdated }) => {
   const [filters, setFilters] = useState({ type: '', brand: '', limit: 10 });
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState('name');
-  const [sortOrder, setSortOrder] = useState('asc');
+  const [sortOrder, setSortOrder] = useState('desc');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);

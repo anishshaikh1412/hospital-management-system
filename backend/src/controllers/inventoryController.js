@@ -7,6 +7,7 @@ export const addInventoryItem = async (req, res) => {
       req.body.totalCost || req.body.stock * req.body.pricePerUnit;
     const item = new Inventory({
       ...req.body,
+      MRPPerUnit: req.body.MRPPerUnit || req.body.pricePerUnit,
       addedBy: userId,
       totalCost: totalCost,
     });

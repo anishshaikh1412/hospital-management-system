@@ -38,6 +38,48 @@ export const addUser = async (req, res) => {
   }
 };
 
+// Admin updates the user details
+export const updateUser = async (req, res) => {
+  const { userId } = req.params;
+  const {
+    name,
+    email,
+    phoneNumber,
+    specialization,
+    department,
+    role,
+    ...rest
+  } = req.body;
+
+  try {
+    const user = await User.findById(userId);
+    if (!user) {
+      return res
+        .status(404)
+        .json({ success: false, message: "User not found" });
+    }
+
+    user.name = name;
+    user.email = email;
+    user.phoneNumber = phoneNumber;
+    user.specialization = specialization;
+    user.department = department;
+    user.role = role;
+    Object.assign(user, rest); // Update any additional fields
+
+    await user.save();
+
+    res
+      .status(200)
+      .json({ success: true, message: "User updated successfully" });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
 // Admin deletes the user from the database
 export const deleteUser = async (req, res) => {
   try {
@@ -75,27 +117,37 @@ export const deleteUser = async (req, res) => {
 // get all users from the database with pagination
 export const getAllUsers = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1; // Default: page 1
-    const limit = parseInt(req.query.limit) || 10; // Default: 10 users per page
-    const skip = (page - 1) * limit; // Skips previous records
-    const sortBy = req.query.sortBy || "createdAt"; // Default sorting field
-    const order = req.query.order === "desc" ? -1 : 1; // Sorting order (asc/desc)
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    let limit = Math.max(parseInt(req.query.limit) || 10, 1);
+    limit = Math.min(limit, 100);
 
-    // Filtering (Search by name, email, role)
+    const skip = (page - 1) * limit;
+    const sortBy = req.query.sortBy || "createdAt";
+    const order = req.query.order === "desc" ? -1 : 1;
+
+    const { search, role } = req.query;
+
     const filter = {};
-    if (req.query.name) filter.name = { $regex: req.query.name, $options: "i" };
-    if (req.query.email)
-      filter.email = { $regex: req.query.email, $options: "i" };
-    if (req.query.role) filter.role = req.query.role;
 
-    // Fetch users with filters, pagination, and sorting
+    if (search && search.trim()) {
+      filter.$or = [
+        { name: { $regex: search.trim(), $options: "i" } },
+        { email: { $regex: search.trim(), $options: "i" } },
+        { phoneNumber: { $regex: search, $options: "i" } },
+      ];
+    }
+
+    if (role && role.trim()) {
+      filter.role = role.trim();
+    }
+
     const users = await User.find(filter)
       .skip(skip)
       .limit(limit)
       .sort({ [sortBy]: order })
-      .select("-password -otp -otpExpires"); // Excludes sensitive fields
+      .select("-password -otp -otpExpires")
+      .lean();
 
-    // Count total users (for pagination)
     const totalUsers = await User.countDocuments(filter);
 
     res.status(200).json({
@@ -106,6 +158,7 @@ export const getAllUsers = async (req, res) => {
       users,
     });
   } catch (error) {
+    console.error("Error fetching users:", error);
     res.status(500).json({
       success: false,
       message: "Internal Server Error",
@@ -149,7 +202,7 @@ export const getUser = async (req, res) => {
     }
 
     const userDetails = await UserDetails.findById(user.userDetailsId)
-      .select("-__v -createdAt -updatedAt")
+      .select("-__v -createdAt -updatedAt -userId")
       .lean();
 
     const userInfo = {

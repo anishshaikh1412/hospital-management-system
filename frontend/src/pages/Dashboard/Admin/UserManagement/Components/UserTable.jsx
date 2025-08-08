@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaUser } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { Table } from '../../../../../components/UI/TableComponents';
 import { formatDate, getBadge } from '../../../../../components/UI/TableUtils';
 import { BASE_URL } from '../../../../../config';
+import { authContext } from '../../../../../context/AuthContext';
 
 const UserTable = ({ onUserAdded }) => {
   const [users, setUsers] = useState([]);
@@ -20,6 +21,7 @@ const UserTable = ({ onUserAdded }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
+  const { role } = useContext(authContext);
 
   useEffect(() => {
     fetchUsers();
@@ -33,7 +35,7 @@ const UserTable = ({ onUserAdded }) => {
         limit: filters.limit,
         sortBy,
         order: sortOrder,
-        ...(searchTerm && { name: searchTerm }),
+        ...(searchTerm && { search: searchTerm }), // Use single 'search' param for name, phoneNumber, and email
         ...(filters.role && { role: filters.role }),
       }).toString();
 
@@ -43,18 +45,23 @@ const UserTable = ({ onUserAdded }) => {
         headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!response.ok) throw new Error('Failed to fetch users');
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to fetch users');
+      }
 
       const data = await response.json();
       setUsers(data.users || []);
       setTotalPages(data.totalPages || 1);
       setTotalItems(data.totalItems || data.users.length);
     } catch (error) {
-      toast.error('Error fetching users');
+      toast.error(error.message || 'Error fetching users');
       console.error('Fetch Error:', error);
       setUsers([]);
+    } finally {
+      setLoading(false);
+      setIsSearching(false);
     }
-    setLoading(false);
   };
 
   const columns = [
@@ -83,11 +90,14 @@ const UserTable = ({ onUserAdded }) => {
 
   const renderRow = (user, index) => (
     <tr key={user._id} className="hover:bg-gray-50 transition duration-150">
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{index + 1}</td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        {(currentPage - 1) * filters.limit + index + 1}
+      </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <Link
-          to={`/admin/dashboard/user/${user._id}`}
+          to={`/${role}/dashboard/user/${user._id}`}
           className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline"
+          aria-label={`View details for ${user.name || 'user'}`}
         >
           {user.name || 'N/A'}
         </Link>

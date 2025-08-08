@@ -1,10 +1,9 @@
 /* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { BASE_URL } from '../../../config';
 import { authContext } from '../../../context/AuthContext';
 import { Button } from '../../UI/Button';
 import BreadcrumbNavigation from './Components/BreadcrumbNavigation';
@@ -13,14 +12,11 @@ import ProfileDropdown from './Components/ProfileDropdown';
 import SearchBar from './Components/SearchBar';
 
 const Header = () => {
-  const { role, token, handleLogout } = useContext(authContext);
-  const [userData, setUserData] = useState(null);
+  const { role, token, user, isLoading, handleLogout } = useContext(authContext);
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [quickActions, setQuickActions] = useState([]);
   const navigate = useNavigate();
   const location = useLocation();
@@ -65,7 +61,9 @@ const Header = () => {
       setQuickActions([...defaultActions]);
     };
 
-    generateQuickActions();
+    if (role) {
+      generateQuickActions();
+    }
   }, [role]);
 
   // Close dropdowns when clicking outside
@@ -84,6 +82,13 @@ const Header = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!isLoading && !token) {
+      navigate('/auth/login');
+    }
+  }, [token, isLoading, navigate]);
 
   // Search functionality
   const handleSearchFocus = () => {
@@ -140,44 +145,8 @@ const Header = () => {
         error: 'Logout failed',
       }
     );
+    setShowLogoutModal(false);
   };
-
-  const getUserInfo = useCallback(async () => {
-    if (!token) {
-      navigate('/auth/login');
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      const response = await fetch(`${BASE_URL}/users/profile`, {
-        method: 'GET',
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) {
-        setIsLoading(false);
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-
-      const result = await response.json();
-      setUserData(result.data);
-      setError(null);
-    } catch (error) {
-      setError(error);
-      console.error('Error fetching user info:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [token, navigate]);
-
-  useEffect(() => {
-    getUserInfo();
-  }, [getUserInfo]);
 
   const notifications = [
     { id: 1, text: 'New message from John', time: '5m ago', unread: true },
@@ -197,10 +166,10 @@ const Header = () => {
         <div className="max-w-full mx-0.5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-2 space-y-2 sm:space-y-0">
             <div className="flex items-center justify-between w-full sm:w-2/3">
-              <ContextualInfoCard userData={userData} />
+              <ContextualInfoCard userData={user} />
               <div className="flex items-center sm:space-x-3 sm:hidden">
                 <ProfileDropdown
-                  userData={userData}
+                  userData={user}
                   role={role}
                   showProfileMenu={showProfileMenu}
                   setShowProfileMenu={setShowProfileMenu}
@@ -225,7 +194,7 @@ const Header = () => {
             />
             <div className="hidden sm:flex items-center space-x-2 sm:space-x-3">
               <ProfileDropdown
-                userData={userData}
+                userData={user}
                 role={role}
                 showProfileMenu={showProfileMenu}
                 setShowProfileMenu={setShowProfileMenu}
@@ -250,7 +219,7 @@ const Header = () => {
             <p className="text-gray-700 mb-6">Are you sure you want to log out?</p>
             <div className="flex justify-end gap-3">
               <Button title="Cancel" onClick={() => setShowLogoutModal(false)} variant="outline" />
-              <Button title="Logout" onClick={handleLogoutClick} variant="danger" />
+              <Button title="Logout" onClick={confirmLogout} variant="danger" />
             </div>
           </div>
         </div>

@@ -418,65 +418,97 @@ export const getAllPatients = async (req, res) => {
       page = 1,
       limit = 10,
       name,
-      phone,
+      phoneNumber,
       gender,
       doctorId,
       visitType,
       status,
       sortBy = "createdAt",
       order = "desc",
+      search,
     } = req.query;
 
     const skip = (parseInt(page) - 1) * parseInt(limit);
     const sortOrder = order === "asc" ? 1 : -1;
     const filter = {};
 
-    // 🔹 Filter by name (case-insensitive)
+    if (search) {
+      filter.$or = [
+        { name: { $regex: search, $options: "i" } },
+        { phoneNumber: { $regex: search, $options: "i" } },
+      ];
+    }
+
     if (name) filter.name = { $regex: name, $options: "i" };
 
-    // 🔹 Filter by phone number
-    if (phone) filter.phoneNumber = phone;
+    // 🔹 Filter by phone number (exact)
+    if (phoneNumber) filter.phoneNumber = phoneNumber;
 
-    // 🔹 Filter by gender
+    // 🔹 Filter by gender (exact)
     if (gender) filter.gender = gender;
 
-    // 🔹 Find patients by assigned doctor
+    const patientIdSets = [];
+
     if (doctorId) {
-      const patientIds = await Visit.distinct("patientId", {
+      const doctorPatients = await Visit.distinct("patientId", {
         doctorIds: doctorId,
       });
-      filter._id = { $in: patientIds };
+      patientIdSets.push(new Set(doctorPatients));
     }
 
-    // 🔹 Get patient IDs with specific visit type
     if (visitType) {
-      const patientIds = await Visit.distinct("patientId", { visitType });
-      filter._id = { $in: patientIds };
+      const visitTypePatients = await Visit.distinct("patientId", {
+        visitType,
+      });
+      patientIdSets.push(new Set(visitTypePatients));
     }
 
-    // 🔹 Get patients based on renewal status
     if (status) {
       const now = new Date();
-      const activePatients = await Visit.distinct("patientId", {
-        validUntil: { $gte: now },
-      });
-      const expiredPatients = await Visit.distinct("patientId", {
-        validUntil: { $lt: now },
-      });
-
-      filter._id = {
-        $in: status === "active" ? activePatients : expiredPatients,
-      };
+      let statusPatients = [];
+      if (status === "active") {
+        statusPatients = await Visit.distinct("patientId", {
+          validUntil: { $gte: now },
+        });
+      } else if (status === "expired") {
+        statusPatients = await Visit.distinct("patientId", {
+          validUntil: { $lt: now },
+        });
+      }
+      patientIdSets.push(new Set(statusPatients));
     }
 
-    // 🔹 Fetch patients with pagination & sorting
+    // If any patientId filters applied, intersect sets to get final list:
+    if (patientIdSets.length > 0) {
+      // Start with first set
+      let intersection = patientIdSets[0];
+      for (let i = 1; i < patientIdSets.length; i++) {
+        intersection = new Set(
+          [...intersection].filter((id) => patientIdSets[i].has(id)),
+        );
+      }
+      filter._id = { $in: Array.from(intersection) };
+
+      if (filter._id.$in.length === 0) {
+        return res.status(200).json({
+          success: true,
+          totalPatients: 0,
+          totalPages: 0,
+          currentPage: parseInt(page),
+          patients: [],
+        });
+      }
+    }
+
     const patients = await Patient.find(filter)
+      .select(
+        "-__v -createdAt -updatedAt -address -assignedDoctor -pinCode -city -state -district -dob",
+      )
       .sort({ [sortBy]: sortOrder })
       .skip(skip)
       .limit(parseInt(limit))
       .lean();
 
-    // 🔹 Count total patients (for pagination)
     const totalPatients = await Patient.countDocuments(filter);
 
     res.status(200).json({
