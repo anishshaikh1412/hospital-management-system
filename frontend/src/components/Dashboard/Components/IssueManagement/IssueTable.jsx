@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
-import { formatDate, getBadge } from '../../../UI/TUtils';
+import { formatDate, getBadge } from '../../../UI/TableUtils';
 
 const IssueTable = ({ onIssueUpdated }) => {
   const [issues, setIssues] = useState([]);

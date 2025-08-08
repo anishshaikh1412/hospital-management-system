@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../../../../components/UI/Button';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
-import { formatDate, formatIndianRupee, getBadge } from '../../../UI/TUtils';
+import { formatDate, formatIndianRupee, getBadge } from '../../../UI/TableUtils';
 const PaymentTable = ({ onPaymentSelect }) => {
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);

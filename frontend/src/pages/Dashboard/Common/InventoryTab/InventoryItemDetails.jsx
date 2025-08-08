@@ -1,7 +1,17 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaArrowLeft, FaEdit, FaSync } from 'react-icons/fa';
+import {
+  FaArrowLeft,
+  FaBox,
+  FaCalendar,
+  FaDollarSign,
+  FaEdit,
+  FaMapMarkerAlt,
+  FaSync,
+  FaTags,
+  FaWarehouse,
+} from 'react-icons/fa';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import Loading from '../../../../components/Loader/Loading';
@@ -66,216 +76,344 @@ const InventoryItemDetailsPage = ({ onItemUpdated }) => {
     }
   };
 
+  const getStockStatus = (stock) => {
+    if (stock <= 0)
+      return { status: 'Out of Stock', color: 'text-red-600 bg-red-50', dotColor: 'bg-red-500' };
+    if (stock <= 10)
+      return {
+        status: 'Low Stock',
+        color: 'text-yellow-600 bg-yellow-50',
+        dotColor: 'bg-yellow-500',
+      };
+    return { status: 'In Stock', color: 'text-green-600 bg-green-50', dotColor: 'bg-green-500' };
+  };
+
   if (loading) return <Loading />;
 
   if (!item) {
     return (
-      <div className="p-6 max-w-4xl mx-auto bg-white rounded shadow">
-        <h2 className="text-xl font-semibold text-gray-800 mb-4">Item Not Found</h2>
-        <p className="text-gray-600 mb-6">The item you're looking for doesn't exist.</p>
-        <Button
-          title="Back to Inventory"
-          variant="outline"
-          onClick={() => navigate(-1)}
-          icon={<FaArrowLeft />}
-          iconSize={12}
-        />
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center">
+          <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <FaBox className="w-10 h-10 text-gray-400" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">Item Not Found</h2>
+          <p className="text-gray-600 mb-8">
+            The inventory item you're looking for doesn't exist or may have been removed.
+          </p>
+          <Button
+            title="Back to Inventory"
+            variant="primary"
+            onClick={() => navigate(-1)}
+            icon={<FaArrowLeft />}
+            iconSize={14}
+            className="w-full"
+          />
+        </div>
       </div>
     );
   }
 
+  const stockStatus = getStockStatus(item.stock);
+
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white rounded shadow mt-6">
-      <div className="flex justify-between items-center border-b pb-4 mb-6">
-        <h2 className="text-xl font-bold text-gray-800 flex items-center">
-          {isEditing ? (
-            <>
-              <FaEdit className="h-5 w-5 mr-2 text-primaryColor" />
-              Edit Inventory Item
-            </>
-          ) : (
-            <>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5 mr-2 text-primaryColor"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-6xl mx-auto p-6">
+        {/* Header */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 mb-6">
+          <div className="p-6 border-b border-gray-100">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => navigate(-1)}
+                  className="flex-shrink-0 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-xl flex items-center justify-center transition-colors duration-200"
+                >
+                  <FaArrowLeft className="w-4 h-4 text-gray-600" />
+                </button>
+                <div>
+                  <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+                    {isEditing ? (
+                      <>
+                        <FaEdit className="w-6 h-6 text-primaryColor" />
+                        Edit Inventory Item
+                      </>
+                    ) : (
+                      <>
+                        <FaBox className="w-6 h-6 text-primaryColor" />
+                        {item.name}
+                      </>
+                    )}
+                  </h1>
+                  {!isEditing && <p className="text-gray-500 mt-1">Item ID: #{itemId}</p>}
+                </div>
+              </div>
+              {!isEditing && (
+                <Button
+                  title="Edit Item"
+                  variant="primary"
+                  onClick={() => setIsEditing(true)}
+                  icon={<FaEdit />}
+                  iconSize={14}
+                  className="flex-shrink-0"
                 />
-              </svg>
-              {item.name}
-            </>
+              )}
+            </div>
+          </div>
+
+          {isEditing ? (
+            <div className="p-6">
+              <form onSubmit={handleEditSubmit} className="space-y-6">
+                {/* Basic Information */}
+                <div className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <FaBox className="w-5 h-5 text-primaryColor" />
+                    Basic Information
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Item Name *
+                      </label>
+                      <input
+                        type="text"
+                        value={editFormData.name || ''}
+                        onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Type *</label>
+                      <select
+                        value={editFormData.type || ''}
+                        onChange={(e) => setEditFormData({ ...editFormData, type: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                        required
+                      >
+                        <option value="">Select Type</option>
+                        {itemTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Brand & Stock Information */}
+                <div className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <FaWarehouse className="w-5 h-5 text-primaryColor" />
+                    Stock & Brand
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">Brand</label>
+                      <select
+                        value={editFormData.brand || ''}
+                        onChange={(e) =>
+                          setEditFormData({ ...editFormData, brand: e.target.value })
+                        }
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                      >
+                        <option value="">Select Brand</option>
+                        {brands.map((brand) => (
+                          <option key={brand} value={brand}>
+                            {brand}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Stock Quantity *
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={editFormData.stock || ''}
+                        onChange={(e) =>
+                          setEditFormData({ ...editFormData, stock: e.target.value })
+                        }
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Pricing & Date Information */}
+                <div className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <FaDollarSign className="w-5 h-5 text-primaryColor" />
+                    Pricing & Timeline
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Price per Unit (₹) *
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={editFormData.pricePerUnit || ''}
+                        onChange={(e) =>
+                          setEditFormData({ ...editFormData, pricePerUnit: e.target.value })
+                        }
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Purchase Date
+                      </label>
+                      <input
+                        type="date"
+                        value={editFormData.purchaseDate?.split('T')[0] || ''}
+                        onChange={(e) =>
+                          setEditFormData({ ...editFormData, purchaseDate: e.target.value })
+                        }
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <div className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Description</h3>
+                  <textarea
+                    value={editFormData.description || ''}
+                    onChange={(e) =>
+                      setEditFormData({ ...editFormData, description: e.target.value })
+                    }
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primaryColor focus:border-transparent transition-all duration-200 min-h-[120px] resize-none"
+                    placeholder="Enter item description..."
+                  />
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex justify-end gap-4 pt-6 border-t border-gray-200">
+                  <Button
+                    title="Cancel"
+                    variant="outline"
+                    onClick={() => setIsEditing(false)}
+                    className="px-6"
+                  />
+                  <Button
+                    title={submitting ? 'Saving...' : 'Save Changes'}
+                    variant="primary"
+                    type="submit"
+                    loading={submitting}
+                    disabled={submitting}
+                    icon={submitting ? <FaSync className="animate-spin" /> : null}
+                    iconSize={14}
+                    className="px-6"
+                  />
+                </div>
+              </form>
+            </div>
+          ) : (
+            <div className="p-6">
+              {/* Status Card */}
+              <div className={`${stockStatus.color} rounded-xl p-4 mb-6 flex items-center gap-3`}>
+                <div className={`w-3 h-3 rounded-full ${stockStatus.dotColor}`}></div>
+                <span className="font-semibold">{stockStatus.status}</span>
+                <span className="ml-auto font-bold">{item.stock} units</span>
+              </div>
+
+              {/* Key Metrics */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 text-center">
+                  <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <FaDollarSign className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-blue-900">
+                    ₹{item.pricePerUnit.toFixed(2)}
+                  </div>
+                  <div className="text-blue-600 text-sm font-medium">Price per Unit</div>
+                </div>
+
+                <div className="bg-green-50 border border-green-100 rounded-xl p-6 text-center">
+                  <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <FaWarehouse className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-green-900">{item.stock}</div>
+                  <div className="text-green-600 text-sm font-medium">Units in Stock</div>
+                </div>
+
+                <div className="bg-purple-50 border border-purple-100 rounded-xl p-6 text-center">
+                  <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mx-auto mb-3">
+                    <FaTags className="w-6 h-6 text-white" />
+                  </div>
+                  <div className="text-2xl font-bold text-purple-900">
+                    ₹{(item.pricePerUnit * item.stock).toFixed(2)}
+                  </div>
+                  <div className="text-purple-600 text-sm font-medium">Total Value</div>
+                </div>
+              </div>
+
+              {/* Detailed Information */}
+              <div className="space-y-6">
+                <div className="bg-gray-50 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <FaBox className="w-5 h-5 text-primaryColor" />
+                    Item Details
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div>
+                        <span className="text-sm font-medium text-gray-500">Type</span>
+                        <p className="text-gray-900 font-medium">{item.type}</p>
+                      </div>
+                      <div>
+                        <span className="text-sm font-medium text-gray-500">Brand</span>
+                        <p className="text-gray-900 font-medium">{item.brand || 'Not specified'}</p>
+                      </div>
+                      {item.location && (
+                        <div>
+                          <span className="text-sm font-medium text-gray-500 flex items-center gap-1">
+                            <FaMapMarkerAlt className="w-3 h-3" />
+                            Location
+                          </span>
+                          <p className="text-gray-900 font-medium">{item.location}</p>
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-4">
+                      <div>
+                        <span className="text-sm font-medium text-gray-500 flex items-center gap-1">
+                          <FaCalendar className="w-3 h-3" />
+                          Purchase Date
+                        </span>
+                        <p className="text-gray-900 font-medium">
+                          {new Date(item.purchaseDate).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <div>
+                        <span className="text-sm font-medium text-gray-500">Created At</span>
+                        <p className="text-gray-900 font-medium">
+                          {new Date(item.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {item.description && (
+                  <div className="bg-gray-50 rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-3">Description</h3>
+                    <p className="text-gray-700 leading-relaxed">{item.description}</p>
+                  </div>
+                )}
+              </div>
+            </div>
           )}
-        </h2>
-        <Button
-          title="Back"
-          variant="ghost"
-          onClick={() => {
-            setIsEditing(false);
-            navigate(-1);
-          }}
-          icon={<FaArrowLeft />}
-          iconSize={12}
-        />
+        </div>
       </div>
-
-      {isEditing ? (
-        <form onSubmit={handleEditSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Item Name</label>
-              <input
-                type="text"
-                value={editFormData.name || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
-              <select
-                value={editFormData.type || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, type: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              >
-                <option value="">Select Type</option>
-                {itemTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Brand</label>
-              <select
-                value={editFormData.brand || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, brand: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              >
-                <option value="">Select Brand</option>
-                {brands.map((brand) => (
-                  <option key={brand} value={brand}>
-                    {brand}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Stock</label>
-              <input
-                type="number"
-                value={editFormData.stock || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, stock: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Price per Unit</label>
-              <input
-                type="number"
-                value={editFormData.pricePerUnit || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, pricePerUnit: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Purchase Date</label>
-              <input
-                type="date"
-                value={editFormData.purchaseDate?.split('T')[0] || ''}
-                onChange={(e) => setEditFormData({ ...editFormData, purchaseDate: e.target.value })}
-                className="w-full p-3 border rounded focus:ring-primaryColor"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-            <textarea
-              value={editFormData.description || ''}
-              onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
-              className="w-full p-3 border rounded focus:ring-primaryColor min-h-[100px]"
-            />
-          </div>
-
-          <div className="flex justify-end gap-3 pt-4 border-t">
-            <Button title="Cancel" variant="outline" onClick={() => setIsEditing(false)} />
-            <Button
-              title="Save"
-              variant="primary"
-              type="submit"
-              loading={submitting}
-              disabled={submitting}
-              icon={submitting ? <FaSync /> : null}
-              iconSize={12}
-            />
-          </div>
-        </form>
-      ) : (
-        <>
-          <div className="space-y-4 text-sm text-gray-700">
-            <p>
-              <strong>Type:</strong> {item.type}
-            </p>
-            <p>
-              <strong>Brand:</strong> {item.brand || 'N/A'}
-            </p>
-            <p>
-              <strong>Stock:</strong> {item.stock}
-            </p>
-            <p>
-              <strong>Price per Unit:</strong> ₹{item.pricePerUnit.toFixed(2)}
-            </p>
-            <p>
-              <strong>Total Value:</strong> ₹{(item.pricePerUnit * item.stock).toFixed(2)}
-            </p>
-            <p>
-              <strong>Purchase Date:</strong> {new Date(item.purchaseDate).toLocaleDateString()}
-            </p>
-            <p>
-              <strong>Description:</strong> {item.description || 'No description available'}
-            </p>
-            {item.location && (
-              <p>
-                <strong>Location:</strong> {item.location}
-              </p>
-            )}
-            <p>
-              <strong>Created At:</strong> {new Date(item.createdAt).toLocaleDateString()}
-            </p>
-          </div>
-
-          <div className="flex justify-end gap-3 pt-6 border-t mt-6">
-            <Button
-              title="Back to Inventory"
-              variant="outline"
-              onClick={() => navigate(-1)}
-              icon={<FaArrowLeft />}
-              iconSize={12}
-            />
-            <Button
-              title="Edit Item"
-              variant="primary"
-              onClick={() => setIsEditing(true)}
-              icon={<FaEdit />}
-              iconSize={12}
-            />
-          </div>
-        </>
-      )}
     </div>
   );
 };

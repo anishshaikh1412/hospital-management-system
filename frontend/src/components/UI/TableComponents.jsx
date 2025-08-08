@@ -133,7 +133,7 @@ const FilterPanel = ({
         <div className="flex justify-between items-center p-6 border-t border-gray-200 bg-gray-50">
           <Button
             title="Clear Filters"
-            variant="ghost"
+            variant="danger"
             onClick={onClearFilters}
             icon={<FaTimes />}
           />
@@ -402,7 +402,7 @@ const Table = ({
             {getActiveFilters().map(({ key, label }) => (
               <div
                 key={key}
-                className="flex items-center bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full"
+                className="flex items-center bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1 rounded-full"
               >
                 {label}
                 <button
@@ -412,11 +412,11 @@ const Table = ({
                   className="ml-2 text-blue-600 hover:text-blue-800"
                   aria-label={`Remove ${label} filter`}
                 >
-                  <FaTimes size={12} />
+                  <FaTimes size={14} />
                 </button>
               </div>
             ))}
-            <Button title="Clear All" variant="danger" size="sm" onClick={handleClearFilters} />
+            <Button title="Clear All" variant="danger" size="base" onClick={handleClearFilters} />
           </div>
         )}
       </div>

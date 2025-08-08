@@ -13,7 +13,7 @@ const InventoryTable = ({ onInventoryUpdated }) => {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearching, setIsSearching] = useState(false);
-  const [filters, setFilters] = useState({ type: '', brand: '', limit: 10 }); // Default limit: 10
+  const [filters, setFilters] = useState({ type: '', brand: '', limit: 10 });
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState('name');
   const [sortOrder, setSortOrder] = useState('asc');
@@ -32,7 +32,7 @@ const InventoryTable = ({ onInventoryUpdated }) => {
     try {
       const queryParams = new URLSearchParams({
         page: currentPage,
-        limit: filters.limit || 10, // Ensure limit is never 0
+        limit: filters.limit || 10,
         sortBy,
         order: sortOrder,
         ...(searchTerm && { name: searchTerm }),
@@ -51,7 +51,7 @@ const InventoryTable = ({ onInventoryUpdated }) => {
       }
 
       const data = await response.json();
-      const inventoryItems = data.data || [];
+      const inventoryItems = data.items || [];
       setItems(inventoryItems);
       setTotalPages(data.totalPages || 1);
       setTotalItems(data.totalItems || inventoryItems.length);

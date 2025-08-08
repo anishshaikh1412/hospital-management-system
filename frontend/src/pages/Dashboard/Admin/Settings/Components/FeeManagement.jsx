@@ -9,6 +9,7 @@ import {
   FaSpinner,
 } from 'react-icons/fa';
 
+import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
 const FeeManagement = () => {
@@ -16,7 +17,7 @@ const FeeManagement = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({});
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(true);
 
   useEffect(() => {
     fetchFees();
@@ -175,7 +176,7 @@ const FeeManagement = () => {
 
               <div className="flex justify-between items-center mt-6">
                 <p className="text-sm text-gray-500">Total Fee Types: {fees.length}</p>
-                <button
+                {/* <button
                   className={`px-5 py-2 rounded-lg flex items-center space-x-2 text-white 
                     ${
                       Object.keys(errors).length > 0 || saving
@@ -188,7 +189,13 @@ const FeeManagement = () => {
                 >
                   {saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
                   <span>{saving ? 'Saving...' : 'Save Changes'}</span>
-                </button>
+                </button> */}
+                <Button 
+                onClick={handleSave}
+                title={saving ? 'Saving...' : 'Save Changes'}
+                icon={saving ? <FaSpinner className="animate-spin" /> : <FaSave />}
+                disabled={Object.keys(errors).length > 0 || saving} 
+                />
               </div>
             </div>
           )}

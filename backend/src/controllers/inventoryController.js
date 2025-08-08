@@ -94,7 +94,7 @@ export const getAllInventory = async (req, res) => {
       totalPages,
       currentPage: parseInt(page),
       itemsPerPage: parseInt(limit),
-      data: items,
+      items,
     });
   } catch (error) {
     res.status(500).json({

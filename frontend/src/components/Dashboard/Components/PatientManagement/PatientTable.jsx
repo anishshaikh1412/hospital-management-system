@@ -1,12 +1,13 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState, useContext } from 'react';
+import { useContext,useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaUserInjured } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import { authContext } from '../../../../context/AuthContext';
+
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
-import { formatDate } from '../../../UI/TUtils';
+import { authContext } from '../../../../context/AuthContext';
+import { formatDate } from '../../../UI/TableUtils';
 
 const PatientTable = ({ onPatientUpdated }) => {
   const [patients, setPatients] = useState([]);

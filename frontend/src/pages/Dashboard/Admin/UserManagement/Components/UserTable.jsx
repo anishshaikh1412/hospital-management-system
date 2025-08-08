@@ -5,7 +5,7 @@ import { FaUser } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 import { Table } from '../../../../../components/UI/TableComponents';
-import { formatDate, getBadge } from '../../../../../components/UI/TUtils';
+import { formatDate, getBadge } from '../../../../../components/UI/TableUtils';
 import { BASE_URL } from '../../../../../config';
 
 const UserTable = ({ onUserAdded }) => {
