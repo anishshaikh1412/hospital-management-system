@@ -31,7 +31,6 @@ import {
 
 const router = express.Router();
 
-// Central middleware for auth and authorizeion
 router.use(authenticate, authorize("admin"));
 
 // Add user

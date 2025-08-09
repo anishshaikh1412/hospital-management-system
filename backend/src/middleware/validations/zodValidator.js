@@ -1,17 +1,11 @@
 import { ZodError } from "zod";
 
-/**
- * Default Validation Options
- */
 const defaultOptions = {
   errorMessage: "Validation failed, please check the fields and try again",
   optional: false,
   transform: undefined,
 };
 
-/**
- * Centralized Error Handling
- */
 const handleZodError = (err, res, customMessage) => {
   if (err instanceof ZodError) {
     console.warn("Validation Error:", JSON.stringify(err.issues, undefined, 2));
@@ -36,9 +30,6 @@ const handleZodError = (err, res, customMessage) => {
   });
 };
 
-/**
- * Validation Logic for Each Source
- */
 const executeValidation = (key, schema, data, options) => {
   const { transform, optional } = options;
 
@@ -55,9 +46,6 @@ const executeValidation = (key, schema, data, options) => {
   return transform ? transform(result.data) : result.data;
 };
 
-/**
- * Generic Validator Factory
- */
 const createValidator = (key, schema, options = {}) => {
   const opts = { ...defaultOptions, ...options };
 
@@ -71,39 +59,21 @@ const createValidator = (key, schema, options = {}) => {
   };
 };
 
-/**
- * Body Validator
- */
 export const validateBody = (schema, options) =>
   createValidator("body", schema, options);
 
-/**
- * Params Validator
- */
 export const validateParams = (schema, options) =>
   createValidator("params", schema, options);
 
-/**
- * Query Validator
- */
 export const validateQuery = (schema, options) =>
   createValidator("query", schema, options);
 
-/**
- * Headers Validator
- */
 export const validateHeaders = (schema, options) =>
   createValidator("headers", schema, options);
 
-/**
- * Cookies Validator
- */
 export const validateCookies = (schema, options) =>
   createValidator("cookies", schema, options);
 
-/**
- * Multi Validator - Handles Multiple Sources (body, params, query, etc.)
- */
 export const validateMulti = (schemas, options = {}) => {
   const opts = { ...defaultOptions, ...options };
 

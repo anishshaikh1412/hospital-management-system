@@ -15,12 +15,15 @@ import notFound from "./middleware/error/notFound.js";
 import { limiter } from "./middleware/rateLimit/rateLimiter.js";
 import adminRoute from "./routes/adminRoute.js";
 import authRoute from "./routes/authRoute.js";
+import batchRoute from "./routes/batchRoute.js";
 import doctorRoute from "./routes/doctorRoute.js";
 import expenseRoute from "./routes/expenseRoute.js";
 import inventoryRoute from "./routes/inventoryRoute.js";
 import issueRoute from "./routes/issueRoute.js";
 import patientRoute from "./routes/patientRoute.js";
 import paymentRoute from "./routes/paymentRoute.js";
+import productRoute from "./routes/productRoute.js";
+import purchaseRoute from "./routes/purchaseRoute.js";
 import userRoute from "./routes/userRoute.js";
 
 dotenv.config();
@@ -54,6 +57,9 @@ app.use("/api/v1/expenses", expenseRoute);
 app.use("/api/v1/inventory", inventoryRoute);
 app.use("/api/v1/issues", issueRoute);
 app.use("/api/v1/patients", patientRoute);
+app.use("/api/v1/batches", batchRoute);
+app.use("/api/v1/products", productRoute);
+app.use("/api/v1/purchases", purchaseRoute);
 
 // Error Handling Middleware
 // app.use(errorHandler);

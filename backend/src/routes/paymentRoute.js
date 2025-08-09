@@ -20,9 +20,10 @@ import {
 
 const router = express.Router();
 
+router.use(authenticate);
+
 router.get(
   "/",
-  authenticate,
   authorize("admin", "receptionist"),
   validateQuery(paymentQuerySchema),
   getAllPayments,
@@ -30,7 +31,6 @@ router.get(
 
 router.get(
   "/by-year",
-  authenticate,
   authorize("admin", "receptionist"),
   validateQuery(yearQuerySchema),
   getMonthlyPaymentSummaryByYear,
@@ -38,7 +38,6 @@ router.get(
 
 router.get(
   "/by-date",
-  authenticate,
   authorize("admin", "receptionist"),
   validateQuery(dateRangeQuerySchema),
   getPaymentsByDateRange,
@@ -46,9 +45,9 @@ router.get(
 
 router.get(
   "/:id",
-  authenticate,
   authorize("admin", "receptionist"),
   validateParams(paymentIdParamSchema),
   getPaymentById,
 );
+
 export default router;

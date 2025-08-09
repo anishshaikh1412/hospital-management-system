@@ -1,0 +1,38 @@
+import express from "express";
+
+import {
+  createProduct,
+  getProduct,
+  updateProduct,
+  deleteProduct,
+  getAllProducts,
+} from "../controllers/productController.js";
+import { authorize, authenticate } from "../middleware/auth/authMiddleware.js";
+import {
+  productSchema,
+  productIdParamSchema,
+  productSearchQuerySchema,
+} from "../middleware/validations/productValidation.js";
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from "../middleware/validations/zodValidator.js";
+
+const router = express.Router();
+
+router.use(authenticate, authorize("admin", "pharmacist"));
+
+// Product Routes
+router.post("/add", validateBody(productSchema), createProduct);
+router.get("/", validateQuery(productSearchQuerySchema), getAllProducts);
+router.put(
+  "/:id",
+  validateParams(productIdParamSchema),
+  validateBody(productSchema.partial()),
+  updateProduct,
+);
+router.delete("/:id", validateParams(productIdParamSchema), deleteProduct);
+router.get("/:id", validateParams(productIdParamSchema), getProduct);
+
+export default router;

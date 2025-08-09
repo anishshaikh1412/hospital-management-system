@@ -3,6 +3,7 @@
         "AIIMS",
         "doctordata",
         "endingtime",
+        "GTIN",
         "labtechnician",
         "Paymentsby",
         "Rahil",
@@ -12,6 +13,7 @@
         "timeslots",
         "unhashed",
         "unverify",
-        "Vahora"
+        "Vahora",
+        "virtuals"
     ]
 }
