@@ -1,4 +1,3 @@
-// models/purchase.model.ts
 import mongoose from "mongoose";
 
 const purchaseItemSchema = new mongoose.Schema(
@@ -8,37 +7,25 @@ const purchaseItemSchema = new mongoose.Schema(
       ref: "Product",
       required: true,
     },
+    batchId: { type: mongoose.Schema.Types.ObjectId, ref: "Batch" },
     storeCode: { type: String, required: true, trim: true },
-
-    batchNo: { type: String, trim: true },
-    serialNo: { type: String, trim: true },
-
-    mfgDate: { type: Date },
-    expiryDate: { type: Date },
-
     qty: { type: Number, required: true, min: 1 },
-    mrpPerUom: { type: Number, required: true, min: 0 },
     purchaseRate: { type: Number, required: true, min: 0 },
-
-    lineTotal: { type: Number, required: true, min: 0 },
   },
   { _id: false },
 );
 
 const purchaseSchema = new mongoose.Schema(
   {
-    invoiceNo: { type: String, required: true, trim: true },
+    invoiceNo: { type: String, required: true, trim: true, unique: true },
     invoiceDate: { type: Date, required: true },
     invoiceUrl: { type: String, trim: true },
-    supplierName: { type: String, trim: true },
+    supplierId: { type: mongoose.Schema.Types.ObjectId, ref: "Supplier" },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-
     items: { type: [purchaseItemSchema], validate: (v) => v.length > 0 },
-
-    subtotal: { type: Number, required: true, min: 0 }, //before taxes and discounts
+    subtotal: { type: Number, required: true, min: 0 },
     discount: { type: Number, required: true, min: 0 },
-    grandTotal: { type: Number, required: true, min: 0 }, //after taxes and discounts
-
+    grandTotal: { type: Number, required: true, min: 0 },
     status: {
       type: String,
       enum: ["draft", "posted", "cancelled"],
@@ -49,6 +36,13 @@ const purchaseSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-purchaseSchema.index({ invoiceNo: 1 }, { unique: true });
+purchaseSchema.pre("validate", function (next) {
+  this.subtotal = this.items.reduce(
+    (acc, item) => acc + item.qty * item.purchaseRate,
+    0,
+  );
+  this.grandTotal = this.subtotal - this.discount;
+  next();
+});
 
 export const Purchase = mongoose.model("Purchase", purchaseSchema);

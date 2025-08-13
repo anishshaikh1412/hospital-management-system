@@ -28,7 +28,7 @@ router.post("/add", validateBody(purchaseSchema), createPurchase);
 router.put(
   "/:id",
   validateParams(purchaseIdParamSchema),
-  validateBody(purchaseSchema.partial()),
+  // validateBody(purchaseSchema.partial()),
   updatePurchase,
 );
 router.delete("/:id", validateParams(purchaseIdParamSchema), deletePurchase);

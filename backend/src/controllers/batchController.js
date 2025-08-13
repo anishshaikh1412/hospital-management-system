@@ -1,21 +1,68 @@
+import mongoose from "mongoose";
+
 import { Batch } from "../models/batchSchema.js";
-// import { Product } from '../models/productSchema.js';
+import { Product } from "../models/productSchema.js";
+
+const sendError = (res, status, message, error) => {
+  res.status(status).json({
+    success: false,
+    message,
+    error: error?.message || "Unknown error",
+  });
+};
+
+const paginateQuery = async (model, query, page, limit, sort, projection) => {
+  const pageNum = Math.max(parseInt(page, 10) || 1, 1);
+  const limitNum = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 100);
+  const sortOrder = sort.sortOrder === "asc" ? 1 : -1;
+  const sortField = sort.sortBy || "updatedAt";
+
+  const [docs, total] = await Promise.all([
+    model
+      .find(query)
+      .select(projection)
+      .sort({ [sortField]: sortOrder })
+      .skip((pageNum - 1) * limitNum)
+      .limit(limitNum)
+      .lean(),
+    model.countDocuments(query),
+  ]);
+
+  return {
+    items: docs,
+    pagination: {
+      page: pageNum,
+      limit: limitNum,
+      total,
+      pages: Math.max(Math.ceil(total / limitNum), 1),
+      hasPrev: pageNum > 1,
+      hasNext: pageNum < Math.ceil(total / limitNum),
+    },
+  };
+};
 
 export const createBatch = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
-    const batchData = { ...req.body, createdBy: req.user._id };
-    const batch = await Batch.create(batchData);
+    const { productId } = req.body;
+    const product = await Product.findById(productId).session(session);
+    if (!product) {
+      throw new Error("Product not found");
+    }
+    const batchData = { ...req.body, createdBy: req.userId };
+    const batch = await Batch.create([batchData], { session });
+    await session.commitTransaction();
     res.status(201).json({
       success: true,
       message: "Batch created successfully",
-      data: batch,
+      data: batch[0],
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to create batch",
-      error: error.message,
-    });
+    await session.abortTransaction();
+    sendError(res, 500, "Failed to create batch", error);
+  } finally {
+    session.endSession();
   }
 };
 
@@ -23,37 +70,70 @@ export const getBatch = async (req, res) => {
   try {
     const batch = await Batch.findById(req.params.id)
       .populate("productId", "name sku")
-      .populate("createdBy", "name email");
+      .populate("createdBy", "name email")
+      .lean();
     if (!batch) {
-      return res.status(404).json({
-        success: false,
-        message: "Batch not found",
-      });
+      return sendError(res, 404, "Batch not found");
     }
     res.status(200).json({
       success: true,
       data: batch,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to fetch batch",
-      error: error.message,
+    sendError(res, 500, "Failed to fetch batch", error);
+  }
+};
+
+export const getAllBatchesOfProduct = async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id).lean();
+    if (!product) {
+      return sendError(res, 404, "Product not found");
+    }
+
+    const batches = await Batch.find({ productId: product._id })
+      .populate("productId", "name sku")
+      .populate("createdBy", "name email")
+      .lean();
+
+    // Calculate totals
+    let totalQuantity = 0;
+    let totalPurchaseValue = 0;
+    let totalMrpValue = 0;
+
+    batches.forEach((batch) => {
+      totalQuantity += batch.qty || 0;
+      totalPurchaseValue += (batch.purchaseRate || 0) * (batch.qty || 0);
+      totalMrpValue += (batch.mrpPerUom || 0) * (batch.qty || 0);
     });
+
+    res.status(200).json({
+      success: true,
+      data: batches,
+      totals: {
+        totalQuantity,
+        totalPurchaseValue,
+        totalMrpValue,
+      },
+    });
+  } catch (error) {
+    sendError(res, 500, "Failed to fetch batches", error);
   }
 };
 
 export const updateBatch = async (req, res) => {
   try {
+    if (req.body.productId || req.body.storeCode) {
+      return sendError(res, 400, "Cannot update productId or storeCode");
+    }
     const batch = await Batch.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
-    });
+    })
+      .populate("productId", "name sku")
+      .populate("createdBy", "name email");
     if (!batch) {
-      return res.status(404).json({
-        success: false,
-        message: "Batch not found",
-      });
+      return sendError(res, 404, "Batch not found");
     }
     res.status(200).json({
       success: true,
@@ -61,77 +141,82 @@ export const updateBatch = async (req, res) => {
       data: batch,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to update batch",
-      error: error.message,
-    });
+    sendError(res, 500, "Failed to update batch", error);
   }
 };
 
-export const searchBatch = async (req, res) => {
+export const getAllBatches = async (req, res) => {
   try {
-    const { productId, storeCode, batchNo, serialNo, page, limit } = req.query;
+    const {
+      productId,
+      storeCode,
+      batchNo,
+      serialNo,
+      page = "1",
+      limit = "20",
+      sortBy = "updatedAt",
+      sortOrder = "desc",
+    } = req.query;
     const query = {};
+    if (productId) query.productId = productId;
+    if (storeCode) query.storeCode = storeCode;
+    const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (batchNo) query.batchNo = new RegExp(escapeRegExp(batchNo), "i");
+    if (serialNo) query.serialNo = new RegExp(escapeRegExp(serialNo), "i");
 
-    if (productId) {
-      query.productId = productId;
-    }
-    if (storeCode) {
-      query.storeCode = storeCode;
-    }
-    if (batchNo) {
-      query.batchNo = new RegExp(batchNo, "i");
-    }
-    if (serialNo) {
-      query.serialNo = new RegExp(serialNo, "i");
-    }
+    const projection = {
+      _id: 1,
+      productId: 1,
+      storeCode: 1,
+      batchNo: 1,
+      serialNo: 1,
+      mfgDate: 1,
+      expiryDate: 1,
+      mrpPerUom: 1,
+      purchaseRate: 1,
+      qty: 1,
+      updatedAt: 1,
+    };
 
-    const batches = await Batch.find(query)
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .populate("productId", "name sku")
-      .populate("createdBy", "name email");
+    const { items, pagination } = await paginateQuery(
+      Batch,
+      query,
+      page,
+      limit,
+      { sortBy, sortOrder },
+      projection,
+    );
 
-    const total = await Batch.countDocuments(query);
+    const batches = await Batch.populate(items, [
+      { path: "productId", select: "name sku" },
+      { path: "createdBy", select: "name email" },
+    ]);
 
     res.status(200).json({
       success: true,
       data: batches,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages: Math.ceil(total / limit),
-      },
+      pagination,
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to search batches",
-      error: error.message,
-    });
+    sendError(res, 500, "Failed to fetch batches", error);
   }
 };
 
 export const deleteBatch = async (req, res) => {
   try {
-    const batch = await Batch.findByIdAndDelete(req.params.id);
+    const batch = await Batch.findById(req.params.id);
     if (!batch) {
-      return res.status(404).json({
-        success: false,
-        message: "Batch not found",
-      });
+      return sendError(res, 404, "Batch not found");
     }
+    if (batch.qty > 0) {
+      return sendError(res, 400, "Cannot delete batch with positive quantity");
+    }
+    await batch.deleteOne();
     res.status(200).json({
       success: true,
       message: "Batch deleted successfully",
     });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Failed to delete batch",
-      error: error.message,
-    });
+    sendError(res, 500, "Failed to delete batch", error);
   }
 };

@@ -12,6 +12,7 @@ import {
   productSchema,
   productIdParamSchema,
   productSearchQuerySchema,
+  productUpdateSchema,
 } from "../middleware/validations/productValidation.js";
 import {
   validateBody,
@@ -29,7 +30,7 @@ router.get("/", validateQuery(productSearchQuerySchema), getAllProducts);
 router.put(
   "/:id",
   validateParams(productIdParamSchema),
-  validateBody(productSchema.partial()),
+  validateBody(productUpdateSchema),
   updateProduct,
 );
 router.delete("/:id", validateParams(productIdParamSchema), deleteProduct);

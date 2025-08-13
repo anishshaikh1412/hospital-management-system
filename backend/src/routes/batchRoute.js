@@ -5,7 +5,8 @@ import {
   getBatch,
   updateBatch,
   deleteBatch,
-  searchBatch,
+  getAllBatches,
+  getAllBatchesOfProduct,
 } from "../controllers/batchController.js";
 import { authorize, authenticate } from "../middleware/auth/authMiddleware.js";
 import {
@@ -29,13 +30,19 @@ router.post("/add", validateBody(batchSchema), createBatch);
 router.put(
   "/:id",
   validateParams(batchIdParamSchema),
-  validateBody(batchSchema.partial()),
+  // validateBody(batchSchema),
   updateBatch,
 );
 
 router.delete("/:id", validateParams(batchIdParamSchema), deleteBatch);
 
-router.get("/", validateQuery(batchSearchQuerySchema), searchBatch);
+router.get("/", validateQuery(batchSearchQuerySchema), getAllBatches);
+
+router.get(
+  "/product/:id",
+  validateParams(batchIdParamSchema),
+  getAllBatchesOfProduct,
+);
 
 router.get("/:id", validateParams(batchIdParamSchema), getBatch);
 
