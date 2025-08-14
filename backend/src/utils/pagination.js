@@ -11,7 +11,7 @@ const paginateQuery = async ({
 }) => {
   const pageNum = Math.max(parseInt(page, 10) || 1, 1);
   const limitNum = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 100);
-  const direction = sortOrder === "asc" ? 1 : -1; 
+  const direction = sortOrder === "asc" ? 1 : -1;
 
   let cursor = model.find(query);
   if (select) cursor = cursor.select(select);

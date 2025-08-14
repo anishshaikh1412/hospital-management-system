@@ -5,6 +5,7 @@ import { FaBox, FaRupeeSign, FaTags, FaShoppingCart, FaEdit } from 'react-icons/
 
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
+import Loading from '../../../Loader/Loading';
 
 const BatchDetailsModal = ({ batchId, productId, onClose, onOpenEdit }) => {
   const [batchData, setBatchData] = useState(null);
@@ -71,13 +72,7 @@ const BatchDetailsModal = ({ batchId, productId, onClose, onOpenEdit }) => {
   if (!batchId) return null;
 
   if (loading) {
-    return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-          <div className="animate-pulse text-gray-500">Loading batch details...</div>
-        </div>
-      </div>
-    );
+    return <Loading />;
   }
 
   if (!batchData || !batchData.batch) {
@@ -271,10 +266,14 @@ const BatchDetailsModal = ({ batchId, productId, onClose, onOpenEdit }) => {
                             <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
                               Purchase Rate
                             </th>
+                            <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                              Total Price
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200">
                           {purchase.items.map((item, index) => (
+                            // eslint-disable-next-line react/no-array-index-key
                             <tr key={index}>
                               <td className="px-4 py-2 text-sm text-gray-900">
                                 {item.productId.name} ({item.productId.sku})
@@ -283,6 +282,9 @@ const BatchDetailsModal = ({ batchId, productId, onClose, onOpenEdit }) => {
                               <td className="px-4 py-2 text-sm text-gray-900">{item.qty}</td>
                               <td className="px-4 py-2 text-sm text-gray-900">
                                 {formatCurrency(item.purchaseRate)}
+                              </td>
+                              <td className="px-4 py-2 text-sm text-gray-900">
+                                {formatCurrency(item.purchaseRate * item.qty)}
                               </td>
                             </tr>
                           ))}

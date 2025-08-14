@@ -20,7 +20,10 @@ const toPlainError = (err) => {
   if (err.code === 11000) {
     return {
       code: "DUPLICATE_KEY",
-      details: { keyValue: err.keyValue, index: err.message?.match(/index:\s([^\s]+)/)?.[1] },
+      details: {
+        keyValue: err.keyValue,
+        index: err.message?.match(/index:\s([^\s]+)/)?.[1],
+      },
     };
   }
 
@@ -33,7 +36,10 @@ const toPlainError = (err) => {
   }
 
   // Default
-  return { code: err.code || err.name || "ERROR", details: err.message || String(err) };
+  return {
+    code: err.code || err.name || "ERROR",
+    details: err.message || String(err),
+  };
 };
 
 export const sendError = (res, status = 500, message, error) => {
@@ -47,7 +53,7 @@ export const sendError = (res, status = 500, message, error) => {
     success: false,
     message: message || "An error occurred",
     error: normalized,
-    ...(isProd ? {} : { debug: { stack: error?.stack } }), 
+    ...(isProd ? {} : { debug: { stack: error?.stack } }),
   });
 };
 

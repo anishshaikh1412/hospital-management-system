@@ -7,6 +7,9 @@ import {
   deleteBatch,
   getAllBatches,
   getAllBatchesOfProduct,
+  getBatchMetrics,
+  getLowStockBatches,
+  getInventorySummary,
 } from "../controllers/batchController.js";
 import { authorize, authenticate } from "../middleware/auth/authMiddleware.js";
 import {
@@ -43,6 +46,12 @@ router.get(
   validateParams(batchIdParamSchema),
   getAllBatchesOfProduct,
 );
+
+router.get("/metrics", getBatchMetrics);
+
+router.get("/low-stock", getLowStockBatches);
+
+router.get("/inventory-summary", getInventorySummary);
 
 router.get("/:id", validateParams(batchIdParamSchema), getBatch);
 

@@ -5,16 +5,15 @@ import AdminDashboard from '../pages/Dashboard/Admin/AdminDashboard';
 import Settings from '../pages/Dashboard/Admin/Settings';
 import UserManagement from '../pages/Dashboard/Admin/UserManagement';
 import UserProfile from '../pages/Dashboard/Admin/UserManagement/Components/UserProfile';
-import InventoryTab from '../pages/Dashboard/Common/ProductTab';
-import InventoryLowStock from '../pages/Dashboard/Common/ProductTab/ProductLowStock';
-import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductStats';
-import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import IssueTab from '../pages/Dashboard/Common/IssueTab';
 import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
 import PaymentTab from '../pages/Dashboard/Common/PaymentTab';
 import PaymentPatientProfile from '../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile';
 import PaymentStats from '../pages/Dashboard/Common/PaymentTab/PaymentStats';
+import InventoryTab from '../pages/Dashboard/Common/ProductTab';
+import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboard';
+import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -39,7 +38,6 @@ const AdminRoutes = () => {
         <Route path="dashboard/products" element={<InventoryTab />} />
         <Route path="dashboard/products/:id" element={<ProductDetails />} />
         <Route path="dashboard/products/stats" element={<InventoryStats />} />
-        <Route path="dashboard/products/low-stock" element={<InventoryLowStock />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/:id" element={<PatientProfile />} />
         <Route path="dashboard/expenses" element={<div>Manage Expenses</div>} />

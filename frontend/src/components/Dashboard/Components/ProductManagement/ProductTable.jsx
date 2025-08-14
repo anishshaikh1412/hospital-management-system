@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useContext,useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaBoxOpen } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';

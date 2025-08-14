@@ -233,3 +233,176 @@ export const deleteBatch = async (req, res) => {
     sendError(res, 500, "Failed to delete batch", error);
   }
 };
+
+export const getBatchMetrics = async (req, res) => {
+  try {
+    const metrics = await Batch.aggregate([
+      {
+        $group: {
+          _id: null,
+          expiredCount: {
+            $sum: {
+              $cond: [{ $lt: ["$expiryDate", new Date()] }, 1, 0],
+            },
+          },
+          nearExpiryCount: {
+            $sum: {
+              $cond: [
+                {
+                  $and: [
+                    { $gte: ["$expiryDate", new Date()] },
+                    {
+                      $lt: [
+                        "$expiryDate",
+                        new Date(
+                          new Date().setMonth(new Date().getMonth() + 3),
+                        ),
+                      ],
+                    },
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          },
+          safeCount: {
+            $sum: {
+              $cond: [
+                {
+                  $gte: [
+                    "$expiryDate",
+                    new Date(new Date().setMonth(new Date().getMonth() + 3)),
+                  ],
+                },
+                1,
+                0,
+              ],
+            },
+          },
+        },
+      },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      data: metrics[0] || { expiredCount: 0, nearExpiryCount: 0, safeCount: 0 },
+    });
+  } catch (error) {
+    sendError(res, 500, "Failed to fetch batch metrics", error);
+  }
+};
+
+export const getLowStockBatches = async (req, res) => {
+  try {
+    const {
+      productId,
+      storeCode,
+      page = "1",
+      limit = "20",
+      sortBy = "updatedAt",
+      sortOrder = "desc",
+      threshold = 10,
+    } = req.query;
+
+    const query = { qty: { $lt: parseInt(threshold) } };
+    if (productId) query.productId = productId;
+    if (storeCode) query.storeCode = storeCode;
+
+    const projection = {
+      _id: 1,
+      productId: 1,
+      storeCode: 1,
+      batchNo: 1,
+      serialNo: 1,
+      mfgDate: 1,
+      expiryDate: 1,
+      mrpPerUom: 1,
+      purchaseRate: 1,
+      qty: 1,
+      updatedAt: 1,
+    };
+
+    const { items, pagination } = await paginateQuery(
+      Batch,
+      query,
+      page,
+      limit,
+      { sortBy, sortOrder },
+      projection,
+    );
+
+    const batches = await Batch.populate(items, [
+      { path: "productId", select: "name sku" },
+      { path: "createdBy", select: "name email" },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      data: batches,
+      pagination,
+    });
+  } catch (error) {
+    sendError(res, 500, "Failed to fetch low stock batches", error);
+  }
+};
+
+export const getInventorySummary = async (req, res) => {
+  try {
+    const totalProducts = await Product.countDocuments({ isActive: true });
+
+    const outOfStockProducts = await Batch.aggregate([
+      {
+        $group: {
+          _id: "$productId",
+          totalQty: { $sum: "$qty" },
+        },
+      },
+      {
+        $match: {
+          totalQty: 0,
+        },
+      },
+      { $count: "outOfStock" },
+    ]);
+
+    const expiredBatchesCount = await Batch.countDocuments({
+      expiryDate: { $lte: new Date() },
+    });
+
+    const nearExpiryBatchesCount = await Batch.countDocuments({
+      expiryDate: {
+        $gt: new Date(),
+        $lte: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+      },
+    });
+
+    const totalStockValue = await Batch.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalPurchaseValue: {
+            $sum: { $multiply: ["$purchaseRate", "$qty"] },
+          },
+          totalMrpValue: { $sum: { $multiply: ["$mrpPerUom", "$qty"] } },
+        },
+      },
+    ]);
+
+    res.status(200).json({
+      success: true,
+      data: {
+        totalProducts,
+        outOfStockProducts: outOfStockProducts[0]?.outOfStock || 0,
+        expiredBatchesCount,
+        nearExpiryBatchesCount,
+        totalStockValue: totalStockValue[0] || {
+          totalPurchaseValue: 0,
+          totalMrpValue: 0,
+        },
+      },
+    });
+  } catch (error) {
+    sendError(res, 500, "Failed to fetch inventory summary", error);
+  }
+};

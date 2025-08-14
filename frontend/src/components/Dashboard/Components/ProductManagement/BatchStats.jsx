@@ -15,15 +15,15 @@ const BatchStats = ({ totals, batchMetrics, formatCurrency }) => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Total Quantity Card */}
-        <div className="group bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
-          <div className="w-14 h-14 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+        <div className="group bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
+          <div className="w-14 h-14 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
             <FaWarehouse className="w-7 h-7 text-white" />
           </div>
-          <div className="text-3xl font-bold text-emerald-900 mb-1">
+          <div className="text-3xl font-bold text-purple-900 mb-1">
             {totals.totalQuantity.toLocaleString('en-IN')}
           </div>
-          <div className="text-emerald-700 text-sm font-semibold">Total Quantity</div>
-          <div className="text-xs text-emerald-600 mt-1">Available Stock</div>
+          <div className="text-purple-700 text-sm font-semibold">Total Quantity</div>
+          <div className="text-base text-purple-600 mt-1">Available Stock</div>
         </div>
 
         {/* Total Purchase Value Card */}
@@ -35,7 +35,7 @@ const BatchStats = ({ totals, batchMetrics, formatCurrency }) => {
             {formatCurrency(totals.totalPurchaseValue).replace('₹', '')}
           </div>
           <div className="text-blue-700 text-sm font-semibold">Total Purchase Value</div>
-          <div className="text-xs text-blue-600 mt-1">Investment Cost</div>
+          <div className="text-base text-blue-600 mt-1">Investment Cost</div>
         </div>
 
         {/* Total MRP Value Card */}
@@ -47,19 +47,19 @@ const BatchStats = ({ totals, batchMetrics, formatCurrency }) => {
             {formatCurrency(totals.totalMrpValue).replace('₹', '')}
           </div>
           <div className="text-amber-700 text-sm font-semibold">Total MRP Value</div>
-          <div className="text-xs text-amber-600 mt-1">Market Value</div>
+          <div className="text-base text-amber-600 mt-1">Market Value</div>
         </div>
 
         {/* Total Potential Profit Card */}
-        <div className="group bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
-          <div className="w-14 h-14 bg-gradient-to-r from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
+        <div className="group bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 hover:scale-105">
+          <div className="w-14 h-14 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:shadow-xl transition-shadow duration-300">
             <FaChartLine className="w-7 h-7 text-white" />
           </div>
-          <div className="text-3xl font-bold text-purple-900 mb-1">
+          <div className="text-3xl font-bold text-emerald-900 mb-1">
             {formatCurrency(totals.totalMrpValue - totals.totalPurchaseValue).replace('₹', '')}
           </div>
-          <div className="text-purple-700 text-sm font-semibold">Potential Profit</div>
-          <div className="text-xs text-purple-600 mt-1">
+          <div className="text-emerald-700 text-sm font-semibold">Potential Profit</div>
+          <div className="text-base text-emerald-600 mt-1">
             {totals.totalPurchaseValue > 0
               ? `${(((totals.totalMrpValue - totals.totalPurchaseValue) / totals.totalPurchaseValue) * 100).toFixed(1)}% margin`
               : '0% margin'}

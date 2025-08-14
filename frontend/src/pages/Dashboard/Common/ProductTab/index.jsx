@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react';
-import { FaCartArrowDown, FaPills, FaStackOverflow } from 'react-icons/fa';
+import { FaPills, FaStackOverflow } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 import AddProduct from '../../../../components/Dashboard/Components/ProductManagement/AddProduct';
@@ -31,21 +31,13 @@ const ProductTab = () => {
           />
         ) : null}
         {role === 'admin' || role === 'pharmacist' || role === 'labtechnician' ? (
-          <>
-            <Button
-              title="Low Stock Alerts"
-              variant="primary"
-              onClick={() => navigate(`/${role}/dashboard/products/low-stock`)}
-              icon={<FaCartArrowDown />}
-            />
-            <Button
-              title="Inventory Analytics"
-              variant="primary"
-              onClick={() => navigate(`/${role}/dashboard/products/stats`)}
-              icon={<FaStackOverflow />}
-            />
-          </>
-        ) : null}        
+          <Button
+            title="Inventory Analytics"
+            variant="primary"
+            onClick={() => navigate(`/${role}/dashboard/products/stats`)}
+            icon={<FaStackOverflow />}
+          />
+        ) : null}
       </div>
 
       <ProductTable refresh={refresh} />

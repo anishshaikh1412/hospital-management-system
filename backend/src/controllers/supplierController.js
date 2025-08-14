@@ -1,8 +1,6 @@
 import { Purchase } from "../models/purchaseSchema.js";
 import Supplier from "../models/supplierSchema.js";
-import {    
-  paginateQuery,
-} from "../utils/pagination.js";
+import { paginateQuery } from "../utils/pagination.js";
 import { sendError, sendSuccess } from "../utils/sendResponse.js";
 
 const toBool = (v) => {
@@ -10,7 +8,6 @@ const toBool = (v) => {
   if (typeof v === "string") return v.toLowerCase() === "true";
   return undefined;
 };
-
 
 const buildSearchQuery = (search) => {
   if (!search) return null;
@@ -29,7 +26,6 @@ const buildSearchQuery = (search) => {
     ],
   };
 };
-
 
 export const createSupplier = async (req, res) => {
   try {

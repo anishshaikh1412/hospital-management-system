@@ -19,7 +19,6 @@ import {
   verifyRefreshToken,
 } from "../utils/token.js";
 
-
 const normalizeEmail = (email) => (email || "").trim().toLowerCase();
 
 const generateOtp = async (saltRounds = 10) => {
@@ -97,7 +96,11 @@ export const confirmRegistration = async (req, res) => {
     const authUser = await Auth.findOne({ email });
     if (!authUser) return sendError(res, 404, "User not found");
 
-    if (!authUser.otp || !authUser.otpExpires || authUser.otpExpires < Date.now()) {
+    if (
+      !authUser.otp ||
+      !authUser.otpExpires ||
+      authUser.otpExpires < Date.now()
+    ) {
       return sendError(res, 400, "OTP has expired");
     }
 
@@ -113,7 +116,7 @@ export const confirmRegistration = async (req, res) => {
     await sendRegistrationSuccessEmail(
       email,
       "Registration Successful for The One Healthcare",
-      "Your registration has been successfully verified. Welcome to The One Healthcare!"
+      "Your registration has been successfully verified. Welcome to The One Healthcare!",
     );
 
     return sendSuccess(res, 200, "Registration confirmed successfully");
@@ -138,13 +141,16 @@ export const login = async (req, res) => {
     if (!isPasswordMatch) return sendError(res, 400, "Invalid credentials");
 
     const user = await User.findOne({ authId: authUser._id }).lean();
-    if (!user) return sendError(res, 500, "User profile missing, contact support");
+    if (!user)
+      return sendError(res, 500, "User profile missing, contact support");
 
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
     setAuthCookies(res, accessToken, refreshToken);
 
-    return sendSuccess(res, 200, `${user.role} login successful`, { role: user.role });
+    return sendSuccess(res, 200, `${user.role} login successful`, {
+      role: user.role,
+    });
   } catch (error) {
     return sendError(res, 500, "Failed to login", error);
   }
@@ -156,7 +162,8 @@ export const refreshAccessToken = async (req, res) => {
     if (!refreshToken) return sendError(res, 401, "Refresh token missing");
 
     const decoded = verifyRefreshToken(refreshToken);
-    if (!decoded) return sendError(res, 403, "Invalid refresh token. Please login again.");
+    if (!decoded)
+      return sendError(res, 403, "Invalid refresh token. Please login again.");
 
     const user = await User.findById(decoded.id).lean();
     if (!user) return sendError(res, 404, "User not found");
@@ -183,7 +190,11 @@ export const requestLoginOtp = async (req, res) => {
     }
 
     if (user.otpExpires && user.otpExpires > Date.now()) {
-      return sendError(res, 429, "OTP already sent. Please wait before requesting a new one.");
+      return sendError(
+        res,
+        429,
+        "OTP already sent. Please wait before requesting a new one.",
+      );
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -240,13 +251,16 @@ export const verifyLoginOtp = async (req, res) => {
     await auth.save();
 
     const userProfile = await User.findOne({ authId: auth._id }).lean();
-    if (!userProfile) return sendError(res, 500, "User profile missing, contact support");
+    if (!userProfile)
+      return sendError(res, 500, "User profile missing, contact support");
 
     const accessToken = generateAccessToken(userProfile);
     const refreshToken = generateRefreshToken(userProfile);
     setAuthCookies(res, accessToken, refreshToken);
 
-    return sendSuccess(res, 200, `${userProfile.role} login successful`, { role: userProfile.role });
+    return sendSuccess(res, 200, `${userProfile.role} login successful`, {
+      role: userProfile.role,
+    });
   } catch (error) {
     return sendError(res, 500, "Failed to verify login OTP", error);
   }
@@ -286,7 +300,7 @@ export const forgotPassword = async (req, res) => {
     await sendResetPasswordEmail(
       email,
       otp,
-      "Reset Your Password for The One Healthcare"
+      "Reset Your Password for The One Healthcare",
     );
 
     return sendSuccess(res, 200, "OTP sent for password reset");
@@ -336,7 +350,7 @@ export const resendOtp = async (req, res) => {
     await sendResetPasswordEmail(
       email,
       otp,
-      "Reset Your Password for The One Healthcare"
+      "Reset Your Password for The One Healthcare",
     );
 
     return sendSuccess(res, 200, "OTP resent successfully");
@@ -354,18 +368,22 @@ export const resetPassword = async (req, res) => {
     if (!authUser) return sendError(res, 404, "User not found");
 
     if (!authUser.otpVerified) {
-      return sendError(res, 400, "OTP verification is required before resetting password");
+      return sendError(
+        res,
+        400,
+        "OTP verification is required before resetting password",
+      );
     }
 
     const salt = await bcrypt.genSalt(10);
     authUser.password = await bcrypt.hash(password, salt);
-    authUser.otpVerified = false; 
+    authUser.otpVerified = false;
     await authUser.save();
 
     await sendResetPasswordSuccessEmail(
       email,
       "Password Changed Successfully for The One Healthcare",
-      "Your password has been successfully changed. If this was not you, please contact support immediately."
+      "Your password has been successfully changed. If this was not you, please contact support immediately.",
     );
 
     return sendSuccess(res, 200, "Password reset successfully");

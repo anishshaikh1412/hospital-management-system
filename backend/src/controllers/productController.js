@@ -137,9 +137,9 @@ export const getAllProducts = async (req, res) => {
     }
     if (search) {
       query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { sku: { $regex: search, $options: 'i' } },
-        { genericName: { $regex: search, $options: 'i' } },
+        { name: { $regex: search, $options: "i" } },
+        { sku: { $regex: search, $options: "i" } },
+        { genericName: { $regex: search, $options: "i" } },
       ];
     }
 

@@ -36,7 +36,7 @@ const Sidebar = () => {
     await toast.promise(
       new Promise((resolve) => {
         setTimeout(() => {
-          handleLogout(); 
+          handleLogout();
           navigate('/auth/login');
           resolve('Logout successful');
         }, 2000);

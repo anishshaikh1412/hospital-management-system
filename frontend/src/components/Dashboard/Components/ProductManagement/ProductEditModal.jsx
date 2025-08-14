@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaBox, FaRuler,FaSync, FaTags} from 'react-icons/fa';
+import { FaBox, FaRuler, FaSync, FaTags } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../UI/Button';
