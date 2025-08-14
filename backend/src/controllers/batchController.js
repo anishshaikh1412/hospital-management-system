@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 
 import { Batch } from "../models/batchSchema.js";
 import { Product } from "../models/productSchema.js";
+import { Purchase } from "../models/purchaseSchema.js";
 
 const sendError = (res, status, message, error) => {
   res.status(status).json({
@@ -75,9 +76,21 @@ export const getBatch = async (req, res) => {
     if (!batch) {
       return sendError(res, 404, "Batch not found");
     }
+
+    const purchases = await Purchase.find({
+      "items.batchId": req.params.id,
+    })
+      .populate("items.productId", "name sku")
+      .populate("createdBy", "name email")
+      .populate("supplierId", "name")
+      .lean();
+
     res.status(200).json({
       success: true,
-      data: batch,
+      data: {
+        batch,
+        purchases,
+      },
     });
   } catch (error) {
     sendError(res, 500, "Failed to fetch batch", error);
@@ -123,8 +136,8 @@ export const getAllBatchesOfProduct = async (req, res) => {
 
 export const updateBatch = async (req, res) => {
   try {
-    if (req.body.productId || req.body.storeCode) {
-      return sendError(res, 400, "Cannot update productId or storeCode");
+    if (req.body.productId) {
+      return sendError(res, 400, "Cannot update productId");
     }
     const batch = await Batch.findByIdAndUpdate(req.params.id, req.body, {
       new: true,

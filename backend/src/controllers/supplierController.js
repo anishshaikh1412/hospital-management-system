@@ -1,11 +1,35 @@
 import { Purchase } from "../models/purchaseSchema.js";
 import Supplier from "../models/supplierSchema.js";
-import {
-  toBool,
-  buildSearchQuery,
+import {    
   paginateQuery,
 } from "../utils/pagination.js";
 import { sendError, sendSuccess } from "../utils/sendResponse.js";
+
+const toBool = (v) => {
+  if (typeof v === "boolean") return v;
+  if (typeof v === "string") return v.toLowerCase() === "true";
+  return undefined;
+};
+
+
+const buildSearchQuery = (search) => {
+  if (!search) return null;
+
+  return {
+    $or: [
+      { name: { $regex: search, $options: "i" } },
+      { gstin: { $regex: search, $options: "i" } },
+      { "contact.email": { $regex: search, $options: "i" } },
+      { "contact.phone": { $regex: search, $options: "i" } },
+      { "contact.address.street": { $regex: search, $options: "i" } },
+      { "contact.address.city": { $regex: search, $options: "i" } },
+      { "contact.address.state": { $regex: search, $options: "i" } },
+      { "contact.address.country": { $regex: search, $options: "i" } },
+      { "contact.address.postalCode": { $regex: search, $options: "i" } },
+    ],
+  };
+};
+
 
 export const createSupplier = async (req, res) => {
   try {

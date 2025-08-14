@@ -7,7 +7,7 @@ import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
 import { Button } from '../../../UI/Button';
 
-const AddInventory = ({ onItemAdded }) => {
+const AddProduct = ({ onItemAdded }) => {
   const [formData, setFormData] = useState({
     name: '',
     type: '',
@@ -368,4 +368,4 @@ const AddInventory = ({ onItemAdded }) => {
   );
 };
 
-export default AddInventory;
+export default AddProduct;

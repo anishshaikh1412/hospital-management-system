@@ -35,7 +35,7 @@ const TabHeader = ({ title, subtitle, icon: customIcon }) => {
       Laboratory: 'Test results and diagnostics',
       Settings: 'System configuration and preferences',
       'Doctor Profile': 'Manage doctor information and specialties',
-      'Profile Management': 'Manage and maintainyour profile information',
+      'Profile Management': 'Manage and maintain your profile information',
     };
 
     return subtitleMap[title] || '';

@@ -136,7 +136,11 @@ export const getAllProducts = async (req, res) => {
       query.isActive = isActive === "true" || isActive === true;
     }
     if (search) {
-      query.$text = { $search: search }; // Use MongoDB text search
+      query.$or = [
+        { name: { $regex: search, $options: 'i' } },
+        { sku: { $regex: search, $options: 'i' } },
+        { genericName: { $regex: search, $options: 'i' } },
+      ];
     }
 
     const projection = {

@@ -17,13 +17,13 @@ import {
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
-import Loading from '../../../../components/Loader/Loading';
-import { Button } from '../../../../components/UI/Button';
-import { BASE_URL } from '../../../../config';
+import Loading from '../../../../components/Loader/Loading.jsx';
+import { Button } from '../../../../components/UI/Button.jsx';
+import { BASE_URL } from '../../../../config.js';
 import { authContext } from '../../../../context/AuthContext.jsx';
 
 // eslint-disable-next-line sonarjs/cognitive-complexity
-const InventoryStats = () => {
+const ProductStats = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -148,7 +148,7 @@ const InventoryStats = () => {
                 <Button
                   title="Back to Inventory"
                   variant="ghost"
-                  onClick={() => navigate(`/${role}/dashboard/inventory`)}
+                  onClick={() => navigate(`/${role}/dashboard/products`)}
                   icon={<FaArrowLeft />}
                   iconSize={12}
                   className="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 shadow-sm"
@@ -156,7 +156,7 @@ const InventoryStats = () => {
                 <Button
                   title="Check Low Stock"
                   variant="danger"
-                  onClick={() => navigate(`/${role}/dashboard/inventory/low-stock`)}
+                  onClick={() => navigate(`/${role}/dashboard/products/low-stock`)}
                   icon={<FaBell />}
                   iconSize={12}
                 />
@@ -421,4 +421,4 @@ const InventoryStats = () => {
   );
 };
 
-export default InventoryStats;
+export default ProductStats;

@@ -8,7 +8,7 @@ import {
   FaCreditCard,
   FaExclamationTriangle,
   FaFlask,
-  // FaMoneyCheckAlt,
+  FaMoneyBillWaveAlt,
   FaPills,
   FaPrescriptionBottleAlt,
   FaSignOutAlt,
@@ -36,8 +36,8 @@ const Sidebar = () => {
     await toast.promise(
       new Promise((resolve) => {
         setTimeout(() => {
-          handleLogout(); // Perform logout
-          navigate('/auth/login'); // Redirect user
+          handleLogout(); 
+          navigate('/auth/login');
           resolve('Logout successful');
         }, 2000);
       }),
@@ -92,10 +92,10 @@ const Sidebar = () => {
     admin: [
       { path: '/admin/dashboard/home', icon: <FaChartPie />, label: 'Home' },
       { path: '/admin/dashboard/users', icon: <FaUserCircle />, label: 'User' },
-      { path: '/admin/dashboard/inventory', icon: <FaPills />, label: 'Inventory' },
+      { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Product' },
       { path: '/admin/dashboard/patients', icon: <FaUserFriends />, label: 'Patients' },
       { path: '/admin/dashboard/payments', icon: <FaCreditCard />, label: 'Payments' },
-      // { path: '/admin/dashboard/expenses', icon: <FaMoneyCheckAlt />, label: 'Expenses' },
+      { path: '/admin/dashboard/purchase', icon: <FaMoneyBillWaveAlt />, label: 'Purchase' },
       { path: '/admin/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
       { path: '/admin/dashboard/profile', icon: <FaUser />, label: 'Profile' },
       { path: '/admin/dashboard/settings', icon: <FaCog />, label: 'Settings' },
@@ -120,7 +120,7 @@ const Sidebar = () => {
         icon: <FaClipboardList />,
         label: 'Prescriptions',
       },
-      { path: '/pharmacist/dashboard/inventory', icon: <FaPills />, label: 'Inventory' },
+      { path: '/pharmacist/dashboard/products', icon: <FaPills />, label: 'Product' },
       { path: '/pharmacist/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
       { path: '/pharmacist/dashboard/profile', icon: <FaUser />, label: 'Profile' },
       { path: '/pharmacist/dashboard/settings', icon: <FaCog />, label: 'Settings' },
@@ -129,7 +129,7 @@ const Sidebar = () => {
       { path: '/lab-technician/dashboard/home', icon: <FaChartPie />, label: 'Dashboard' },
       { path: '/lab-technician/dashboard/patients', icon: <FaUserCircle />, label: 'Patients' },
       { path: '/lab-technician/dashboard/tests', icon: <FaFlask />, label: 'Test Results' },
-      { path: '/lab-technician/dashboard/inventory', icon: <FaPills />, label: 'Inventory' },
+      { path: '/lab-technician/dashboard/products', icon: <FaPills />, label: 'Product' },
       {
         path: '/lab-technician/dashboard/issues',
         icon: <FaExclamationTriangle />,

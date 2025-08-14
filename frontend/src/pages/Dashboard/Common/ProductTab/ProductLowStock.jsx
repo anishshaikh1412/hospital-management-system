@@ -20,7 +20,7 @@ import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
 
-const InventoryLowStock = () => {
+const ProductLowStock = () => {
   const [items, setItems] = useState([]);
   const [filteredItems, setFilteredItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -172,7 +172,7 @@ const InventoryLowStock = () => {
                 <Button
                   title="Back to Inventory"
                   variant="ghost"
-                  onClick={() => navigate(`/${role}/dashboard/inventory`)}
+                  onClick={() => navigate(`/${role}/dashboard/products`)}
                   icon={<FaArrowLeft />}
                   iconSize={12}
                   className="bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 shadow-sm self-start"
@@ -181,7 +181,7 @@ const InventoryLowStock = () => {
                 <Button
                   title="Check Inventory Analytics"
                   variant="primary"
-                  onClick={() => navigate(`/${role}/dashboard/inventory/stats`)}
+                  onClick={() => navigate(`/${role}/dashboard/products/stats`)}
                   icon={<FaChartBar />}
                   iconSize={18}
                 />
@@ -419,4 +419,4 @@ const InventoryLowStock = () => {
   );
 };
 
-export default InventoryLowStock;
+export default ProductLowStock;

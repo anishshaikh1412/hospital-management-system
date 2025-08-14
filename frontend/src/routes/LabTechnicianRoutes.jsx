@@ -1,11 +1,11 @@
 import { Route, Routes } from 'react-router-dom';
 
 import DashboardLayout from '../layout/DashboardLayout';
-import InventoryTab from '../pages/Dashboard/Common/InventoryTab';
-import InventoryItemDetails from '../pages/Dashboard/Common/InventoryTab/InventoryItemDetails';
 import IssueTab from '../pages/Dashboard/Common/IssueTab';
 import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
+import ProductTab from '../pages/Dashboard/Common/ProductTab';
+import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import LabTechnicianDashboard from '../pages/Dashboard/LabTechnician/LabTechnicianDashboard';
 import ProtectedRoute from './ProtectedRoute';
@@ -26,8 +26,8 @@ const AdminRoutes = () => {
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/:id" element={<PatientProfile />} />
         <Route path="dashboard/tests" element={<div>Manage Tests</div>} />
-        <Route path="dashboard/inventory" element={<InventoryTab />} />
-        <Route path="dashboard/inventory/:id" element={<InventoryItemDetails />} />
+        <Route path="dashboard/products" element={<ProductTab />} />
+        <Route path="dashboard/products/:id" element={<ProductDetails />} />
 
         {/* <Route path="dashboard/notifications" element={<div>Manage Notifications</div>} /> */}
         <Route path="dashboard/issues" element={<IssueTab />} />

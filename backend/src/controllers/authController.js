@@ -11,6 +11,7 @@ import {
   sendResetPasswordSuccessEmail,
   sendLoginOtpEmail,
 } from "../services/emailService.js";
+import { sendError, sendSuccess } from "../utils/sendResponse.js";
 import setAuthCookies from "../utils/setAuth.js";
 import {
   generateAccessToken,
@@ -18,11 +19,9 @@ import {
   verifyRefreshToken,
 } from "../utils/token.js";
 
-/**
- * Generate OTP and hash
- * @param {number} saltRounds - bcrypt salt rounds
- * @returns {Promise<{otp: string, hashedOtp: string, otpExpires: number}>}
- */
+
+const normalizeEmail = (email) => (email || "").trim().toLowerCase();
+
 const generateOtp = async (saltRounds = 10) => {
   const otp = crypto.randomInt(100000, 999999).toString();
   const salt = await bcrypt.genSalt(saltRounds);
@@ -32,37 +31,38 @@ const generateOtp = async (saltRounds = 10) => {
 };
 
 export const register = async (req, res) => {
-  const {
-    email,
-    password,
-    name,
-    role,
-    phoneNumber,
-    gender,
-    specialization,
-    department,
-  } = req.body;
   try {
-    const existingAuth = await Auth.findOne({ email }).lean();
+    const {
+      email,
+      password,
+      name,
+      role,
+      phoneNumber,
+      gender,
+      specialization,
+      department,
+    } = req.body;
+
+    const emailNorm = normalizeEmail(email);
+
+    const existingAuth = await Auth.findOne({ email: emailNorm }).lean();
     if (existingAuth) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Email address already exists" });
+      return sendError(res, 409, "Email address already exists");
     }
 
-    const existingUser = await User.findOne({ phoneNumber }).lean();
-    if (existingUser) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Mobile number already exists" });
+    if (phoneNumber) {
+      const existingUser = await User.findOne({ phoneNumber }).lean();
+      if (existingUser) {
+        return sendError(res, 409, "Mobile number already exists");
+      }
     }
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
     const { otp, hashedOtp, otpExpires } = await generateOtp();
 
-    const newAuth = new Auth({
-      email,
+    const savedAuth = await Auth.create({
+      email: emailNorm,
       password: hashedPassword,
       otp: hashedOtp,
       otpExpires,
@@ -70,11 +70,9 @@ export const register = async (req, res) => {
       isVerified: false,
     });
 
-    const savedAuth = await newAuth.save();
-
-    const newUser = new User({
+    await User.create({
       authId: savedAuth._id,
-      email,
+      email: emailNorm,
       phoneNumber,
       name,
       role,
@@ -83,42 +81,28 @@ export const register = async (req, res) => {
       department,
     });
 
-    await newUser.save();
+    await sendOtpEmail(emailNorm, "Confirm Your Registration", otp);
 
-    await sendOtpEmail(email, "Confirm Your Registration", otp);
-
-    res
-      .status(200)
-      .json({ success: true, message: "User registered successfully" });
+    return sendSuccess(res, 201, "User registered successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to register user", error);
   }
 };
 
 export const confirmRegistration = async (req, res) => {
-  const { email, otp } = req.body;
   try {
-    const authUser = await Auth.findOne({ email });
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    const email = normalizeEmail(req.body.email);
+    const { otp } = req.body;
 
-    if (authUser.otpExpires < Date.now()) {
-      return res
-        .status(400)
-        .json({ success: false, message: "OTP has expired" });
+    const authUser = await Auth.findOne({ email });
+    if (!authUser) return sendError(res, 404, "User not found");
+
+    if (!authUser.otp || !authUser.otpExpires || authUser.otpExpires < Date.now()) {
+      return sendError(res, 400, "OTP has expired");
     }
 
     const isOtpValid = await bcrypt.compare(otp, authUser.otp);
-    if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: "Invalid OTP" });
-    }
+    if (!isOtpValid) return sendError(res, 400, "Invalid OTP");
 
     authUser.otp = undefined;
     authUser.otpExpires = undefined;
@@ -129,130 +113,77 @@ export const confirmRegistration = async (req, res) => {
     await sendRegistrationSuccessEmail(
       email,
       "Registration Successful for The One Healthcare",
-      "Your registration has been successfully verified. Welcome to The One Healthcare!",
+      "Your registration has been successfully verified. Welcome to The One Healthcare!"
     );
 
-    res
-      .status(200)
-      .json({ success: true, message: "Registration confirmed successfully" });
+    return sendSuccess(res, 200, "Registration confirmed successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to confirm registration", error);
   }
 };
 
 export const login = async (req, res) => {
-  const { email, password } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+    const { password } = req.body;
+
     const authUser = await Auth.findOne({ email }).select("+password").lean();
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!authUser) return sendError(res, 404, "User not found");
 
     if (!authUser.isVerified) {
-      return res.status(403).json({
-        success: false,
-        message: "User not verified, contact support",
-      });
+      return sendError(res, 403, "User not verified, contact support");
     }
 
     const isPasswordMatch = await bcrypt.compare(password, authUser.password);
-    if (!isPasswordMatch) {
-      return res
-        .status(400)
-        .json({ success: false, message: "Invalid credentials" });
-    }
+    if (!isPasswordMatch) return sendError(res, 400, "Invalid credentials");
 
     const user = await User.findOne({ authId: authUser._id }).lean();
-    if (!user) {
-      return res.status(400).json({
-        success: false,
-        message: "User profile missing, contact support",
-      });
-    }
+    if (!user) return sendError(res, 500, "User profile missing, contact support");
 
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
-
     setAuthCookies(res, accessToken, refreshToken);
 
-    res.status(200).json({
-      success: true,
-      message: `${user.role} login successful`,
-      role: user.role,
-    });
+    return sendSuccess(res, 200, `${user.role} login successful`, { role: user.role });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to login", error);
   }
 };
 
 export const refreshAccessToken = async (req, res) => {
-  const { refreshToken } = req.cookies;
   try {
+    const { refreshToken } = req.cookies || {};
+    if (!refreshToken) return sendError(res, 401, "Refresh token missing");
+
     const decoded = verifyRefreshToken(refreshToken);
-    if (!decoded) {
-      return res.status(403).json({
-        success: false,
-        message: "Invalid refresh token. Please login again.",
-      });
-    }
+    if (!decoded) return sendError(res, 403, "Invalid refresh token. Please login again.");
 
     const user = await User.findById(decoded.id).lean();
-    if (!user) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!user) return sendError(res, 404, "User not found");
 
     const auth = await Auth.findById(user.authId).lean();
-    if (!auth) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Auth record not found" });
-    }
+    if (!auth) return sendError(res, 404, "Auth record not found");
 
     const newAccessToken = generateAccessToken(user);
-
     setAuthCookies(res, newAccessToken, refreshToken);
 
-    res.status(200).json({
-      success: true,
-      message: `${user.role} token refreshed`,
-    });
+    return sendSuccess(res, 200, `${user.role} token refreshed`);
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to refresh token", error);
   }
 };
 
 export const requestLoginOtp = async (req, res) => {
-  const { email } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+
     const user = await Auth.findOne({ email });
     if (!user || !user.isVerified) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found or not verified" });
+      return sendError(res, 404, "User not found or not verified");
     }
 
     if (user.otpExpires && user.otpExpires > Date.now()) {
-      return res.status(400).json({
-        success: false,
-        message:
-          "OTP already sent. Please wait 10 minutes before requesting a new one.",
-      });
+      return sendError(res, 429, "OTP already sent. Please wait before requesting a new one.");
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -261,25 +192,19 @@ export const requestLoginOtp = async (req, res) => {
     await user.save();
 
     await sendLoginOtpEmail(email, otp);
-
-    res.status(200).json({ success: true, message: "OTP sent successfully" });
+    return sendSuccess(res, 200, "OTP sent successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to send login OTP", error);
   }
 };
 
 export const resendLoginOtp = async (req, res) => {
-  const { email } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+
     const user = await Auth.findOne({ email });
     if (!user || !user.isVerified) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found or not verified" });
+      return sendError(res, 404, "User not found or not verified");
     }
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
@@ -288,67 +213,42 @@ export const resendLoginOtp = async (req, res) => {
     await user.save();
 
     await sendLoginOtpEmail(email, otp);
-
-    res.status(200).json({ success: true, message: "OTP resent successfully" });
+    return sendSuccess(res, 200, "OTP resent successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to resend login OTP", error);
   }
 };
 
 export const verifyLoginOtp = async (req, res) => {
-  const { email, otp } = req.body;
   try {
-    const user = await Auth.findOne({ email });
-    if (!user) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
+    const email = normalizeEmail(req.body.email);
+    const { otp } = req.body;
+
+    const auth = await Auth.findOne({ email });
+    if (!auth) return sendError(res, 404, "User not found");
+
+    if (!auth.otpExpires || auth.otpExpires < Date.now()) {
+      return sendError(res, 400, "OTP has expired. Please request a new one.");
     }
 
-    if (!user.otpExpires || user.otpExpires < Date.now()) {
-      return res.status(400).json({
-        success: false,
-        message: "OTP has expired. Please request a new one.",
-      });
-    }
+    const isOtpValid = await bcrypt.compare(otp, auth.otp);
+    if (!isOtpValid) return sendError(res, 400, "Invalid OTP");
 
-    const isOtpValid = await bcrypt.compare(otp, user.otp);
-    if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: "Invalid OTP" });
-    }
+    auth.otp = undefined;
+    auth.otpExpires = undefined;
+    auth.otpVerified = true;
+    await auth.save();
 
-    user.otp = undefined;
-    user.otpExpires = undefined;
-    user.otpVerified = true;
-    await user.save();
-
-    const userProfile = await User.findOne({ authId: user._id }).lean();
-    if (!userProfile) {
-      return res.status(400).json({
-        success: false,
-        message: "User profile missing, contact support",
-      });
-    }
+    const userProfile = await User.findOne({ authId: auth._id }).lean();
+    if (!userProfile) return sendError(res, 500, "User profile missing, contact support");
 
     const accessToken = generateAccessToken(userProfile);
     const refreshToken = generateRefreshToken(userProfile);
-
     setAuthCookies(res, accessToken, refreshToken);
 
-    res.status(200).json({
-      success: true,
-      message: `${userProfile.role} login successful`,
-    });
+    return sendSuccess(res, 200, `${userProfile.role} login successful`, { role: userProfile.role });
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to verify login OTP", error);
   }
 };
 
@@ -359,104 +259,74 @@ export const logout = (req, res) => {
       secure: process.env.NODE_ENV === "production",
       sameSite: "Strict",
     });
-
     res.clearCookie("accessToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "Strict",
     });
-
-    res.status(200).json({ success: true, message: "Logged out successfully" });
+    return sendSuccess(res, 200, "Logged out successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to logout", error);
   }
 };
 
 export const forgotPassword = async (req, res) => {
-  const { email } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+
     const authUser = await Auth.findOne({ email });
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!authUser) return sendError(res, 404, "User not found");
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
+    // Extend reset OTP to 15 minutes (10 + 5)
     authUser.otp = hashedOtp;
-    authUser.otpExpires = otpExpires + 5 * 60 * 1000; // 15 minutes for password reset
+    authUser.otpExpires = otpExpires + 5 * 60 * 1000;
     await authUser.save();
 
     await sendResetPasswordEmail(
       email,
       otp,
-      "Reset Your Password for The One Healthcare",
+      "Reset Your Password for The One Healthcare"
     );
 
-    res
-      .status(200)
-      .json({ success: true, message: "OTP sent for password reset" });
+    return sendSuccess(res, 200, "OTP sent for password reset");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to start password reset", error);
   }
 };
 
 export const verifyOtp = async (req, res) => {
-  const { email, otp } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+    const { otp } = req.body;
+
     const authUser = await Auth.findOne({ email });
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!authUser) return sendError(res, 404, "User not found");
 
     if (!authUser.otpExpires || authUser.otpExpires < Date.now()) {
-      return res.status(400).json({
-        success: false,
-        message: "OTP has expired. Please request a new one.",
-      });
+      return sendError(res, 400, "OTP has expired. Please request a new one.");
     }
 
     const isOtpValid = await bcrypt.compare(otp, authUser.otp);
-    if (!isOtpValid) {
-      return res.status(400).json({ success: false, message: "Invalid OTP" });
-    }
+    if (!isOtpValid) return sendError(res, 400, "Invalid OTP");
 
     authUser.otp = undefined;
     authUser.otpExpires = undefined;
     authUser.otpVerified = true;
     await authUser.save();
 
-    res
-      .status(200)
-      .json({ success: true, message: "OTP verified successfully" });
+    return sendSuccess(res, 200, "OTP verified successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to verify OTP", error);
   }
 };
 
 export const resendOtp = async (req, res) => {
-  const { email } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+
     const authUser = await Auth.findOne({ email });
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!authUser) return sendError(res, 404, "User not found");
 
     const { otp, hashedOtp, otpExpires } = await generateOtp();
     authUser.otp = hashedOtp;
@@ -466,55 +336,40 @@ export const resendOtp = async (req, res) => {
     await sendResetPasswordEmail(
       email,
       otp,
-      "Reset Your Password for The One Healthcare",
+      "Reset Your Password for The One Healthcare"
     );
 
-    res.status(200).json({ success: true, message: "OTP resent successfully" });
+    return sendSuccess(res, 200, "OTP resent successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to resend OTP", error);
   }
 };
 
 export const resetPassword = async (req, res) => {
-  const { email, password } = req.body;
   try {
+    const email = normalizeEmail(req.body.email);
+    const { password } = req.body;
+
     const authUser = await Auth.findOne({ email });
-    if (!authUser) {
-      return res
-        .status(404)
-        .json({ success: false, message: "User not found" });
-    }
+    if (!authUser) return sendError(res, 404, "User not found");
 
     if (!authUser.otpVerified) {
-      return res.status(400).json({
-        success: false,
-        message: "OTP verification is required before resetting password",
-      });
+      return sendError(res, 400, "OTP verification is required before resetting password");
     }
 
     const salt = await bcrypt.genSalt(10);
     authUser.password = await bcrypt.hash(password, salt);
-    authUser.otpVerified = false;
+    authUser.otpVerified = false; 
     await authUser.save();
 
     await sendResetPasswordSuccessEmail(
       email,
       "Password Changed Successfully for The One Healthcare",
-      "Your password has been successfully changed. If this was not you, please contact support immediately.",
+      "Your password has been successfully changed. If this was not you, please contact support immediately."
     );
 
-    res
-      .status(200)
-      .json({ success: true, message: "Password reset successfully" });
+    return sendSuccess(res, 200, "Password reset successfully");
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-      error: error.message,
-    });
+    return sendError(res, 500, "Failed to reset password", error);
   }
 };

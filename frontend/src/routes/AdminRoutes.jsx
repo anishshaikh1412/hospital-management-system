@@ -5,10 +5,10 @@ import AdminDashboard from '../pages/Dashboard/Admin/AdminDashboard';
 import Settings from '../pages/Dashboard/Admin/Settings';
 import UserManagement from '../pages/Dashboard/Admin/UserManagement';
 import UserProfile from '../pages/Dashboard/Admin/UserManagement/Components/UserProfile';
-import InventoryTab from '../pages/Dashboard/Common/InventoryTab';
-import InventoryItemDetails from '../pages/Dashboard/Common/InventoryTab/InventoryItemDetails';
-import InventoryLowStock from '../pages/Dashboard/Common/InventoryTab/InventoryLowStock';
-import InventoryStats from '../pages/Dashboard/Common/InventoryTab/InventoryStats';
+import InventoryTab from '../pages/Dashboard/Common/ProductTab';
+import InventoryLowStock from '../pages/Dashboard/Common/ProductTab/ProductLowStock';
+import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductStats';
+import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import IssueTab from '../pages/Dashboard/Common/IssueTab';
 import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
@@ -36,10 +36,10 @@ const AdminRoutes = () => {
         <Route path="dashboard/payments" element={<PaymentTab />} />
         <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
         <Route path="dashboard/payments/stats" element={<PaymentStats />} />
-        <Route path="dashboard/inventory" element={<InventoryTab />} />
-        <Route path="dashboard/inventory/:id" element={<InventoryItemDetails />} />
-        <Route path="dashboard/inventory/stats" element={<InventoryStats />} />
-        <Route path="dashboard/inventory/low-stock" element={<InventoryLowStock />} />
+        <Route path="dashboard/products" element={<InventoryTab />} />
+        <Route path="dashboard/products/:id" element={<ProductDetails />} />
+        <Route path="dashboard/products/stats" element={<InventoryStats />} />
+        <Route path="dashboard/products/low-stock" element={<InventoryLowStock />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/:id" element={<PatientProfile />} />
         <Route path="dashboard/expenses" element={<div>Manage Expenses</div>} />
