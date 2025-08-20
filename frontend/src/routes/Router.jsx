@@ -34,7 +34,6 @@ const Router = () => {
 
       {/* Auth Routes */}
       <Route path="/auth/*" element={<Login />} />
-      <Route path="/login" element={<Login />} />
       <Route path="/auth/login" element={<Login />} />
       <Route path="/auth/register" element={<SignUp />} />
       <Route path="/auth/confirm-registration" element={<ConfirmRegistration />} />

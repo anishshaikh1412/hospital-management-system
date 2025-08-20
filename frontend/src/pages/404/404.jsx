@@ -49,7 +49,7 @@ const NotFound = () => {
           {/* Action Buttons with Hover Effects */}
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link
-              to="/"
+              to="/auth/login"
               className="group relative px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-all duration-300 ease-in-out overflow-hidden"
             >
               <span className="absolute right-full top-0 h-full w-12 -mr-3 transition-all duration-800 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:translate-x-96"></span>

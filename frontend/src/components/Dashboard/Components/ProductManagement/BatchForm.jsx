@@ -1,6 +1,6 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable react/prop-types */
-import { useRef,useState } from 'react';
+import { useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaCheck } from 'react-icons/fa';
 
@@ -23,7 +23,6 @@ const BatchForm = ({ formData, onNext, submitForm }) => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const formRef = useRef(null);
-
 
   const validateForm = () => {
     const newErrors = {};

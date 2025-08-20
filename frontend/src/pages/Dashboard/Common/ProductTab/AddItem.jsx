@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { FaArrowLeft, FaArrowRight, FaCheck, FaTimes, FaPlus } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaCheck, FaPlus, FaTimes } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 import BatchForm from '../../../../components/Dashboard/Components/ProductManagement/BatchForm';
 import ProductForm from '../../../../components/Dashboard/Components/ProductManagement/ProductForm';
@@ -36,19 +36,19 @@ const AddItem = () => {
 
   const handleComplete = () => {
     toast.success('Item added successfully');
-    navigate('/inventory');
+    navigate(-1);
   };
 
   const handleCancel = () => {
-    toast.info('Item addition cancelled');
-    navigate('/inventory');
+    toast.error('Item addition cancelled');
+    navigate(-1);
   };
 
   const CurrentStepComponent = steps[step - 1].component;
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 sm:p-6">
-      <div className="bg-white rounded-2xl shadow-xl max-w-6xl w-full">
+    <div className="min-h-screen bg-white flex items-center justify-center p-2 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-xl max-w-7xl w-full">
         {/* Page Header */}
         <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-t-2xl">
           <div className="flex justify-between items-center">

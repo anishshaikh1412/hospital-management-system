@@ -92,9 +92,9 @@ const Sidebar = () => {
     admin: [
       { path: '/admin/dashboard/home', icon: <FaChartPie />, label: 'Home' },
       { path: '/admin/dashboard/users', icon: <FaUserCircle />, label: 'User' },
-      { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Product' },
       { path: '/admin/dashboard/patients', icon: <FaUserFriends />, label: 'Patients' },
       { path: '/admin/dashboard/payments', icon: <FaCreditCard />, label: 'Payments' },
+      { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Product' },
       { path: '/admin/dashboard/purchase', icon: <FaMoneyBillWaveAlt />, label: 'Purchase' },
       { path: '/admin/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
       { path: '/admin/dashboard/profile', icon: <FaUser />, label: 'Profile' },

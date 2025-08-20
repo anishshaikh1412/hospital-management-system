@@ -2,7 +2,7 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaSearch, FaPlus, } from 'react-icons/fa';
+import { FaSearch, FaPlus } from 'react-icons/fa';
 import { debounce } from 'lodash';
 
 import { BASE_URL } from '../../../../config';
