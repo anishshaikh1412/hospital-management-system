@@ -90,7 +90,7 @@ const ProductDetails = ({ onItemUpdated }) => {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-6xl mx-auto p-0">
+      <div className="max-w-7xl mx-auto p-0">
         <div className="bg-gray-50 rounded-2xl shadow-sm border border-gray-200 mb-6">
           <div className="p-6 border-b border-gray-100">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

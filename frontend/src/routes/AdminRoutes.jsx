@@ -12,6 +12,7 @@ import PaymentTab from '../pages/Dashboard/Common/PaymentTab';
 import PaymentPatientProfile from '../pages/Dashboard/Common/PaymentTab/PaymentPatientProfile';
 import PaymentStats from '../pages/Dashboard/Common/PaymentTab/PaymentStats';
 import InventoryTab from '../pages/Dashboard/Common/ProductTab';
+import AddItem from '../pages/Dashboard/Common/ProductTab/AddItem';
 import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboard';
 import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
@@ -38,6 +39,7 @@ const AdminRoutes = () => {
         <Route path="dashboard/products" element={<InventoryTab />} />
         <Route path="dashboard/products/:id" element={<ProductDetails />} />
         <Route path="dashboard/products/stats" element={<InventoryStats />} />
+        <Route path="dashboard/products/add" element={<AddItem />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/:id" element={<PatientProfile />} />
         <Route path="dashboard/expenses" element={<div>Manage Expenses</div>} />

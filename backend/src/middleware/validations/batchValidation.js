@@ -12,13 +12,7 @@ export const batchSchema = z
     purchaseRate: z.number().min(0, "Purchase rate must be non-negative"),
     qty: z.number().min(0, "Quantity must be non-negative").default(0),
   })
-  .refine(
-    (data) =>
-      !data.expiryDate ||
-      !data.mfgDate ||
-      new Date(data.expiryDate) > new Date(data.mfgDate),
-    { message: "Expiry date must be after manufacturing date" },
-  );
+  
 
 export const batchIdParamSchema = z.object({
   id: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid batch ID"),
