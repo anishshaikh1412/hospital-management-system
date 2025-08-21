@@ -7,7 +7,7 @@ import { Button } from '../../../../components/UI/Button';
 
 const PaymentStats = () => {
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-6 p-6">
+    <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-2 p-4">
       <TabHeader
         title="Payment Statistics"
         subtitle="Analyze payment trends and summaries."
@@ -15,7 +15,7 @@ const PaymentStats = () => {
       />
 
       <div className="space-y-4">
-        <div className="flex justify-end items-center">
+        <div className="flex justify-start items-center">
           <Button
             variant="outline"
             title="Back to Payments"

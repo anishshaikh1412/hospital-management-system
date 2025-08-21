@@ -1,14 +1,14 @@
 /* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable sonarjs/cognitive-complexity */
 /* eslint-disable react/prop-types */
-import { useState, useEffect } from 'react';
-import { toast } from 'react-hot-toast';
-import { FaSearch, FaPlus } from 'react-icons/fa';
 import { debounce } from 'lodash';
+import { useEffect,useState } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaPlus,FaSearch } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
-import { Button } from '../../../UI/Button';
 import Loading from '../../../Loader/Loading';
+import { Button } from '../../../UI/Button';
 
 const ProductForm = ({ formData, onNext, submitForm }) => {
   const UOM = ['tablet', 'capsule', 'ml', 'g', 'box', 'piece', 'unit', 'bottle'];
@@ -55,7 +55,7 @@ const ProductForm = ({ formData, onNext, submitForm }) => {
   const fetchProducts = debounce(async (search) => {
     setLoading(true);
     try {
-      const query = new URLSearchParams({ search, limit: '10' }).toString();
+      const query = new URLSearchParams({ search, limit: '20' }).toString();
       const response = await fetch(`${BASE_URL}/products?${query}`, {
         credentials: 'include',
       });
@@ -117,9 +117,24 @@ const ProductForm = ({ formData, onNext, submitForm }) => {
     }
   };
 
-  const handleSelectProduct = (product) => {
-    console.log('Selected Product:', product); // Debug selection
-    onNext({ productId: product._id, productDetails: product });
+  const handleSelectProduct = async (product) => {
+    setLoading(true);
+    try {
+      const response = await fetch(`${BASE_URL}/products/${product.id}`, {
+        credentials: 'include',
+      });
+      const { success, data } = await response.json();
+      if (success) {
+        onNext({ productId: data._id, productDetails: data });
+      } else {
+        throw new Error('Failed to fetch full product details');
+      }
+    } catch (error) {
+      toast.error(error.message || 'Error fetching product details');
+      console.error('Fetch Product Details Error:', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (key, value) => {
@@ -396,6 +411,7 @@ const ProductForm = ({ formData, onNext, submitForm }) => {
           </div>
         </form>
       )}
+      {loading && <Loading />} {/* Global loading for fetch */}
     </div>
   );
 };

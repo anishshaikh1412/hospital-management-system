@@ -95,7 +95,7 @@ const UserTable = ({ onUserAdded }) => {
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
         <Link
-          to={`/${role}/dashboard/user/${user._id}`}
+          to={`/${role}/dashboard/users/${user._id}`}
           className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline"
           aria-label={`View details for ${user.name || 'user'}`}
         >

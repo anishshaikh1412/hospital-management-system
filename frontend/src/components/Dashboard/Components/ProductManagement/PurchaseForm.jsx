@@ -1,19 +1,24 @@
-/* eslint-disable sonarjs/no-duplicate-string */
 /* eslint-disable react/prop-types */
-import { useState, useEffect } from 'react';
-import { toast } from 'react-hot-toast';
-import { FaSearch, FaPlus } from 'react-icons/fa';
 import { debounce } from 'lodash';
+import { useEffect,useState, } from 'react';
+import { toast } from 'react-hot-toast';
+import { FaPlus,FaSearch } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
-import { Button } from '../../../UI/Button';
 import Loading from '../../../Loader/Loading';
+import { Button } from '../../../UI/Button';
+
+const inputClasses =
+  'w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm transition-all duration-200';
+const errorInputClasses = 'border-red-500';
+const defaultInputClasses = 'border-gray-300';
 
 const PurchaseForm = ({ formData, onComplete }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [selectedSupplier, setSelectedSupplier] = useState(null);
   const [purchaseData, setPurchaseData] = useState({
     invoiceNo: '',
     invoiceDate: new Date().toISOString().split('T')[0],
@@ -95,11 +100,7 @@ const PurchaseForm = ({ formData, onComplete }) => {
   }, 300);
 
   useEffect(() => {
-    if (searchTerm) {
-      fetchSuppliers(searchTerm);
-    } else {
-      setSuppliers([]);
-    }
+    fetchSuppliers(searchTerm);
   }, [searchTerm]);
 
   const handleCreateSupplier = async (e) => {
@@ -141,21 +142,58 @@ const PurchaseForm = ({ formData, onComplete }) => {
 
     setLoading(true);
     try {
+      // **FIX:** Convert date to full ISO string for backend compatibility
+      const payload = {
+        ...purchaseData,
+        invoiceDate: new Date(purchaseData.invoiceDate).toISOString(),
+      };
+
       const response = await fetch(`${BASE_URL}/purchases/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify(purchaseData),
+        body: JSON.stringify(payload),
       });
-      const { success, message } = await response.json();
-      if (!success) throw new Error(message || 'Failed to create purchase order');
-      onComplete();
+
+      const responseData = await response.json();
+
+      if (!responseData.success) {
+        // **IMPROVEMENT:** Handle backend validation errors
+        if (responseData.errors) {
+          const backendErrors = responseData.errors.reduce(
+            (acc, err) => ({ ...acc, [err.path]: err.message }),
+            {}
+          );
+          setErrors(backendErrors);
+          toast.error(responseData.message || 'Please check the form fields.');
+        } else {
+          throw new Error(responseData.message || 'Failed to create purchase order');
+        }
+      } else {
+        onComplete();
+      }
     } catch (error) {
       toast.error(error.message || 'Error creating purchase order');
       console.error('Create Purchase Error:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSelectSupplier = (supplier) => {
+    setPurchaseData((prev) => ({ ...prev, supplierId: supplier._id }));
+    setSelectedSupplier(supplier);
+    toast.success(`Selected supplier: ${supplier.name}`);
+
+    // **FIX:** Clear search term and results to close the dropdown
+    setSearchTerm('');
+    setSuppliers([]);
+  };
+
+  const handleClearSupplier = () => {
+    setSelectedSupplier(null);
+    setPurchaseData((prev) => ({ ...prev, supplierId: null }));
+    setSearchTerm('');
   };
 
   const handlePurchaseChange = (key, value) => {
@@ -337,7 +375,7 @@ const PurchaseForm = ({ formData, onComplete }) => {
         <form id="step-3-form" onSubmit={handleCreatePurchase} className="space-y-6 mt-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">
+              <label className="text-sm font-medium text-gray-700 block mb-2">
                 Invoice Number <span className="text-red-500">*</span>
               </label>
               <input
@@ -345,24 +383,20 @@ const PurchaseForm = ({ formData, onComplete }) => {
                 value={purchaseData.invoiceNo}
                 onChange={(e) => handlePurchaseChange('invoiceNo', e.target.value)}
                 placeholder="Enter invoice number"
-                className={`w-full px-4 py-3 border ${
-                  errors.invoiceNo ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
+                className={`${inputClasses} ${errors.invoiceNo ? errorInputClasses : defaultInputClasses}`}
                 required
               />
               {errors.invoiceNo && <p className="text-red-500 text-xs mt-1">{errors.invoiceNo}</p>}
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">
+              <label className="text-sm font-medium text-gray-700 block mb-2">
                 Invoice Date <span className="text-red-500">*</span>
               </label>
               <input
                 type="date"
                 value={purchaseData.invoiceDate}
                 onChange={(e) => handlePurchaseChange('invoiceDate', e.target.value)}
-                className={`w-full px-4 py-3 border ${
-                  errors.invoiceDate ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
+                className={`${inputClasses} ${errors.invoiceDate ? errorInputClasses : defaultInputClasses}`}
                 required
               />
               {errors.invoiceDate && (
@@ -370,15 +404,13 @@ const PurchaseForm = ({ formData, onComplete }) => {
               )}
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Discount</label>
+              <label className="text-sm font-medium text-gray-700 block mb-2">Discount (₹)</label>
               <input
                 type="number"
                 value={purchaseData.discount}
                 onChange={(e) => handlePurchaseChange('discount', Number(e.target.value))}
-                placeholder="Enter discount"
-                className={`w-full px-4 py-3 border ${
-                  errors.discount ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
+                placeholder="Enter discount amount"
+                className={`${inputClasses} ${errors.discount ? errorInputClasses : defaultInputClasses}`}
                 min="0"
                 step="0.01"
               />

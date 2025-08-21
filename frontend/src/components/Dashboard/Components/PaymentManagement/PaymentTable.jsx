@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaCalendarAlt, FaEye, FaMoneyBillWave } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '../../../../components/UI/Button';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
+import { authContext } from '../../../../context/AuthContext';
 import { formatDate, formatIndianRupee, getBadge } from '../../../UI/TableUtils';
 const PaymentTable = ({ onPaymentSelect }) => {
   const [payments, setPayments] = useState([]);
@@ -27,6 +28,7 @@ const PaymentTable = ({ onPaymentSelect }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
+  const { role } = useContext(authContext);
 
   useEffect(() => {
     fetchPayments();
@@ -99,7 +101,7 @@ const PaymentTable = ({ onPaymentSelect }) => {
           </div>
           <div>
             <div className="text-sm font-medium text-blue-600 hover:text-blue-800 hover:underline">
-              <Link to={`/admin/dashboard/patient/${payment.patientId?._id}`}>
+              <Link to={`/${role}/dashboard/patients/${payment.patientId?._id}`}>
                 {payment.patientId?.name || 'N/A'}
               </Link>
             </div>

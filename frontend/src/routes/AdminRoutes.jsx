@@ -32,7 +32,7 @@ const AdminRoutes = () => {
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="dashboard/home" element={<AdminDashboard />} />
         <Route path="dashboard/users" element={<UserManagement />} />
-        <Route path="dashboard/user/:id" element={<UserProfile />} />
+        <Route path="dashboard/users/:id" element={<UserProfile />} />
         <Route path="dashboard/payments" element={<PaymentTab />} />
         <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
         <Route path="dashboard/payments/stats" element={<PaymentStats />} />

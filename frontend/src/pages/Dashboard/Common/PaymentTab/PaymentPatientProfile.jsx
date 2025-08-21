@@ -51,6 +51,10 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
       const responseData = await res.json();
       if (!res.ok) throw new Error(responseData.message || 'Failed to fetch payment details');
       setPaymentData(responseData.data);
+      // console.log('Payment Data:', responseData.data);
+      // console.log('Doctor Info:', responseData.data.doctorInfo);
+      console.log('Visit Info:', responseData.data.visitInfo.doctors);
+
     } catch (err) {
       toast.error(err.message || 'Failed to load payment details');
     } finally {
@@ -63,7 +67,7 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
   };
 
   const handleDoctorProfileClick = (doctorId) => {
-    navigate(`/${role}/dashboard/user/${doctorId}`);
+    navigate(`/${role}/dashboard/users/${doctorId}`);
   };
 
   if (!paymentId) return null;
@@ -191,25 +195,25 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
                     </div>
                     <div>
                       <h4 className="text-sm font-semibold text-gray-700 mb-2">Doctor Details</h4>
-                      {paymentData.doctorInfo.length > 0 ? (
-                        paymentData.doctorInfo.map((doctor) => (
-                          <div key={doctor._id} className="space-y-3">
+                      {paymentData.visitInfo.doctors.length > 0 ? (
+                        paymentData.visitInfo.doctors.map(({ doctorId, doctorName }) => (
+                          <div key={doctorId} className="space-y-3">
                             <DetailRow
                               icon={<FaUserMd className="w-5 h-5 text-teal-500" />}
                               label="Doctor Name"
-                              value={doctor.name}
+                              value={doctorName}
                               linkIcon={
                                 <FaLink
                                   className="w-6 h-6 text-blue-500 hover:text-blue-700 cursor-pointer"
-                                  onClick={() => handleDoctorProfileClick(doctor._id)}
-                                  aria-label={`View doctor profile for ${doctor.name}`}
+                                  onClick={() => handleDoctorProfileClick(doctorId)}
+                                  aria-label={`View doctor profile for ${doctorName}`}
                                 />
                               }
                             />
                             <DetailRow
                               icon={<FaHashtag className="w-5 h-5 text-teal-500" />}
                               label="Doctor ID"
-                              value={doctor._id}
+                              value={doctorId}
                             />
                           </div>
                         ))

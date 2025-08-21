@@ -1,7 +1,16 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaArrowLeft, FaArrowRight, FaCheck, FaPlus, FaTimes } from 'react-icons/fa';
+import {
+  FaArrowLeft,
+  FaArrowRight,
+  FaBoxes,
+  FaBoxOpen,
+  FaCheck,
+  FaPlus,
+  FaShoppingCart,
+  FaTimes,
+} from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 import BatchForm from '../../../../components/Dashboard/Components/ProductManagement/BatchForm';
@@ -9,20 +18,35 @@ import ProductForm from '../../../../components/Dashboard/Components/ProductMana
 import PurchaseForm from '../../../../components/Dashboard/Components/ProductManagement/PurchaseForm';
 import { Button } from '../../../../components/UI/Button';
 
+// A helper component for the summary cards
+const SummaryCard = ({ title, data }) => (
+  <div className="bg-white/50 border border-blue-100 rounded-xl p-4 animate-fade-in-up">
+    <h4 className="font-semibold text-blue-900 mb-3 border-b border-blue-200 pb-2">{title}</h4>
+    <div className="space-y-1.5 text-sm text-slate-600">
+      {Object.entries(data).map(([key, value]) => (
+        <p key={key} className="flex justify-between">
+          <span className="font-medium text-slate-500 capitalize">{key.replace(/_/g, ' ')}:</span>
+          <span>{value}</span>
+        </p>
+      ))}
+    </div>
+  </div>
+);
+
 const AddItem = () => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     productId: null,
     batchId: null,
-    productDetails: null,
-    batchDetails: null,
+    productDetails: null, 
+    batchDetails: null, 
   });
   const navigate = useNavigate();
 
   const steps = [
-    { title: 'Select Product', component: ProductForm },
-    { title: 'Add Batch', component: BatchForm },
-    { title: 'Create Purchase', component: PurchaseForm },
+    { title: 'Select Product', component: ProductForm, icon: FaBoxOpen },
+    { title: 'Add Batch Details', component: BatchForm, icon: FaBoxes },
+    { title: 'Create Purchase Record', component: PurchaseForm, icon: FaShoppingCart },
   ];
 
   const handleNext = (data) => {
@@ -34,121 +58,146 @@ const AddItem = () => {
     setStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const handleComplete = () => {
-    toast.success('Item added successfully');
-    navigate(-1);
+  const handleComplete = (data) => {
+    setFormData((prev) => ({ ...prev, ...data }));
+    toast.success('New inventory item added successfully!');
+    navigate(-1); 
   };
 
   const handleCancel = () => {
-    toast.error('Item addition cancelled');
+    toast.error('Item addition cancelled.');
     navigate(-1);
   };
 
   const CurrentStepComponent = steps[step - 1].component;
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-2 sm:p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-7xl w-full">
-        {/* Page Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-t-2xl">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-bold text-white flex items-center">
-              <FaPlus className="w-6 h-6 mr-3" />
-              Add New Inventory Item
-            </h2>
-            <Button
-              title="Cancel"
-              variant="ghost"
-              onClick={handleCancel}
-              icon={<FaTimes />}
-              iconSize={16}
-              className="text-white hover:bg-white/20 rounded-full p-2"
-              aria-label="Cancel and return to inventory"
-            />
-          </div>
-        </div>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+      <div className="border-2 border-blue-200 w-full max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl shadow-blue-200/50 overflow-hidden ">
+        <div className="flex flex-col lg:flex-row h-[90vh]">
+          {/* Left Sidebar: Stepper and Summary */}
+          <aside className="w-full lg:w-1/3 bg-gradient-to-b from-blue-50 to-indigo-100 p-8">
+            <h3 className="text-xl font-bold text-blue-900 mb-8 flex items-center">
+              <FaPlus className="mr-3 text-blue-600" />
+              Add Inventory
+            </h3>
 
-        {/* Product Details */}
-        {formData.productDetails && (
-          <div className="p-6 bg-white border-b border-gray-200 animate-fade-in">
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">Selected Product</h3>
-            <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
-              <p className="text-sm text-gray-700">
-                <span className="font-medium">Name:</span> {formData.productDetails.name}
-              </p>
-              <p className="text-sm text-gray-700">
-                <span className="font-medium">SKU:</span> {formData.productDetails.sku}
-              </p>
-              <p className="text-sm text-gray-700">
-                <span className="font-medium">Type:</span>{' '}
-                {formData.productDetails.productType.charAt(0).toUpperCase() +
-                  formData.productDetails.productType.slice(1)}
-              </p>
-              {formData.productDetails.genericName && (
-                <p className="text-sm text-gray-700">
-                  <span className="font-medium">Generic Name:</span>{' '}
-                  {formData.productDetails.genericName}
-                </p>
+            {/* Stepper */}
+            <ol className="relative border-l border-blue-200 ml-4 space-y-8">
+              {steps.map((s, index) => {
+                const stepNumber = index + 1;
+                const isCompleted = step > stepNumber;
+                const isActive = step === stepNumber;
+                const StepIcon = s.icon;
+
+                return (
+                  <li key={s.title} className="ml-8">
+                    <span
+                      className={`absolute -left-5 flex items-center justify-center w-10 h-10 rounded-full ring-4 ring-white transition-all duration-300 ${
+                        isCompleted
+                          ? 'bg-green-500'
+                          : isActive
+                            ? 'bg-blue-600 animate-pulse'
+                            : 'bg-slate-300'
+                      }`}
+                    >
+                      {isCompleted ? (
+                        <FaCheck className="w-5 h-5 text-white" />
+                      ) : (
+                        <StepIcon className="w-5 h-5 text-white" />
+                      )}
+                    </span>
+                    <h4
+                      className={`font-semibold ${
+                        isActive || isCompleted ? 'text-blue-800' : 'text-slate-500'
+                      }`}
+                    >
+                      {s.title}
+                    </h4>
+                    <p className="text-sm text-slate-500">Step {stepNumber}</p>
+                  </li>
+                );
+              })}
+            </ol>
+
+            {/* Summary Section */}
+            <div className="mt-12 space-y-6">
+              {formData.productDetails && (
+                <SummaryCard
+                  title="Selected Product"
+                  data={{
+                    Name: formData.productDetails.name,
+                    SKU: formData.productDetails.sku,
+                    Type: formData.productDetails.productType,
+                    UOM: formData.productDetails.uom,
+                  }}
+                />
+              )}
+              {formData.batchDetails && (
+                <SummaryCard
+                  title="Batch Details"
+                  data={{
+                    // 'Batch Id': formData.batchDetails._id,
+                    Batch: formData.batchDetails.batchNo,
+                    'Expiry Date': new Date(formData.batchDetails.expiryDate).toLocaleDateString(),
+                    Quantity: formData.batchDetails.qty,
+                    UOM: formData.batchDetails.uom,
+                    'Store Code': formData.batchDetails.storeCode,
+                    'Purchase Rate': formData.batchDetails.purchaseRate,
+                    'MRP per UOM': formData.batchDetails.mrpPerUom,
+                  }}
+                />
               )}
             </div>
-          </div>
-        )}
+          </aside>
 
-        {/* Stepper */}
-        <div className="p-6 bg-gray-50 border-b border-gray-200">
-          <div className="flex justify-between items-center">
-            {steps.map((s, index) => (
-              <div key={s.title} className="flex-1 text-center">
-                <div
-                  className={`inline-block w-10 h-10 rounded-full mb-2 ${
-                    step > index + 1
-                      ? 'bg-green-500 text-white'
-                      : step === index + 1
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-300 text-gray-700'
-                  } flex items-center justify-center text-lg font-semibold`}
-                >
-                  {step > index + 1 ? <FaCheck className="w-5 h-5" /> : index + 1}
+          {/* Right Panel: Form Content */}
+          <main className="w-full lg:w-2/3 flex flex-col">
+            <div className="p-8 flex-grow">
+              <div className="flex justify-between items-start mb-6">
+                <div>
+                  <p className="text-sm font-semibold text-blue-600">
+                    STEP {step} OF {steps.length}
+                  </p>
+                  <h2 className="text-3xl font-bold text-slate-800">{steps[step - 1].title}</h2>
                 </div>
-                <p
-                  className={`text-sm font-medium ${
-                    step >= index + 1 ? 'text-blue-600' : 'text-gray-500'
-                  }`}
-                >
-                  {s.title}
-                </p>
+                <Button
+                  title="Cancel"
+                  variant="danger"
+                  onClick={handleCancel}
+                  icon={<FaTimes />}
+                  aria-label="Cancel and return"
+                />
               </div>
-            ))}
-          </div>
-        </div>
 
-        {/* Step Content */}
-        <div className="p-6">
-          <CurrentStepComponent
-            formData={formData}
-            onNext={handleNext}
-            onComplete={handleComplete}
-            submitForm={() => document.getElementById(`step-${step}-form`)?.requestSubmit()}
-          />
-        </div>
+              <div key={step} className="animate-fade-in">
+                <CurrentStepComponent
+                  formData={formData}
+                  onNext={handleNext}
+                  onComplete={handleComplete}
+                />
+              </div>
+            </div>
 
-        {/* Navigation Buttons */}
-        <div className="flex justify-between p-6 border-t border-gray-200">
-          <Button
-            title="Back"
-            variant="ghost"
-            onClick={handleBack}
-            disabled={step === 1}
-            icon={<FaArrowLeft />}
-            className="px-6 py-3 bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-700 rounded-lg transition-all duration-300"
-          />
-          <Button
-            title={step === steps.length ? 'Finish' : 'Next'}
-            variant="primary"
-            onClick={() => document.getElementById(`step-${step}-form`)?.requestSubmit()}
-            icon={step === steps.length ? <FaCheck /> : <FaArrowRight />}
-            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
-          />
+            <div className="flex justify-between items-center p-6 bg-slate-50 border-t border-slate-200 mt-auto">
+              <Button
+                title="Back"
+                variant="outline"
+                onClick={handleBack}
+                disabled={step === 1}
+                icon={<FaArrowLeft />}
+                className="px-6 py-2.5 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              />
+              <Button
+                title={step === steps.length ? 'Finish & Add Item' : 'Next Step'}
+                variant="primary"
+                onClick={() => document.getElementById(`step-${step}-form`)?.requestSubmit()}
+                icon={step === steps.length ? <FaCheck /> : <FaArrowRight />}
+                iconPosition="right"
+                className="px-6 py-2.5 font-semibold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md hover:shadow-lg transition-all"
+              />
+            </div>
+          </main>
         </div>
       </div>
     </div>
