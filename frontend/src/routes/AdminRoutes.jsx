@@ -17,6 +17,9 @@ import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboar
 import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import ProtectedRoute from './ProtectedRoute';
+import PurchaseTab from '../pages/Dashboard/Common/PurchaseTab';
+import PurchaseProfile from '../pages/Dashboard/Common/PurchaseTab/PurchaseProfile';
+import PurchaseDashboard from '../pages/Dashboard/Common/PurchaseTab/PurchaseDashboard';
 
 const AdminRoutes = () => {
   return (
@@ -34,7 +37,10 @@ const AdminRoutes = () => {
         <Route path="dashboard/users" element={<UserManagement />} />
         <Route path="dashboard/users/:id" element={<UserProfile />} />
         <Route path="dashboard/payments" element={<PaymentTab />} />
-        <Route path="dashboard/payments/profile/:id" element={<PaymentPatientProfile />} />
+        <Route path="dashboard/payments/:id" element={<PaymentPatientProfile />} />
+        <Route path="dashboard/purchases" element={<PurchaseTab />} />
+        <Route path="dashboard/purchases/:id" element={<PurchaseProfile />} />
+        <Route path="dashboard/purchases/dashboard" element={<PurchaseDashboard />} />
         <Route path="dashboard/payments/stats" element={<PaymentStats />} />
         <Route path="dashboard/products" element={<InventoryTab />} />
         <Route path="dashboard/products/:id" element={<ProductDetails />} />

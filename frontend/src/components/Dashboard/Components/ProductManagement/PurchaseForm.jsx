@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 import { debounce } from 'lodash';
-import { useEffect,useState, } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaPlus,FaSearch } from 'react-icons/fa';
+import { FaPlus, FaSearch } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';

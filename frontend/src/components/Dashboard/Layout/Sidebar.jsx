@@ -95,7 +95,7 @@ const Sidebar = () => {
       { path: '/admin/dashboard/patients', icon: <FaUserFriends />, label: 'Patients' },
       { path: '/admin/dashboard/payments', icon: <FaCreditCard />, label: 'Payments' },
       { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Product' },
-      { path: '/admin/dashboard/purchase', icon: <FaMoneyBillWaveAlt />, label: 'Purchase' },
+      { path: '/admin/dashboard/purchases', icon: <FaMoneyBillWaveAlt />, label: 'Purchase' },
       { path: '/admin/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
       { path: '/admin/dashboard/profile', icon: <FaUser />, label: 'Profile' },
       { path: '/admin/dashboard/settings', icon: <FaCog />, label: 'Settings' },

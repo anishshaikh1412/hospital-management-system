@@ -38,8 +38,8 @@ const AddItem = () => {
   const [formData, setFormData] = useState({
     productId: null,
     batchId: null,
-    productDetails: null, 
-    batchDetails: null, 
+    productDetails: null,
+    batchDetails: null,
   });
   const navigate = useNavigate();
 
@@ -61,7 +61,7 @@ const AddItem = () => {
   const handleComplete = (data) => {
     setFormData((prev) => ({ ...prev, ...data }));
     toast.success('New inventory item added successfully!');
-    navigate(-1); 
+    navigate(-1);
   };
 
   const handleCancel = () => {

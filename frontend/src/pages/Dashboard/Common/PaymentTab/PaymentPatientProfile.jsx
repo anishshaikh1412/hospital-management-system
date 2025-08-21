@@ -51,10 +51,6 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
       const responseData = await res.json();
       if (!res.ok) throw new Error(responseData.message || 'Failed to fetch payment details');
       setPaymentData(responseData.data);
-      // console.log('Payment Data:', responseData.data);
-      // console.log('Doctor Info:', responseData.data.doctorInfo);
-      console.log('Visit Info:', responseData.data.visitInfo.doctors);
-
     } catch (err) {
       toast.error(err.message || 'Failed to load payment details');
     } finally {
@@ -63,7 +59,7 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
   };
 
   const handlePatientProfileClick = (patientId) => {
-    navigate(`/${role}/dashboard/patients/profile/${patientId}`);
+    navigate(`/${role}/dashboard/patients/${patientId}`);
   };
 
   const handleDoctorProfileClick = (doctorId) => {

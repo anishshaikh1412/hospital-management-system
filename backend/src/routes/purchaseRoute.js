@@ -7,6 +7,10 @@ import {
   deletePurchase,
   updatePurchaseStatus,
   searchPurchases,
+  getPurchasesByDateRange,
+  getPurchaseAnalytics,
+  getPurchaseStats,
+  getPurchaseDashboard,
 } from "../controllers/purchaseController.js";
 import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
@@ -39,6 +43,12 @@ router.patch(
   updatePurchaseStatus,
 );
 router.get("/", validateQuery(purchaseSearchQuerySchema), searchPurchases);
+
+router.get("/date-range", getPurchasesByDateRange);
+router.get("/analytics", getPurchaseAnalytics);
+router.get("/stats", getPurchaseStats);
+router.get("/dashboard", getPurchaseDashboard);
+
 router.get("/:id", validateParams(purchaseIdParamSchema), getPurchase);
 
 export default router;
