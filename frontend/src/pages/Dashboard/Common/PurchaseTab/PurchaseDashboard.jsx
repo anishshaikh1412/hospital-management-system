@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import {
-  FaChartBar,
   FaCalendarAlt,
-  FaTachometerAlt,
+  FaChartBar,
   FaChartLine,
   FaMoneyCheckAlt,
+  FaTachometerAlt,
 } from 'react-icons/fa';
 
 import PurchaseAnalytics from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseAnalytics';
 import PurchaseDashboardSummary from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseDashboardSummary';
-import PurchaseStatsOverview from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseStatsOverview';
 import PurchaseDateRange from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseDateRange';
+import PurchaseStatsOverview from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseStatsOverview';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 const PurchaseDashboard = () => {
   const [activeTab, setActiveTab] = useState('summary');
