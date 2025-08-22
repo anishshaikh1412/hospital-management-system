@@ -89,7 +89,7 @@ const Profile = () => {
         subtitle="Manage and maintain your profile"
         icon={<FaUserTie size={20} />}
       />
-      <div className="max-w-[90%] sm:max-w-3xl md:max-w-6xl mx-auto px-2 sm:px-4 pt-6 sm:pt-10">
+      <div className="max-w-7xl pt-6 sm:pt-10">
         {loading ? (
           <div className="flex justify-center py-12 sm:py-20">
             <HashLoader size={50} sm:size={60} color="primaryColor" />

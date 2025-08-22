@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable unused-imports/no-unused-vars */
 /* eslint-disable no-unused-vars */
 import { useContext, useEffect, useState } from 'react';
@@ -54,37 +55,6 @@ const PatientProfile = () => {
     }
   }, [id]);
 
-  const handleEditPatient = async (updatedPatient) => {
-    try {
-      setLoading(true);
-      const response = await fetch(`${BASE_URL}/patients/update/${id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        credentials: 'include',
-        body: JSON.stringify(updatedPatient),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to update patient');
-      }
-
-      const data = await response.json();
-      if (data.success) {
-        setPatient(data.data || updatedPatient);
-        return { success: true, data: data.data || updatedPatient };
-      } else {
-        throw new Error(data.message || 'Failed to update patient');
-      }
-    } catch (error) {
-      console.error('Error updating patient:', error);
-      return { success: false, error: error.message };
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleDiagnosisAdded = () => {
     setIsDiagnosisFormOpen(false);
     fetchPatientDetails();
@@ -95,14 +65,13 @@ const PatientProfile = () => {
   }
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-[95%] mx-auto px-2 sm:px-4">
+    <div className="space-y-4 sm:space-y-6 max-w-full mx-auto px-2 sm:px-4">
       {patient && role === 'doctor' && (
         <div className="flex justify-end -mb-8 sm:-mb-20">
           <Button
             title="Add Diagnosis"
             variant="primary"
             onClick={() => setIsDiagnosisFormOpen(true)}
-            className="shadow-sm hover:shadow transform hover:scale-[1.02] sm:hover:scale-[1.05]"
           />
         </div>
       )}
@@ -152,9 +121,7 @@ const PatientProfile = () => {
           </div>
 
           <div className="mt-3 sm:mt-6">
-            {activeTab === 'patientDetails' && (
-              <PatientCard patient={patient} onUpdatePatient={handleEditPatient} />
-            )}
+            {activeTab === 'patientDetails' && <PatientCard patient={patient} />}
             {activeTab === 'visitHistory' && (
               <VisitHistory
                 visitHistory={visitHistory}

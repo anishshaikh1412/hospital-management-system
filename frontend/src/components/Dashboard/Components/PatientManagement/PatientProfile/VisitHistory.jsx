@@ -6,7 +6,6 @@ import {
   FaHistory,
   FaNotesMedical,
   FaRegCalendarCheck,
-  FaTimes,
   FaTrash,
   FaUserMd,
   FaUserTimes,
@@ -16,6 +15,7 @@ import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
 import AssignDoctorModal from './AssignDoctorModal';
+import DiagnosisModal from './DiagnosisModal';
 import ScheduleVisitModal from './ScheduleVisitModal';
 
 const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
@@ -24,7 +24,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
   const [selectedVisit, setSelectedVisit] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isDiagnosisModalOpen, setIsDiagnosisModalOpen] = useState(false);
+  const [showDiagnosisModal, setShowDiagnosisModal] = useState(false);
   const [selectedDiagnosis, setSelectedDiagnosis] = useState(null);
   const [showScheduleVisitModal, setShowScheduleVisitModal] = useState(false);
   const [showAssignDoctorModal, setShowAssignDoctorModal] = useState(false);
@@ -139,7 +139,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
 
   const openDiagnosisModal = (diagnosis) => {
     setSelectedDiagnosis(diagnosis);
-    setIsDiagnosisModalOpen(true);
+    setShowDiagnosisModal(true);
   };
 
   return (
@@ -277,12 +277,10 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                           {visit.diagnoses.map((diagnosis) => (
                             <Button
                               key={diagnosis._id}
-                              title={
-                                diagnosis.diagnosis === 'N/A' ? 'View Details' : diagnosis.diagnosis
-                              }
+                              title="View Diagnosis"
                               variant="outline"
                               onClick={() => openDiagnosisModal(diagnosis)}
-                              className="text-sm"
+                              icon={<FaNotesMedical />}
                             />
                           ))}
                         </div>
@@ -424,66 +422,11 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
       )}
 
       {/* Diagnosis Details Modal */}
-      {isDiagnosisModalOpen && selectedDiagnosis && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="diagnosis-modal-title"
-        >
-          <div className="bg-white rounded-xl max-w-xl w-full mx-auto shadow-2xl overflow-hidden">
-            <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20 flex items-center justify-between">
-              <div className="flex items-center">
-                <FaNotesMedical className="h-6 w-6 text-primaryColor mr-3" />
-                <h3 id="diagnosis-modal-title" className="text-xl font-semibold text-gray-900">
-                  Diagnosis Details
-                </h3>
-              </div>
-              <button
-                title="Close"
-                onClick={() => setIsDiagnosisModalOpen(false)}
-                className="p-2 rounded-full text-gray-600 hover:text-gray-800 hover:bg-primaryColor/10 transition-colors duration-200"
-                aria-label="Close diagnosis modal"
-              >
-                <FaTimes className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-5">
-              {[
-                { label: 'Diagnosis', value: selectedDiagnosis.diagnosis || 'N/A' },
-                { label: 'Symptoms', value: selectedDiagnosis.symptoms || 'N/A' },
-                { label: 'Prescription', value: selectedDiagnosis.prescription || 'N/A' },
-                { label: 'Notes', value: selectedDiagnosis.notes || 'N/A' },
-                { label: 'Diagnosed By', value: selectedDiagnosis.doctorId || 'Unknown Doctor' },
-                {
-                  label: 'Diagnosed At',
-                  value: selectedDiagnosis.diagnosedAt
-                    ? new Date(selectedDiagnosis.diagnosedAt).toLocaleString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })
-                    : 'N/A',
-                },
-              ].map((item) => (
-                <div key={`diagnosis-${item.label}`} className="flex flex-col">
-                  <p className="text-sm font-medium text-gray-600">{item.label}</p>
-                  <p className="mt-1 text-gray-900 font-medium">{item.value}</p>
-                </div>
-              ))}
-            </div>
-            <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-end">
-              <Button
-                title="Close"
-                variant="danger"
-                onClick={() => setIsDiagnosisModalOpen(false)}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
+      {showDiagnosisModal && selectedDiagnosis && (
+        <DiagnosisModal
+          diagnosis={selectedDiagnosis}
+          onClose={() => setShowDiagnosisModal(false)}
+        />
       )}
 
       {/* Schedule Visit Modal */}

@@ -43,7 +43,6 @@ router.use(authenticate);
 
 router.post(
   "/register",
-
   authorize("doctor", "receptionist"),
   validateBody(registerPatientSchema),
   registerPatient,
@@ -51,7 +50,6 @@ router.post(
 
 router.post(
   "/renew",
-
   authorize("doctor", "receptionist"),
   validateBody(renewPatientSchema),
   renewPatient,
@@ -59,7 +57,6 @@ router.post(
 
 router.delete(
   "/delete/:id",
-
   authorize("doctor", "receptionist", "admin"),
   validateParams(idParamSchema),
   deletePatient,
@@ -67,7 +64,6 @@ router.delete(
 
 router.post(
   "/addVisit",
-
   authorize("doctor", "receptionist"),
   validateQuery(addVisitQuerySchema),
   addVisit,
@@ -75,27 +71,24 @@ router.post(
 
 router.delete(
   "/deleteVisit/:visitId",
-
   authorize("doctor", "receptionist"),
   deleteVisit,
 );
 
 router.get(
   "/details",
-
   authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
   getPatientDetails,
 );
+
 router.get(
   "/",
-
   authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
   getAllPatients,
 );
 
-router.patch(
-  "/update/:id",
-
+router.put(
+  "/:id",
   authorize("doctor", "receptionist"),
   validateParams(idParamSchema),
   validateBody(updatePatientSchema),
@@ -104,7 +97,6 @@ router.patch(
 
 router.post(
   "/diagnosis",
-
   authorize("doctor"),
   validateBody(addDiagnosisSchema),
   addDiagnosis,
@@ -112,7 +104,6 @@ router.post(
 
 router.patch(
   "/diagnosis",
-
   authorize("doctor"),
   validateQuery(updateDiagnosisQuerySchema),
   validateBody(updateDiagnosisSchema),
@@ -121,7 +112,6 @@ router.patch(
 
 router.delete(
   "/diagnosis",
-
   authorize("doctor"),
   validateQuery(updateDiagnosisQuerySchema),
   deleteDiagnosis,
@@ -129,30 +119,19 @@ router.delete(
 
 router.patch(
   "/assign",
-
   authorize("receptionist"),
   validateQuery(doctorAssignQuerySchema),
   assignDoctorToPatient,
 );
 router.patch(
   "/unassign",
-
   authorize("receptionist"),
   validateQuery(doctorAssignQuerySchema),
   unassignDoctorFromPatient,
 );
 
-router.get(
-  "/stats/date",
+router.get("/stats/date", authorize("admin", "receptionist"), getStatsByDate);
 
-  authorize("admin", "receptionist"),
-  getStatsByDate,
-);
-router.get(
-  "/stats/year",
-
-  authorize("admin", "receptionist"),
-  getStatsByYear,
-);
+router.get("/stats/year", authorize("admin", "receptionist"), getStatsByYear);
 
 export default router;

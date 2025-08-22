@@ -49,7 +49,6 @@ const Sidebar = () => {
     );
   };
 
-  // Handle window resize
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -63,18 +62,16 @@ const Sidebar = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Function to start collapse timer
   const startCollapseTimer = useCallback(() => {
     if (collapseTimer) clearTimeout(collapseTimer);
     const timer = setTimeout(() => {
       if (!isMobile) {
         setIsCollapsed(true);
       }
-    }, 30000);
+    }, 3000);
     setCollapseTimer(timer);
   }, [isMobile, collapseTimer]);
 
-  // Cleanup timer on unmount
   useEffect(() => {
     return () => {
       if (collapseTimer) clearTimeout(collapseTimer);
@@ -144,7 +141,7 @@ const Sidebar = () => {
       { path: '/receptionist/dashboard/payments', icon: <FaCreditCard />, label: 'Payments' },
       { path: '/receptionist/dashboard/doctors', icon: <FaUserMd />, label: 'Doctors' },
       { path: '/receptionist/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
-      { path: '/receptionist/dashboard/profile', icon: <FaUser />, label: 'profile' },
+      { path: '/receptionist/dashboard/profile', icon: <FaUser />, label: 'Profile' },
       { path: '/receptionist/dashboard/settings', icon: <FaCog />, label: 'Settings' },
     ],
   };
@@ -194,7 +191,6 @@ const Sidebar = () => {
           )}
         </div>
 
-        {/* Sidebar Menu */}
         <nav className="flex-1 mt-5 overflow-y-auto overflow-x-hidden">
           {menuItems[role]?.map(({ path, icon, label }) => (
             <NavLink
@@ -249,7 +245,6 @@ const Sidebar = () => {
         </div>
       </aside>
 
-      {/* Logout Confirmation Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-md">
