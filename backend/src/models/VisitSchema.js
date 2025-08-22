@@ -27,7 +27,12 @@ const prescribedMedicineSchema = new mongoose.Schema({
   isFulfilled: { type: Boolean, default: false }, // pharmacist fulfillment
   fulfilledAt: { type: Date }, // timestamp of fulfillment
   payment: {
-    method: { type: String, enum: ["Cash", "Card", "UPI", "Insurance"], default: "Cash" , index: true},
+    method: {
+      type: String,
+      enum: ["Cash", "Card", "UPI", "Insurance"],
+      default: "Cash",
+      index: true,
+    },
     amount: { type: Number },
   },
 });
@@ -81,11 +86,10 @@ visitSchema.index({ "doctors.doctorId": 1, visitDate: -1 });
 // Visit type with date for analytics
 visitSchema.index({ visitType: 1, visitDate: -1 });
 
-
-visitSchema.index({ 
+visitSchema.index({
   "diagnoses.symptoms": "text",
   "diagnoses.diagnosis": "text",
-  "diagnoses.notes": "text"
+  "diagnoses.notes": "text",
 });
 
 export default mongoose.model("Visit", visitSchema);

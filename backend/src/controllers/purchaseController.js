@@ -82,12 +82,12 @@ export const getPurchase = async (req, res) => {
     // Populate batch details for each item that has a batchId
     if (purchase.items && purchase.items.length > 0) {
       const batchIds = purchase.items
-        .filter(item => item.batchId)
-        .map(item => item.batchId);
+        .filter((item) => item.batchId)
+        .map((item) => item.batchId);
 
       if (batchIds.length > 0) {
         const batches = await Batch.find({ _id: { $in: batchIds } }).lean();
-        
+
         // Create a map for quick lookup
         const batchMap = batches.reduce((map, batch) => {
           map[batch._id.toString()] = batch;
@@ -95,11 +95,11 @@ export const getPurchase = async (req, res) => {
         }, {});
 
         // Add batch details to each item
-        purchase.items = purchase.items.map(item => {
+        purchase.items = purchase.items.map((item) => {
           if (item.batchId && batchMap[item.batchId.toString()]) {
             return {
               ...item,
-              batchDetails: batchMap[item.batchId.toString()]
+              batchDetails: batchMap[item.batchId.toString()],
             };
           }
           return item;
@@ -114,7 +114,6 @@ export const getPurchase = async (req, res) => {
     sendError(res, 500, "Failed to fetch purchase order", error);
   }
 };
-
 
 export const updatePurchase = async (req, res) => {
   try {

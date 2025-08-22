@@ -177,7 +177,9 @@ const Sidebar = () => {
             <div className="w-full flex items-center justify-between">
               <div className="flex items-center">
                 <img src={Logo} alt="logo" className="w-8 h-8" />
-                <span className="ml-3 text-lg font-bold font-mono text-primaryColor">One Healthcare</span>
+                <span className="ml-3 text-lg font-bold font-mono text-primaryColor">
+                  One Healthcare
+                </span>
               </div>
               <button
                 onClick={(e) => {
