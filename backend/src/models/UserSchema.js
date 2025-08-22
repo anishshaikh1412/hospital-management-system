@@ -23,4 +23,7 @@ const userSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
+userSchema.index({ name: 1, role: 1 });
+userSchema.index({ name: "text", email: "text", phoneNumber: "text" });
+
 export default mongoose.model("User", userSchema);

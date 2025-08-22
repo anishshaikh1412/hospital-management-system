@@ -5,6 +5,7 @@ const diagnosisSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
     required: true,
+    index: true,
   },
   symptoms: { type: String, required: true },
   diagnosis: { type: String },
@@ -26,7 +27,7 @@ const prescribedMedicineSchema = new mongoose.Schema({
   isFulfilled: { type: Boolean, default: false }, // pharmacist fulfillment
   fulfilledAt: { type: Date }, // timestamp of fulfillment
   payment: {
-    method: { type: String, enum: ["Cash", "Card", "UPI", "Insurance"] },
+    method: { type: String, enum: ["Cash", "Card", "UPI", "Insurance"], default: "Cash" , index: true},
     amount: { type: Number },
   },
 });
@@ -69,6 +70,22 @@ visitSchema.pre("save", async function (next) {
     this.validUntil = sixMonthsLater;
   }
   next();
+});
+
+// Patient visit history with chronological order
+visitSchema.index({ patientId: 1, visitDate: -1 });
+
+// Doctor's appointments/visits
+visitSchema.index({ "doctors.doctorId": 1, visitDate: -1 });
+
+// Visit type with date for analytics
+visitSchema.index({ visitType: 1, visitDate: -1 });
+
+
+visitSchema.index({ 
+  "diagnoses.symptoms": "text",
+  "diagnoses.diagnosis": "text",
+  "diagnoses.notes": "text"
 });
 
 export default mongoose.model("Visit", visitSchema);

@@ -41,4 +41,6 @@ const userDetailsSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
+userDetailsSchema.index({ userId: 1, city: 1, state: 1, dob: 1 });
+
 export default mongoose.model("UserDetails", userDetailsSchema);
