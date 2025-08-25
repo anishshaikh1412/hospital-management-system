@@ -1,16 +1,17 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  FaCalendarAlt,
+  FaClipboardList,
   FaNotesMedical,
+  FaPrescriptionBottleAlt,
+  FaStethoscope,
   FaTimes,
   FaUserMd,
-  FaStethoscope,
-  FaClipboardList,
-  FaCalendarAlt,
-  FaPrescriptionBottleAlt,
 } from 'react-icons/fa';
-import PrescriptionModal from './PrescriptionModal';
+
 import { Button } from '../../../../../components/UI/Button';
+import PrescriptionModal from './PrescriptionModal';
 
 const DiagnosisModal = ({ diagnosis, onClose }) => {
   const [showPrescriptionModal, setShowPrescriptionModal] = useState(false);

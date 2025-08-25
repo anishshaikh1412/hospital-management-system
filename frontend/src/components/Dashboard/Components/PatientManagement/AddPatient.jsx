@@ -72,16 +72,10 @@ const AddPatient = ({ onPatientAdded }) => {
 
       {showForm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-lg md:max-w-3xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-lg shadow-xl w-full max-w-md sm:max-w-2xl md:max-w-7xl max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center p-4 sm:p-6 border-b bg-primaryColor">
               <h2 className="text-lg sm:text-xl font-bold text-white ">Register New Patient</h2>
-              <Button
-                onClick={toggleForm}
-                variant="outline"
-                title="Close"
-                icon={<FaTimes />}
-                className="text-white hover:bg-inherit"
-              />
+              <Button onClick={toggleForm} variant="danger" title="Close" icon={<FaTimes />} />
             </div>
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6">

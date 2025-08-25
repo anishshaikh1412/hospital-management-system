@@ -23,7 +23,7 @@ const authReducer = (state, action) => {
       return {
         token: true,
         role: action.payload.role,
-        user: action.payload.user, // Store user data
+        user: action.payload.user,
         isLoading: false,
         error: null,
       };

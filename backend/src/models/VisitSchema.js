@@ -7,9 +7,9 @@ const diagnosisSchema = new mongoose.Schema({
     required: true,
     index: true,
   },
-  symptoms: { type: String, required: true },
+  symptoms: { type: String },
   diagnosis: { type: String },
-  prescription: { type: String },
+  prescription: { type: String, required: true },
   notes: { type: String },
   diagnosedAt: { type: Date, default: Date.now },
 });

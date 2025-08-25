@@ -127,7 +127,7 @@ const StatsByMonth = () => {
   const oldCases = statsData?.monthlyStats.reduce((sum, stat) => sum + stat.oldCases, 0) || 0;
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-white rounded-xl shadow-lg space-y-6">
+    <div className="max-w-7xl mx-auto p-6rounded-xl shadow-lg space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <FaChartBar className="text-primaryColor text-2xl" />

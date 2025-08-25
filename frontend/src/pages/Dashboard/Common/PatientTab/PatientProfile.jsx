@@ -5,7 +5,7 @@ import { useContext, useEffect, useState } from 'react';
 import { FaSync } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
-import DiagnosisForm from '../../../../components/Dashboard/Components/PatientManagement/DiagnosisForm';
+import AddDiagnosis from '../../../../components/Dashboard/Components/PatientManagement/AddDiagnosis';
 import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
 import VisitHistory from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory';
 import Loading from '../../../../components/Loader/Loading';
@@ -134,13 +134,11 @@ const PatientProfile = () => {
       ) : null}
 
       {isDiagnosisFormOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-          <div className="w-full max-w-[85%] sm:max-w-lg md:max-w-4xl m-2 sm:m-4 overflow-y-auto max-h-[85vh] sm:max-h-[90vh]">
-            <DiagnosisForm
-              visitId={visitHistory.length > 0 ? visitHistory[0]._id : null}
-              onDiagnosisAdded={handleDiagnosisAdded}
-            />
-          </div>
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
+          <AddDiagnosis
+            visitId={visitHistory.length > 0 ? visitHistory[0]._id : null}
+            onDiagnosisAdded={handleDiagnosisAdded}
+          />
         </div>
       )}
     </div>

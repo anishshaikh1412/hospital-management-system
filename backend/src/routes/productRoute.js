@@ -22,7 +22,7 @@ import {
 
 const router = express.Router();
 
-router.use(authenticate, authorize("admin", "pharmacist"));
+router.use(authenticate, authorize("admin", "pharmacist", "doctor"));
 
 // Product Routes
 router.post("/add", validateBody(productSchema), createProduct);

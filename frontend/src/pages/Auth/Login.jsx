@@ -78,7 +78,6 @@ const Login = () => {
       });
 
       toast.success('Login successful!');
-      setTimeout(() => redirectToDashboard(userRole), 2000);
     } catch (err) {
       toast.error(err.message || 'Login failed');
       dispatch({ type: 'LOGOUT' });
