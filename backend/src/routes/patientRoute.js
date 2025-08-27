@@ -26,7 +26,7 @@ import {
   addVisitQuerySchema,
   addDiagnosisSchema,
   updateDiagnosisSchema,
-  updateDiagnosisQuerySchema,
+  updateDiagnosisParamSchema,
   doctorAssignQuerySchema,
   updatePatientSchema,
   idParamSchema,
@@ -96,24 +96,24 @@ router.put(
 );
 
 router.post(
-  "/diagnosis",
+  "/diagnosis/add",
   authorize("doctor"),
   validateBody(addDiagnosisSchema),
   addDiagnosis,
 );
 
-router.patch(
-  "/diagnosis",
+router.put(
+  "/diagnosis/:diagnosisId",
   authorize("doctor"),
-  validateQuery(updateDiagnosisQuerySchema),
+  validateParams(updateDiagnosisParamSchema),
   validateBody(updateDiagnosisSchema),
   updateDiagnosis,
 );
 
 router.delete(
-  "/diagnosis",
+  "/diagnosis/:diagnosisId",
   authorize("doctor"),
-  validateQuery(updateDiagnosisQuerySchema),
+  validateParams(updateDiagnosisParamSchema),
   deleteDiagnosis,
 );
 
@@ -123,6 +123,7 @@ router.patch(
   validateQuery(doctorAssignQuerySchema),
   assignDoctorToPatient,
 );
+
 router.patch(
   "/unassign",
   authorize("receptionist"),

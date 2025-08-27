@@ -276,7 +276,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                             <Button
                               key={diagnosis._id}
                               title="View Diagnosis"
-                              variant="outline"
+                              variant="primary"
                               onClick={() => openDiagnosisModal(diagnosis)}
                               icon={<FaNotesMedical />}
                               size="md"

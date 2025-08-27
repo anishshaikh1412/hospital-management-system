@@ -141,7 +141,7 @@ const Header = () => {
       }),
       {
         loading: 'Logging out...',
-        success: 'See you soon!',
+        success: 'Logout successful',
         error: 'Logout failed',
       }
     );

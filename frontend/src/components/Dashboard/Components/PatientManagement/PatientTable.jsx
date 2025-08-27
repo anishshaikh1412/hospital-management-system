@@ -15,8 +15,8 @@ const PatientTable = ({ onPatientUpdated }) => {
   const [isSearching, setIsSearching] = useState(false);
   const [filters, setFilters] = useState({ gender: '', minAge: '', maxAge: '', limit: 10 });
   const [showFilters, setShowFilters] = useState(false);
-  const [sortBy, setSortBy] = useState('name');
-  const [sortOrder, setSortOrder] = useState('asc');
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [sortOrder, setSortOrder] = useState('desc');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);

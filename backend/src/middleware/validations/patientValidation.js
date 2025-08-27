@@ -11,9 +11,8 @@ export const addVisitQuerySchema = z.object({
   visitType: z.string().min(1, "Visit type is required"),
 });
 
-export const updateDiagnosisQuerySchema = z.object({
-  visitId: z.string().length(24, "Invalid visit ID"),
-  diagnosisId: z.string().length(24, "Invalid diagnosis ID"),
+export const updateDiagnosisParamSchema = z.object({
+  diagnosisId: z.string().length(24, "Invalid ID format"),
 });
 
 export const doctorAssignQuerySchema = z.object({
@@ -54,16 +53,31 @@ export const updatePatientSchema = z.object({
 });
 
 export const addDiagnosisSchema = z.object({
-  visitId: z.string().length(24),
+  visitId: z
+    .string()
+    .length(24, "Visit ID must be a valid 24-character MongoDB ObjectId"),
   symptoms: z.string().optional(),
   diagnosis: z.string().optional(),
-  prescription: z.string().min(1),
+  prescription: z.string().min(1, "Prescription is required"),
   notes: z.string().optional(),
+  labTests: z
+    .array(
+      z.string().trim().min(1, "Each lab test name must be a non-empty string"),
+    )
+    .optional(),
 });
 
 export const updateDiagnosisSchema = z.object({
   symptoms: z.string().optional(),
   diagnosis: z.string().optional(),
-  prescription: z.string().optional(),
+  prescription: z
+    .string()
+    .min(1, "Prescription must be a non-empty string if provided")
+    .optional(),
   notes: z.string().optional(),
+  labTests: z
+    .array(
+      z.string().trim().min(1, "Each lab test name must be a non-empty string"),
+    )
+    .optional(),
 });

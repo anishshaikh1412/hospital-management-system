@@ -1,6 +1,5 @@
 /* eslint-disable react/prop-types */
 import { createContext, useEffect, useReducer } from 'react';
-import { toast } from 'react-hot-toast';
 
 import { BASE_URL } from '../config.js';
 
@@ -83,7 +82,6 @@ export const AuthContextProvider = ({ children }) => {
       } catch (error) {
         dispatch({ type: 'SET_ERROR', payload: error.message });
         dispatch({ type: 'LOGOUT' });
-        toast.error(error.message || 'Failed to authenticate user');
       }
     };
 
@@ -102,10 +100,8 @@ export const AuthContextProvider = ({ children }) => {
 
       if (!response.ok) throw new Error('Logout failed');
       dispatch({ type: 'LOGOUT' });
-      toast.success('Logged out successfully');
     } catch (err) {
       console.error('Error logging out:', err);
-      toast.error(err.message || 'Failed to log out');
     }
   };
 

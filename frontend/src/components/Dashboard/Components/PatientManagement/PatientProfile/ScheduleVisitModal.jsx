@@ -73,9 +73,9 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
             )[0];
             const visitDate = new Date(latestVisit.visitDate);
             const today = new Date();
-            const sixMonthsLater = new Date(visitDate);
-            sixMonthsLater.setMonth(visitDate.getMonth() + 6);
-            if (today > sixMonthsLater) {
+            const threeMonthsLater = new Date(visitDate);
+            threeMonthsLater.setMonth(visitDate.getMonth() + 3); // Changed from 6 to 3 months
+            if (today > threeMonthsLater) {
               setNeedsRenewal(true);
             }
           }
@@ -214,26 +214,23 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
       aria-labelledby="schedule-visit-modal-title"
     >
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-7xl max-h-[90vh] overflow-hidden">
-        <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20">
-          <div className="flex justify-between items-center">
+        <div className="bg-primaryColor/10 border-b border-primaryColor/20">
+          <div className="bg-primaryColor p-4 flex justify-between items-center">
             <div className="flex items-center gap-3">
               <FaRegCalendarCheck className="h-6 w-6 text-primaryColor" />
               <div>
-                <h2 id="schedule-visit-modal-title" className="text-xl font-semibold text-gray-900">
+                <h2 id="schedule-visit-modal-title" className="text-2xl font-semibold text-white">
                   Schedule New Visit
                 </h2>
-                <p className="text-sm text-gray-600">Book a medical appointment</p>
+                <p className="text-base text-gray-200">Book a medical appointment</p>
               </div>
             </div>
-            <button
+            <Button
+              variant="danger"
               title="Close"
+              icon={<FaTimes className="h-5 w-5" />}
               onClick={onClose}
-              disabled={submitting}
-              className="p-2 rounded-full text-gray-600 hover:text-gray-800 hover:bg-primaryColor/10 transition-colors duration-200 disabled:opacity-50"
-              aria-label="Close schedule visit modal"
-            >
-              <FaTimes className="h-5 w-5" />
-            </button>
+            />
           </div>
 
           <div className="flex justify-between items-center mt-4 bg-white rounded-lg p-3 shadow-sm">
@@ -277,19 +274,6 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                   <h3 className="text-lg font-semibold text-gray-900 mb-2">Patient Information</h3>
                   <p className="text-sm text-gray-600">Verify patient details before scheduling</p>
                 </div>
-
-                {needsRenewal && (
-                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
-                    <FaExclamationTriangle className="h-5 w-5 text-red-500 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-red-800 mb-1">Renewal Required</h4>
-                      <p className="text-sm text-red-700">
-                        This patient's last Registration/Renewal was over 6 months ago. Consider
-                        scheduling a Renewal visit.
-                      </p>
-                    </div>
-                  </div>
-                )}
 
                 <div className="grid grid-cols-1 gap-4">
                   <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
@@ -338,6 +322,19 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     <div>
                       <h4 className="font-semibold text-red-800 mb-1">Error</h4>
                       <p className="text-sm text-red-700">{error}</p>
+                    </div>
+                  </div>
+                )}
+
+                {needsRenewal && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-start gap-3">
+                    <FaExclamationTriangle className="h-5 w-5 text-red-500 mt-0.5" />
+                    <div>
+                      <h4 className="font-semibold text-red-800 mb-1">Renewal Required</h4>
+                      <p className="text-sm text-red-700">
+                        This patient's last Registration/Renewal was over 3 months ago. Please
+                        schedule a Renewal visit.
+                      </p>
                     </div>
                   </div>
                 )}

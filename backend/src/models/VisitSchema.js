@@ -1,5 +1,42 @@
 import mongoose from "mongoose";
 
+const labTestSchema = new mongoose.Schema({
+  testName: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  status: {
+    type: String,
+    enum: ["Pending", "Completed"],
+    default: "Pending",
+    index: true,
+  },
+  reportFile: {
+    type: String,
+    default: null,
+    validate: {
+      validator: function (v) {
+        if (!v) return true;
+        return /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(
+          v,
+        );
+      },
+      message: "Invalid URL format for report file",
+    },
+  },
+  uploadedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    default: null,
+    index: true,
+  },
+  uploadedAt: {
+    type: Date,
+    default: null,
+  },
+});
+
 const diagnosisSchema = new mongoose.Schema({
   doctorId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -10,6 +47,7 @@ const diagnosisSchema = new mongoose.Schema({
   symptoms: { type: String },
   diagnosis: { type: String },
   prescription: { type: String, required: true },
+  labTests: [labTestSchema],
   notes: { type: String },
   diagnosedAt: { type: Date, default: Date.now },
 });
@@ -20,12 +58,12 @@ const prescribedMedicineSchema = new mongoose.Schema({
     ref: "Medicine",
     required: true,
   },
-  dosage: { type: String, required: true }, // e.g., 1 tablet twice daily
-  quantity: { type: Number, required: true }, // number of units
-  duration: { type: String }, // e.g., "5 days"
-  instructions: { type: String }, // e.g., "After meal"
-  isFulfilled: { type: Boolean, default: false }, // pharmacist fulfillment
-  fulfilledAt: { type: Date }, // timestamp of fulfillment
+  dosage: { type: String, required: true },
+  quantity: { type: Number, required: true },
+  duration: { type: String },
+  instructions: { type: String },
+  isFulfilled: { type: Boolean, default: false },
+  fulfilledAt: { type: Date },
   payment: {
     method: {
       type: String,
@@ -70,26 +108,28 @@ const visitSchema = new mongoose.Schema(
 
 visitSchema.pre("save", async function (next) {
   if (this.visitType === "Renewal") {
-    const sixMonthsLater = new Date();
-    sixMonthsLater.setMonth(sixMonthsLater.getMonth() + 6);
-    this.validUntil = sixMonthsLater;
+    const threeMonthsLater = new Date();
+    threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
+    this.validUntil = threeMonthsLater;
   }
   next();
 });
 
-// Patient visit history with chronological order
 visitSchema.index({ patientId: 1, visitDate: -1 });
 
-// Doctor's appointments/visits
 visitSchema.index({ "doctors.doctorId": 1, visitDate: -1 });
 
-// Visit type with date for analytics
 visitSchema.index({ visitType: 1, visitDate: -1 });
 
 visitSchema.index({
   "diagnoses.symptoms": "text",
   "diagnoses.diagnosis": "text",
   "diagnoses.notes": "text",
+});
+
+visitSchema.index({
+  "diagnoses.labTests.status": 1,
+  "diagnoses.labTests.uploadedBy": 1,
 });
 
 export default mongoose.model("Visit", visitSchema);

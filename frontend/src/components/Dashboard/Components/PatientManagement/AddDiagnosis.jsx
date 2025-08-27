@@ -13,6 +13,7 @@ import {
   FaStethoscope,
   FaTimes,
   FaTrashAlt,
+  FaVial,
 } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
@@ -27,12 +28,14 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
     diagnosis: '',
     prescription: '',
     notes: '',
+    labTests: [],
   });
   const [loading, setLoading] = useState(false);
   const [showPrescriptionModal, setShowPrescriptionModal] = useState(false);
   const [selectedItems, setSelectedItems] = useState([]);
   const [editingItem, setEditingItem] = useState(null);
   const [showInstructions, setShowInstructions] = useState(false);
+  const [newTestName, setNewTestName] = useState('');
 
   const getId = (obj) => obj?._id ?? obj?.id ?? obj?.productId ?? obj?.sku ?? obj?.uuid ?? null;
 
@@ -66,7 +69,7 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
     setLoading(true);
 
     try {
-      const response = await fetch(`${BASE_URL}/patients/diagnosis`, {
+      const response = await fetch(`${BASE_URL}/patients/diagnosis/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -86,8 +89,10 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
         diagnosis: '',
         prescription: '',
         notes: '',
+        labTests: [],
       });
       setSelectedItems([]);
+      setNewTestName('');
       onDiagnosisAdded();
     } catch (error) {
       toast.error(error.message || 'Error adding diagnosis');
@@ -124,13 +129,12 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
         })
       );
     } else {
-      setSelectedItems(
-        (prev) => prev.map((item) => (getId(item) === getId(updatedItem) ? updatedItem : item))
+      setSelectedItems((prev) =>
+        prev.map((item) => (getId(item) === getId(updatedItem) ? updatedItem : item))
       );
     }
   };
 
-  // Make sure editingItem is properly reset
   const removeItem = (id) => {
     setSelectedItems((prev) => prev.filter((item) => getId(item) !== id));
     if (editingItem && editingItem._id === id) {
@@ -141,6 +145,25 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
   const editItem = (item) => {
     setEditingItem(item);
     setShowPrescriptionModal(true);
+  };
+
+  const handleAddLabTest = () => {
+    if (!newTestName.trim()) {
+      toast.error('Lab test name cannot be empty');
+      return;
+    }
+    setFormData((prev) => ({
+      ...prev,
+      labTests: [...prev.labTests, newTestName.trim()],
+    }));
+    setNewTestName('');
+  };
+
+  const handleRemoveLabTest = (testName) => {
+    setFormData((prev) => ({
+      ...prev,
+      labTests: prev.labTests.filter((test) => test !== testName),
+    }));
   };
 
   return (
@@ -250,8 +273,6 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
                 className="text-blue-600 hover:bg-blue-100"
               />
             </div>
-
-            {/* Selected Items */}
             {selectedItems.length > 0 ? (
               <div className="space-y-4 mb-4 max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-300 scrollbar-track-blue-50">
                 {selectedItems.map((item) => (
@@ -311,7 +332,6 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
                 No prescription items added. Click below to add from inventory.
               </div>
             )}
-
             <Button
               onClick={() => {
                 setEditingItem(null);
@@ -323,8 +343,56 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
               size="base"
               className="w-full flex justify-center items-center py-3"
             />
-
             <input type="hidden" name="prescription" value={formData.prescription} required />
+          </div>
+
+          {/* Lab Tests */}
+          <div className="md:col-span-2 bg-white p-4 rounded-xl shadow-md border border-blue-100">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center">
+                <div className="bg-blue-100 p-2 rounded-lg mr-2">
+                  <FaVial className="text-blue-600 text-base" />
+                </div>
+                <label className="font-semibold text-gray-800 text-base">Lab Tests</label>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 mb-3">
+              <input
+                type="text"
+                value={newTestName}
+                onChange={(e) => setNewTestName(e.target.value)}
+                placeholder="Enter lab test name (e.g., Blood Test)"
+                className="block w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white"
+              />
+              <Button
+                onClick={handleAddLabTest}
+                title="Add Test"
+                variant="primary"
+                size="sm"
+                icon={<FaPlus className="h-4 w-4" />}
+              />
+            </div>
+            {formData.labTests.length > 0 ? (
+              <ul className="space-y-2">
+                {formData.labTests.map((test, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center justify-between bg-blue-50 p-2 rounded-lg border border-blue-100"
+                  >
+                    <span className="text-sm text-gray-700">{test}</span>
+                    <Button
+                      onClick={() => handleRemoveLabTest(test)}
+                      title="Remove Test"
+                      variant="danger"
+                      size="sm"
+                      icon={<FaTrashAlt className="h-4 w-4" />}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-gray-500">No lab tests added</p>
+            )}
           </div>
 
           {/* Notes */}
@@ -399,6 +467,10 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
                   <div className="flex items-start space-x-2">
                     <FaExclamationTriangle className="mt-0.5 flex-shrink-0 text-yellow-400 w-4 h-4" />
                     <span className="text-sm">Add prescription items from inventory</span>
+                  </div>
+                  <div className="flex items-start space-x-2">
+                    <FaExclamationTriangle className="mt-0.5 flex-shrink-0 text-yellow-400 w-4 h-4" />
+                    <span className="text-sm">Add lab tests as needed (e.g., Blood Test)</span>
                   </div>
                 </div>
               </div>

@@ -245,127 +245,230 @@ export const updatePatientDetails = async (req, res) => {
   }
 };
 
-// add diagnosis for patient
 export const addDiagnosis = async (req, res) => {
   try {
     const doctorId = req.userId;
 
     const doctor = await User.findById(doctorId);
     if (!doctor) {
-      return res.status(404).json({ message: "Doctor not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Doctor not found" });
     }
 
-    const { visitId, symptoms, diagnosis, prescription, notes } = req.body;
+    const { visitId, symptoms, diagnosis, prescription, notes, labTests } =
+      req.body;
 
-    if (!symptoms || !diagnosis || !prescription) {
+    // Validate labTests if provided
+    if (labTests && !Array.isArray(labTests)) {
       return res
         .status(400)
-        .json({ message: "Please fill all the required fields" });
+        .json({
+          success: false,
+          message: "labTests must be an array of test names",
+        });
+    }
+    if (labTests) {
+      for (const test of labTests) {
+        if (typeof test !== "string" || !test.trim()) {
+          return res
+            .status(400)
+            .json({
+              success: false,
+              message: "Each lab test must be a non-empty string",
+            });
+        }
+      }
     }
 
     const visit = await Visit.findById(visitId);
     if (!visit) {
-      return res.status(404).json({ message: "Visit record not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Visit record not found" });
     }
 
+    // Prepare lab tests array
+    const labTestsArray = labTests
+      ? labTests.map((testName) => ({
+          testName: testName.trim(),
+          status: "Pending",
+        }))
+      : [];
+
+    // Push new diagnosis with lab tests
     visit.diagnoses.push({
       doctorId,
       symptoms,
       diagnosis,
       prescription,
       notes,
+      labTests: labTestsArray,
     });
+
     await visit.save();
 
-    res.status(201).json({ message: "Diagnosis added successfully", visit });
-  } catch (error) {
-    console.error("Error adding diagnosis:", error);
-    res.status(500).json({ message: "Internal server error" });
-  }
-};
-
-// updated diagnosis for patient
-export const updateDiagnosis = async (req, res) => {
-  try {
-    const { visitId, diagnosisId } = req.query;
-
-    const doctorId = req.userId; // Get the doctor ID from the request
-
-    const updateData = req.body;
-
-    const visit = await Visit.findById(visitId);
-    if (!visit) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Visit not found" });
-    }
-
-    const diagnosis = visit.diagnoses.id(diagnosisId);
-    if (!diagnosis) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Diagnosis not found" });
-    }
-
-    if (diagnosis.doctorId.toString() !== doctorId) {
-      return res.status(403).json({
-        success: false,
-        message: "You can only update your own diagnosis",
-      });
-    }
-
-    Object.assign(diagnosis, updateData);
-    await visit.save();
-
-    res.status(200).json({
+    res.status(201).json({
       success: true,
-      message: "Diagnosis updated successfully",
+      message: "Diagnosis added successfully",
       visit,
     });
   } catch (error) {
-    console.error("Error updating diagnosis:", error);
+    console.error("Error adding diagnosis:", error);
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: Object.values(error.errors).map((err) => err.message),
+      });
+    }
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
 
-// delete diagnosis for patient by the doctor who wrote it
-export const deleteDiagnosis = async (req, res) => {
+// Update diagnosis for patient
+export const updateDiagnosis = async (req, res) => {
   try {
-    const { visitId, diagnosisId } = req.query;
-
+    const { diagnosisId } = req.params;
     const doctorId = req.userId;
+    const { symptoms, diagnosis, prescription, notes, labTests } = req.body;
 
-    const visit = await Visit.findById(visitId);
+    // Validate labTests if provided
+    if (labTests !== undefined && !Array.isArray(labTests)) {
+      return res
+        .status(400)
+        .json({
+          success: false,
+          message: "labTests must be an array of test names",
+        });
+    }
+    if (labTests) {
+      for (const test of labTests) {
+        if (typeof test !== "string" || !test.trim()) {
+          return res
+            .status(400)
+            .json({
+              success: false,
+              message: "Each lab test must be a non-empty string",
+            });
+        }
+      }
+    }
+
+    // Prepare update data
+    const updateData = {};
+    if (symptoms !== undefined) updateData["diagnoses.$.symptoms"] = symptoms;
+    if (diagnosis !== undefined)
+      updateData["diagnoses.$.diagnosis"] = diagnosis;
+    if (prescription !== undefined)
+      updateData["diagnoses.$.prescription"] = prescription;
+    if (notes !== undefined) updateData["diagnoses.$.notes"] = notes;
+    if (labTests !== undefined) {
+      updateData["diagnoses.$.labTests"] = labTests.map((testName) => ({
+        testName: testName.trim(),
+        status: "Pending",
+      }));
+    }
+
+    // Find and update the diagnosis
+    const visit = await Visit.findOneAndUpdate(
+      {
+        "diagnoses._id": diagnosisId,
+        "diagnoses.doctorId": doctorId,
+      },
+      {
+        $set: updateData,
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
     if (!visit) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Visit not found" });
-    }
-
-    const diagnosis = visit.diagnoses.id(diagnosisId);
-    if (!diagnosis) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Diagnosis not found" });
-    }
-
-    if (diagnosis.doctorId.toString() !== doctorId) {
-      return res.status(403).json({
+      return res.status(404).json({
         success: false,
-        message: "You can only delete your own diagnosis",
+        message:
+          "Diagnosis not found or you don't have permission to update it",
       });
     }
 
-    visit.diagnoses.pull(diagnosisId);
-    await visit.save();
+    // Find the updated diagnosis
+    const updatedDiagnosis = visit.diagnoses.id(diagnosisId);
+
+    res.status(200).json({
+      success: true,
+      message: "Diagnosis updated successfully",
+      diagnosis: updatedDiagnosis,
+      visit,
+    });
+  } catch (error) {
+    console.error("Error updating diagnosis:", error);
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: Object.values(error.errors).map((err) => err.message),
+      });
+    }
+    res.status(500).json({ success: false, message: "Internal server error" });
+  }
+};
+
+// Delete diagnosis for patient by the doctor who wrote it
+export const deleteDiagnosis = async (req, res) => {
+  try {
+    const { diagnosisId } = req.params;
+    const doctorId = req.userId;
+
+    const visitWithDiagnosis = await Visit.findOne({
+      "diagnoses._id": diagnosisId,
+    });
+
+    if (!visitWithDiagnosis) {
+      return res.status(404).json({
+        success: false,
+        message: "Diagnosis not found",
+      });
+    }
+
+    if (
+      !visitWithDiagnosis.doctors
+        .map((_id) => doctorId.toString())
+        .includes(doctorId)
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "You don't have permission to delete this diagnosis",
+      });
+    }
+
+    const updatedVisit = await Visit.findOneAndUpdate(
+      { "diagnoses._id": diagnosisId },
+      {
+        $pull: {
+          diagnoses: {
+            _id: diagnosisId,
+            doctorId: doctorId,
+          },
+        },
+      },
+      { new: true },
+    );
 
     res.status(200).json({
       success: true,
       message: "Diagnosis deleted successfully",
-      visit,
+      visit: updatedVisit,
     });
   } catch (error) {
     console.error("Error deleting diagnosis:", error);
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid diagnosis ID format",
+      });
+    }
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
