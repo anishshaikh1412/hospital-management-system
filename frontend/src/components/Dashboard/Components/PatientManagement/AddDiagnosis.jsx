@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
   FaCheckCircle,
@@ -33,12 +33,10 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
   const [selectedItems, setSelectedItems] = useState([]);
   const [editingItem, setEditingItem] = useState(null);
   const [showInstructions, setShowInstructions] = useState(false);
-  const closeButtonRef = useRef(null);
 
   const getId = (obj) => obj?._id ?? obj?.id ?? obj?.productId ?? obj?.sku ?? obj?.uuid ?? null;
 
   useEffect(() => {
-    closeButtonRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onDiagnosisAdded();
@@ -127,7 +125,7 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
       );
     } else {
       setSelectedItems(
-        (prev) => +prev.map((item) => (getId(item) === getId(updatedItem) ? updatedItem : item))
+        (prev) => prev.map((item) => (getId(item) === getId(updatedItem) ? updatedItem : item))
       );
     }
   };
@@ -164,7 +162,6 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
           size="base"
           icon={<FaTimes />}
           className="text-white hover:bg-red-700"
-          // ref={closeButtonRef}
         />
       </div>
 
