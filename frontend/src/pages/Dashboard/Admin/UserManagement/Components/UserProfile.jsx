@@ -7,6 +7,7 @@ import {
   FaCheck,
   FaEdit,
   FaEnvelope,
+  FaExclamationTriangle,
   FaIdCard,
   FaMapMarkerAlt,
   FaPhone,
@@ -17,6 +18,7 @@ import { useParams } from 'react-router-dom';
 
 import Loading from '../../../../../components/Loader/Loading';
 import { Button } from '../../../../../components/UI/Button';
+import { Modal } from '../../../../../components/UI/Modal';
 import { BASE_URL } from '../../../../../config';
 import UserEditModal from './UserEditModal';
 
@@ -242,76 +244,40 @@ const UserProfile = () => {
 
       {/* Verification Modal */}
       {isVerificationModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-lg p-6 max-w-md w-full mx-4">
-            <h2 className="text-lg font-semibold mb-4">
-              {userData.isVerified ? 'Unverify User' : 'Verify User'}
-            </h2>
-            <p className="mb-4">
-              Are you sure you want to {userData.isVerified ? 'unverify' : 'verify'} this user?
-              <p className="text-sm text-gray-500 mt-2">
-                This action will{' '}
-                {userData.isVerified
-                  ? 'unverify and prevent them from accessing the system '
-                  : 'verify and allow them to access the system'}
-              </p>
-            </p>
-            <div className="flex justify-end gap-3">
-              <Button
-                title="Cancel"
-                variant="outline"
-                size="md"
-                onClick={closeVerificationModal}
-                disabled={updateLoading}
-              />
-              <Button
-                title={userData.isVerified ? 'Unverify' : 'Verify'}
-                variant="primary"
-                size="md"
-                onClick={toggleVerification}
-                disabled={updateLoading}
-                loading={updateLoading}
-                icon={userData.isVerified ? <FaTimes /> : <FaCheck />}
-                iconSize={16}
-                className={
-                  userData.isVerified
-                    ? 'bg-red-600 hover:bg-red-500'
-                    : 'bg-green-600 hover:bg-green-500'
-                }
-              />
-            </div>
-          </div>
-        </div>
+        <Modal
+          modalType={`${userData.isVerified ? 'danger' : 'primary'}`}
+          onClose={closeVerificationModal}
+          header={{ title: userData.isVerified ? 'Unverify User' : 'Verify User', icon: <FaExclamationTriangle /> }}
+          content={`Are you sure you want to ${
+            userData.isVerified ? 'unverify' : 'verify'
+          } this user?`}
+          button1Title="Cancel"
+          button1Click={closeVerificationModal}
+          button2Title={userData.isVerified ? 'Unverify' : 'Verify'}
+          button2Click={toggleVerification}
+          button2Disabled={updateLoading}
+          button2Loading={updateLoading}
+          button2Icon={userData.isVerified ? <FaTimes /> : <FaCheck />}
+          button2IconSize={16}
+        />
       )}
 
       {/* Deletion Modal */}
       {isDeleteModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg shadow-lg p-6 max-w-md w-full mx-4">
-            <h2 className="text-lg font-semibold mb-4">Delete User</h2>
-            <p className="mb-4">
-              Are you sure you want to delete this user? This action cannot be undone.
-            </p>
-            <div className="flex justify-end gap-3">
-              <Button
-                title="Cancel"
-                variant="outline"
-                size="md"
-                onClick={closeDeleteModal}
-                disabled={updateLoading}
-              />
-              <Button
-                title="Delete"
-                variant="danger"
-                size="md"
-                onClick={handleDelete}
-                disabled={updateLoading}
-                icon={<FaTrash />}
-                iconSize={16}
-              />
-            </div>
-          </div>
-        </div>
+        <Modal
+          modalType="danger"
+          onClose={closeDeleteModal}
+          header={{ title: 'Delete User', icon: <FaTrash /> }}
+          content={`Are you sure you want to delete the user "${userData.name}"? This action cannot be undone.`}
+          button1Title="Cancel"
+          button1Click={closeDeleteModal}
+          button2Title="Delete"
+          button2Click={handleDelete}
+          button2Disabled={updateLoading}
+          button2Loading={updateLoading}
+          button2Icon={<FaTrash />}
+          button2IconSize={16}
+        />
       )}
 
       {/* Profile Header */}
