@@ -71,11 +71,11 @@ const PaymentTable = ({ onPaymentSelect }) => {
 
   const columns = [
     { key: 'patientId.name', label: 'Patient Details' },
+    { key: 'actions', label: 'Actions' },
+    { key: 'paidAt', label: 'Date' },
     { key: 'visitId.visitType', label: 'Visit Type' },
     { key: 'amount', label: 'Amount' },
     { key: 'method', label: 'Payment Method' },
-    { key: 'paidAt', label: 'Date' },
-    { key: 'actions', label: 'Actions' },
   ];
 
   const filterOptions = [
@@ -96,7 +96,7 @@ const PaymentTable = ({ onPaymentSelect }) => {
     <tr key={payment._id} className="hover:bg-gray-50 transition duration-150">
       <td className="px-6 py-4">
         <div className="flex items-center">
-          <div className="bg-blue-100 p-2 rounded-full mr-3">
+          <div className="bg-blue-100 p-2 rounded-full mr-2">
             <FaMoneyBillWave className="text-blue-600 text-sm" />
           </div>
           <div>
@@ -105,10 +105,24 @@ const PaymentTable = ({ onPaymentSelect }) => {
                 {payment.patientId?.name || 'N/A'}
               </Link>
             </div>
-            <div className="text-xs text-gray-500">
-              ID: {payment.patientId?._id?.slice(-6) || 'N/A'}
-            </div>
+            <div className="text-xs text-gray-500">ID: {payment.patientId?._id || 'N/A'}</div>
           </div>
+        </div>
+      </td>
+      <td className="px-2 py-4 whitespace-nowrap text-left">
+        <Button
+          title="View Payment Details"
+          variant="outline"
+          size="sm"
+          onClick={() => onPaymentSelect(payment._id)}
+          icon={<FaEye className="mr-2" size={12} />}
+          className="text-blue-600 hover:text-blue-800 border-blue-200 hover:bg-blue-50"
+        />
+      </td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+        <div className="flex items-center">
+          <FaCalendarAlt className="mr-2 text-gray-400 text-xs" />
+          {formatDate(payment.paidAt)}
         </div>
       </td>
       <td className="px-6 py-4 whitespace-nowrap">
@@ -119,22 +133,6 @@ const PaymentTable = ({ onPaymentSelect }) => {
       </td>
       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
         {payment.method || 'N/A'}
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-        <div className="flex items-center">
-          <FaCalendarAlt className="mr-2 text-gray-400 text-xs" />
-          {formatDate(payment.paidAt)}
-        </div>
-      </td>
-      <td className="px-6 py-4 whitespace-nowrap text-center">
-        <Button
-          title="View Details"
-          variant="outline"
-          size="sm"
-          onClick={() => onPaymentSelect(payment._id)}
-          icon={<FaEye className="mr-2" size={12} />}
-          className="text-blue-600 hover:text-blue-800 border-blue-200 hover:bg-blue-50"
-        />
       </td>
     </tr>
   );

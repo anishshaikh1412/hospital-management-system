@@ -50,7 +50,7 @@ const IssueTable = ({ onIssueUpdated }) => {
       const data = await response.json();
       setIssues(data.issues || []);
       setTotalPages(data.totalPages || 1);
-      setTotalItems(data.totalItems || data.issues.length);
+      setTotalItems(data.totalItems || data?.issues?.length);
     } catch (error) {
       toast.error('Error fetching issues');
       console.error('Fetch Error:', error);

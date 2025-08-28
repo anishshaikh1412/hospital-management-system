@@ -20,23 +20,26 @@ const ProductTab = () => {
         icon={<FaPills />}
       />
 
-      <div className="w-full p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-        {role === 'admin' || role === 'pharmacist' ? (
-          <Button
-            title="Add Product Item"
-            variant="primary"
-            onClick={() => navigate(`/${role}/dashboard/products/add`)}
-            icon={<FaPills />}
-          />
-        ) : null}
-        {role === 'admin' || role === 'pharmacist' || role === 'labtechnician' ? (
-          <Button
-            title="Inventory Analytics"
-            variant="primary"
-            onClick={() => navigate(`/${role}/dashboard/products/stats`)}
-            icon={<FaStackOverflow />}
-          />
-        ) : null}
+      <div className="w-full p-4 flex flex-row justify-center gap-6">
+        {(role === 'admin' || role === 'pharmacist' || role === 'labtechnician') && (
+          <>
+            <Button
+              title="Add Product Item"
+              variant="primary"
+              size="lg"
+              onClick={() => navigate(`/${role}/dashboard/products/add`)}
+              icon={<FaPills />}
+            />
+
+            <Button
+              title="Inventory Analytics"
+              variant="primary"
+              size="lg"
+              onClick={() => navigate(`/${role}/dashboard/products/stats`)}
+              icon={<FaStackOverflow />}
+            />
+          </>
+        )}
       </div>
 
       <ProductTable refresh={refresh} />

@@ -261,22 +261,18 @@ export const addDiagnosis = async (req, res) => {
 
     // Validate labTests if provided
     if (labTests && !Array.isArray(labTests)) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "labTests must be an array of test names",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "labTests must be an array of test names",
+      });
     }
     if (labTests) {
       for (const test of labTests) {
         if (typeof test !== "string" || !test.trim()) {
-          return res
-            .status(400)
-            .json({
-              success: false,
-              message: "Each lab test must be a non-empty string",
-            });
+          return res.status(400).json({
+            success: false,
+            message: "Each lab test must be a non-empty string",
+          });
         }
       }
     }
@@ -335,22 +331,18 @@ export const updateDiagnosis = async (req, res) => {
 
     // Validate labTests if provided
     if (labTests !== undefined && !Array.isArray(labTests)) {
-      return res
-        .status(400)
-        .json({
-          success: false,
-          message: "labTests must be an array of test names",
-        });
+      return res.status(400).json({
+        success: false,
+        message: "labTests must be an array of test names",
+      });
     }
     if (labTests) {
       for (const test of labTests) {
         if (typeof test !== "string" || !test.trim()) {
-          return res
-            .status(400)
-            .json({
-              success: false,
-              message: "Each lab test must be a non-empty string",
-            });
+          return res.status(400).json({
+            success: false,
+            message: "Each lab test must be a non-empty string",
+          });
         }
       }
     }

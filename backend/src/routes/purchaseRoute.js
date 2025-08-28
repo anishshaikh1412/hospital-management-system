@@ -26,7 +26,10 @@ import {
 } from "../middleware/validations/zodValidator.js";
 
 const router = express.Router();
-router.use(authenticate, authorize("admin", "pharmacist"));
+router.use(
+  authenticate,
+  authorize("admin", "pharmacist", "doctor", "labtechnician"),
+);
 
 router.post("/add", validateBody(purchaseSchema), createPurchase);
 router.put(

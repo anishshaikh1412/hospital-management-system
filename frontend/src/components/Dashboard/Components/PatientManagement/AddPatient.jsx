@@ -223,7 +223,13 @@ const AddPatient = ({ onPatientAdded }) => {
 
               <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3 mt-6">
                 <Button onClick={toggleForm} variant="danger" title="Cancel" />
-                <Button type="submit" variant="primary" title="Add Patient" />
+                <Button
+                  type="submit"
+                  variant="primary"
+                  title="Add Patient"
+                  icon={<FaHospitalUser />}
+                  iconSize={20}
+                />
               </div>
             </form>
           </div>

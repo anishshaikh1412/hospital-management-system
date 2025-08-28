@@ -21,7 +21,10 @@ import {
 
 const router = express.Router();
 
-router.use(authenticate, authorize("admin", "pharmacist"));
+router.use(
+  authenticate,
+  authorize("admin", "pharmacist", "doctor", "labtechnician"),
+);
 
 router.post("/add", validateBody(supplierSchema), createSupplier);
 router.get("/", validateQuery(supplierSearchQuerySchema), getAllSuppliers);

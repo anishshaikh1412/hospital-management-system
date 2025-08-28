@@ -9,7 +9,7 @@ const authRoutes = ['/auth/', '/login'];
 
 const notFoundRoutes = ['/404', '/*'];
 
-const roleRoutes = ['/doctor/', '/admin/', '/receptionist/', '/pharmacist/', '/lab-technician/'];
+const roleRoutes = ['/doctor/', '/admin/', '/receptionist/', '/pharmacist/', '/labtechnician/'];
 
 const roleBasedRoutes = [...roleRoutes, ...authRoutes, ...notFoundRoutes];
 

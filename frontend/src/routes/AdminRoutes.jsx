@@ -16,10 +16,10 @@ import AddItem from '../pages/Dashboard/Common/ProductTab/AddItem';
 import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboard';
 import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
-import ProtectedRoute from './ProtectedRoute';
 import PurchaseTab from '../pages/Dashboard/Common/PurchaseTab';
-import PurchaseProfile from '../pages/Dashboard/Common/PurchaseTab/PurchaseProfile';
 import PurchaseDashboard from '../pages/Dashboard/Common/PurchaseTab/PurchaseDashboard';
+import PurchaseProfile from '../pages/Dashboard/Common/PurchaseTab/PurchaseProfile';
+import ProtectedRoute from './ProtectedRoute';
 
 const AdminRoutes = () => {
   return (

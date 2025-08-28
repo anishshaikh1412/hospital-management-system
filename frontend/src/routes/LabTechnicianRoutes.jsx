@@ -5,11 +5,12 @@ import IssueTab from '../pages/Dashboard/Common/IssueTab';
 import PatientTab from '../pages/Dashboard/Common/PatientTab';
 import PatientProfile from '../pages/Dashboard/Common/PatientTab/PatientProfile';
 import ProductTab from '../pages/Dashboard/Common/ProductTab';
+import AddItem from '../pages/Dashboard/Common/ProductTab/AddItem';
+import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboard';
 import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import LabTechnicianDashboard from '../pages/Dashboard/LabTechnician/LabTechnicianDashboard';
 import ProtectedRoute from './ProtectedRoute';
-
 const AdminRoutes = () => {
   return (
     <Routes>
@@ -28,8 +29,8 @@ const AdminRoutes = () => {
         <Route path="dashboard/tests" element={<div>Manage Tests</div>} />
         <Route path="dashboard/products" element={<ProductTab />} />
         <Route path="dashboard/products/:id" element={<ProductDetails />} />
-
-        {/* <Route path="dashboard/notifications" element={<div>Manage Notifications</div>} /> */}
+        <Route path="dashboard/products/stats" element={<InventoryStats />} />
+        <Route path="dashboard/products/add" element={<AddItem />} />
         <Route path="dashboard/issues" element={<IssueTab />} />
         <Route path="dashboard/profile" element={<Profile />} />
         <Route path="dashboard/settings" element={<div>Settings</div>} />

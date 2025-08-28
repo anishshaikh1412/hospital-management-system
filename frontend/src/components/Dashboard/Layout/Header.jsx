@@ -2,10 +2,11 @@
 /* eslint-disable no-unused-vars */
 import { useContext, useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
+import { FaSignOutAlt } from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { authContext } from '../../../context/AuthContext';
-import { Button } from '../../UI/Button';
+import { Modal } from '../../UI/Modal';
 import BreadcrumbNavigation from './Components/BreadcrumbNavigation';
 import ContextualInfoCard from './Components/ContextualInfoCard';
 import ProfileDropdown from './Components/ProfileDropdown';
@@ -213,16 +214,19 @@ const Header = () => {
 
       {/* Logout Confirmation Modal */}
       {showLogoutModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-md p-6 w-full max-w-md shadow-md">
-            <h2 className="text-lg font-bold text-gray-800 mb-4">Confirm Logout</h2>
-            <p className="text-gray-700 mb-6">Are you sure you want to log out?</p>
-            <div className="flex justify-end gap-3">
-              <Button title="Cancel" onClick={() => setShowLogoutModal(false)} variant="outline" />
-              <Button title="Logout" onClick={confirmLogout} variant="danger" />
-            </div>
-          </div>
-        </div>
+        <Modal
+          modalType="danger"
+          header={{
+            title: 'Confirm Logout',
+            icon: <FaSignOutAlt />,
+          }}
+          content={'Are you sure you want to logout?'}
+          button1Title="Cancel"
+          button1Click={() => setShowLogoutModal(false)}
+          button2Title="Logout"
+          button2Click={confirmLogout}
+          onClose={() => setShowLogoutModal(false)}
+        />
       )}
     </>
   );

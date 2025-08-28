@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react';
 import { FaMoneyCheckAlt } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import PaymentTable from '../../../../components/Dashboard/Components/PaymentManagement/PaymentTable';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
@@ -11,9 +11,11 @@ import PaymentPatientProfile from './PaymentPatientProfile';
 const PaymentTab = () => {
   const [selectedPaymentId, setSelectedPaymentId] = useState(null);
   const { role } = useContext(authContext);
+  const navigate = useNavigate();
 
   const handlePaymentSelect = (id) => setSelectedPaymentId(id);
   const handleCloseProfile = () => setSelectedPaymentId(null);
+  const handleNavigate = (path) => navigate(path);
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden space-y-4">
@@ -23,19 +25,18 @@ const PaymentTab = () => {
         icon={<FaMoneyCheckAlt />}
       />
       <div className="w-full p-4 border-b border-gray-200">
-        {role === 'admin' && (
-          <Link to="/admin/dashboard/payments/stats">
-            <Button
-              variant="primary"
-              title="View Payment Stats"
-              icon={<FaMoneyCheckAlt />}
-              className="w-full"
-            />
-          </Link>
+        {(role === 'admin' || role === 'receptionist') && (
+          <Button
+            variant="primary"
+            title="View Payment Stats"
+            icon={<FaMoneyCheckAlt />}
+            className="w-full"
+            onClick={() => handleNavigate(`/${role}/dashboard/payments/stats`)}
+          />
         )}
       </div>
 
-      <div className="overflow-x-hidden space-y-4">
+      <div className="overflow-x-hidden space-y-0">
         <PaymentTable onPaymentSelect={handlePaymentSelect} />
         {selectedPaymentId && (
           <PaymentPatientProfile paymentId={selectedPaymentId} onClose={handleCloseProfile} />

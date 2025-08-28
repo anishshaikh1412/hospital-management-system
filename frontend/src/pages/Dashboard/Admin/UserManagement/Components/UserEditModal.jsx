@@ -8,6 +8,7 @@ import { BASE_URL } from '../../../../../config';
 
 const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
   const [editFormData, setEditFormData] = useState({
+    _id: userData._id || '',
     name: userData.name || '',
     email: userData.email || '',
     phoneNumber: userData.phoneNumber || '',
@@ -23,6 +24,7 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
   });
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
+  const id = userData._id;
 
   const validateForm = () => {
     const newErrors = {};
@@ -41,8 +43,8 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
     }
     setSubmitting(true);
     try {
-      const response = await fetch(`${BASE_URL}/admin/user/${userData._id}`, {
-        method: 'PATCH',
+      const response = await fetch(`${BASE_URL}/admin/user/${id}`, {
+        method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(editFormData),
@@ -72,7 +74,7 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-white rounded-xl shadow-2xl max-w-7xl w-full max-h-[95vh] overflow-y-auto">
         {/* Modal Header */}
         <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-t-xl">
           <div className="flex justify-between items-center">
@@ -82,11 +84,10 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
             </h2>
             <Button
               title="Close"
-              variant="ghost"
+              variant="danger"
               onClick={onClose}
               icon={<FaTimes />}
               iconSize={16}
-              className="text-white hover:bg-white/20 rounded-full p-2"
               aria-label="Close edit user modal"
             />
           </div>
@@ -100,6 +101,21 @@ const UserEditModal = ({ userData, onClose, onUserUpdated }) => {
               Personal Details
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="id" className="text-sm font-medium text-gray-700 block mb-1">
+                  Id <span className="ml-3 text-red-500">* Cannot be changed</span>
+                </label>
+                <input
+                  id="id"
+                  type="text"
+                  value={editFormData._id}
+                  className={`w-full px-4 py-3 border ${'border-gray-300'} rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all duration-300 hover:border-blue-400`}
+                  required
+                  aria-label="User Id"
+                  placeholder="User Id"
+                  disabled
+                />
+              </div>
               <div>
                 <label htmlFor="name" className="text-sm font-medium text-gray-700 block mb-1">
                   Name <span className="text-red-500">*</span>

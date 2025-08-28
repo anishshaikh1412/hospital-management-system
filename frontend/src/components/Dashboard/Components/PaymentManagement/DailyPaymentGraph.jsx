@@ -146,7 +146,7 @@ const DailyPaymentGraph = () => {
         padding: 10,
         cornerRadius: 6,
         callbacks: {
-          label: (context) => `$${context.raw.toLocaleString()}`,
+          label: (context) => `₹${context.raw.toLocaleString()}`,
         },
       },
     },

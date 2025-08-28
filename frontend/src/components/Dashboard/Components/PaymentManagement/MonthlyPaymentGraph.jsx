@@ -90,7 +90,7 @@ const MonthlyPaymentSummary = () => {
         beginAtZero: true,
         title: {
           display: true,
-          text: 'Total Amount ($)',
+          text: 'Total Amount (₹)',
           color: '#4B5563',
           font: { weight: 'bold' },
         },

@@ -191,12 +191,11 @@ const UserProfile = () => {
           <p className="mt-4 text-gray-500">User not found</p>
           <Button
             title="Go Back"
-            variant="ghost"
+            variant="outline"
             size="md"
             onClick={() => window.history.back()}
             icon={<FaArrowLeft />}
             iconSize={16}
-            className="mt-4 bg-blue-50 text-blue-600 hover:bg-blue-100"
           />
         </div>
       </div>
@@ -372,6 +371,13 @@ const UserProfile = () => {
               <h3 className="text-lg font-semibold text-gray-700">Personal Information</h3>
             </div>
             <div className="p-4 space-y-4">
+              <div className="flex items-start">
+                <FaIdCard className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
+                <div>
+                  <p className="text-sm text-gray-500">User Id</p>
+                  <p className="text-gray-700">{userData._id || notProvided}</p>
+                </div>
+              </div>
               <div className="flex items-start">
                 <FaEnvelope className="w-5 h-5 text-gray-400 mt-0.5 mr-3" />
                 <div>

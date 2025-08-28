@@ -7,14 +7,13 @@ import {
   FaMapMarkerAlt,
   FaPencilAlt,
   FaPhone,
-  FaSync,
-  FaTimes,
   FaTrashAlt,
   FaUser,
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
 import { Button } from '../../../../../components/UI/Button';
+import { Modal } from '../../../../../components/UI/Modal';
 import { BASE_URL } from '../../../../../config';
 import PatientEditModal from './PatientEditModal';
 
@@ -236,30 +235,21 @@ const PatientCard = ({ patient, onUpdatePatient }) => {
         </div>
 
         {deleteModal && (
-          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-2 sm:p-4">
-            <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
-              <h2 className="text-xl font-semibold mb-4">Delete Patient</h2>
-              <p className="text-gray-700 mb-6">
-                Are you sure you want to delete this patient? This action cannot be undone. Its
-                visits, diagnosis, and other related data will also be deleted.
-              </p>
-              <div className="flex justify-end space-x-3">
-                <Button
-                  title="Cancel"
-                  variant="ghost"
-                  onClick={() => setDeleteModal(false)}
-                  icon={<FaTimes />}
-                />
-                <Button
-                  title="Delete"
-                  variant="danger"
-                  onClick={handleDelete}
-                  loading={isLoading}
-                  icon={isLoading ? <FaSync /> : <FaTrashAlt />}
-                />
-              </div>
-            </div>
-          </div>
+          <Modal
+            modalType="danger"
+            header={{
+              title: 'Confirm Deletion',
+              icon: <FaTrashAlt />,
+            }}
+            content={`Are you sure you want to delete patient "${patient.name}"? This action cannot be undone.`}
+            button1Title="Cancel"
+            button1Click={() => setDeleteModal(false)}
+            button2Title="Delete"
+            button2Click={handleDelete}
+            button2Loading={isLoading}
+            button2Disabled={isLoading}
+            onClose={() => setDeleteModal(false)}
+          />
         )}
       </div>
 

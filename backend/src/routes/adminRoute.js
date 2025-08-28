@@ -41,11 +41,12 @@ router.post(
 );
 
 // Update user
-router.patch(
+router.put(
   "/user/:id",
   validateParams(userIdParamSchema, { errorMessage: "Invalid user ID" }),
   updateUser,
 );
+
 // Delete user
 router.delete(
   "/user/:id",

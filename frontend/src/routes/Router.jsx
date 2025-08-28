@@ -47,7 +47,7 @@ const Router = () => {
       <Route path="/admin/*" element={<AdminRoutes />} />
       <Route path="/doctor/*" element={<DoctorRoutes />} />
       <Route path="/pharmacist/*" element={<PharmacistRoutes />} />
-      <Route path="/lab-technician/*" element={<LabTechnicianRoutes />} />
+      <Route path="/labtechnician/*" element={<LabTechnicianRoutes />} />
       <Route path="/receptionist/*" element={<ReceptionistRoutes />} />
 
       <Route path="/" element={<Home />} />

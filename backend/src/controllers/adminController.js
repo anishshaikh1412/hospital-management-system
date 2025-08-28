@@ -40,7 +40,8 @@ export const addUser = async (req, res) => {
 
 // Admin updates the user details
 export const updateUser = async (req, res) => {
-  const { userId } = req.params;
+  const userId = req.params.id || req.query.id;
+  console.log("Updating user with ID:", userId);
   const {
     name,
     email,
@@ -202,7 +203,7 @@ export const getUser = async (req, res) => {
     }
 
     const userDetails = await UserDetails.findById(user.userDetailsId)
-      .select("-__v -createdAt -updatedAt -userId")
+      .select("-__v -createdAt -updatedAt ")
       .lean();
 
     const userInfo = {

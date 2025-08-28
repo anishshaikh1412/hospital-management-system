@@ -22,7 +22,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 
 import Logo from '../../../assets/icon.svg';
 import { authContext } from '../../../context/AuthContext';
-import { Button } from '../../UI/Button';
+import { Modal } from '../../UI/Modal';
 
 const Sidebar = () => {
   const { role, handleLogout } = useContext(authContext);
@@ -88,11 +88,11 @@ const Sidebar = () => {
   const menuItems = {
     admin: [
       { path: '/admin/dashboard/home', icon: <FaChartPie />, label: 'Home' },
-      { path: '/admin/dashboard/users', icon: <FaUserCircle />, label: 'User' },
+      { path: '/admin/dashboard/users', icon: <FaUserCircle />, label: 'Users' },
       { path: '/admin/dashboard/patients', icon: <FaUserFriends />, label: 'Patients' },
       { path: '/admin/dashboard/payments', icon: <FaCreditCard />, label: 'Payments' },
-      { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Product' },
-      { path: '/admin/dashboard/purchases', icon: <FaMoneyBillWaveAlt />, label: 'Purchase' },
+      { path: '/admin/dashboard/products', icon: <FaPills />, label: 'Products' },
+      { path: '/admin/dashboard/purchases', icon: <FaMoneyBillWaveAlt />, label: 'Purchases' },
       { path: '/admin/dashboard/issues', icon: <FaExclamationTriangle />, label: 'Issues' },
       { path: '/admin/dashboard/profile', icon: <FaUser />, label: 'Profile' },
       { path: '/admin/dashboard/settings', icon: <FaCog />, label: 'Settings' },
@@ -123,17 +123,17 @@ const Sidebar = () => {
       { path: '/pharmacist/dashboard/settings', icon: <FaCog />, label: 'Settings' },
     ],
     labtechnician: [
-      { path: '/lab-technician/dashboard/home', icon: <FaChartPie />, label: 'Dashboard' },
-      { path: '/lab-technician/dashboard/patients', icon: <FaUserCircle />, label: 'Patients' },
-      { path: '/lab-technician/dashboard/tests', icon: <FaFlask />, label: 'Test Results' },
-      { path: '/lab-technician/dashboard/products', icon: <FaPills />, label: 'Product' },
+      { path: '/labtechnician/dashboard/home', icon: <FaChartPie />, label: 'Dashboard' },
+      { path: '/labtechnician/dashboard/patients', icon: <FaUserCircle />, label: 'Patients' },
+      { path: '/labtechnician/dashboard/tests', icon: <FaFlask />, label: 'Test Results' },
+      { path: '/labtechnician/dashboard/products', icon: <FaPills />, label: 'Product' },
       {
-        path: '/lab-technician/dashboard/issues',
+        path: '/labtechnician/dashboard/issues',
         icon: <FaExclamationTriangle />,
         label: 'Issues',
       },
-      { path: '/lab-technician/dashboard/profile', icon: <FaUser />, label: 'Profile' },
-      { path: '/lab-technician/dashboard/settings', icon: <FaCog />, label: 'Settings' },
+      { path: '/labtechnician/dashboard/profile', icon: <FaUser />, label: 'Profile' },
+      { path: '/labtechnician/dashboard/settings', icon: <FaCog />, label: 'Settings' },
     ],
     receptionist: [
       { path: '/receptionist/dashboard/home', icon: <FaChartPie />, label: 'Home' },
@@ -246,16 +246,17 @@ const Sidebar = () => {
       </aside>
 
       {showLogoutModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-xl p-6 w-full max-w-md shadow-md">
-            <h2 className="text-lg font-bold text-gray-800 mb-4">Confirm Logout</h2>
-            <p className="text-gray-700 mb-6">Are you sure you want to log out?</p>
-            <div className="flex justify-end gap-3">
-              <Button title="Cancel" onClick={() => setShowLogoutModal(false)} variant="outline" />
-              <Button title="Logout" onClick={handleLogoutClick} variant="danger" />
-            </div>
-          </div>
-        </div>
+        <Modal
+          modalType="danger"
+          header={{ title: 'Confirm Logout', icon: <FaSignOutAlt /> }}
+          content="Are you sure you want to logout?"
+          button1Title="Cancel"
+          button1Click={() => setShowLogoutModal(false)}
+          button2Title="Logout"
+          button2Click={handleLogoutClick}
+          styles={{ buttonVariant: 'danger' }}
+          onClose={() => setShowLogoutModal(false)}
+        />
       )}
     </>
   );

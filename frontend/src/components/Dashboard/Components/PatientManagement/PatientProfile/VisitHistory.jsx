@@ -14,6 +14,7 @@ import {
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
+import { Modal } from '../../../../UI/Modal';
 import AssignDoctorModal from './AssignDoctorModal';
 import DiagnosisModal from './DiagnosisModal';
 import ScheduleVisitModal from './ScheduleVisitModal';
@@ -337,82 +338,43 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
 
       {/* Unassign Confirmation Modal */}
       {isUnassignModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg max-w-md w-full mx-4 shadow-xl overflow-hidden">
-            <div className="bg-red-50 p-4 border-b border-red-100">
-              <div className="flex items-center">
-                <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-3">
-                  <FaExclamationTriangle className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900">Confirm Doctor Un-assignment</h3>
-              </div>
-            </div>
-            <div className="p-6">
-              <p className="mb-6 text-gray-700">
-                Are you sure you want to unassign{' '}
-                <span className="font-semibold text-primaryColor">Dr. {selectedDoctor?.name}</span>{' '}
-                from this visit? This action cannot be undone.
-              </p>
-              <div className="flex justify-end gap-3">
-                <Button
-                  title="Cancel"
-                  variant="ghost"
-                  onClick={() => setIsUnassignModalOpen(false)}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
-                />
-                <Button
-                  title="Unassign Doctor"
-                  variant="danger"
-                  onClick={handleUnassignClick}
-                  disabled={isLoading}
-                  loading={isLoading}
-                  icon={<FaUserTimes />}
-                  iconSize={12}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <Modal
+          onClose={() => setIsUnassignModalOpen(false)}
+          modalType="danger"
+          header={{
+            title: 'Confirm Un-Assignment',
+            icon: <FaExclamationTriangle />,
+          }}
+          content={`Are you sure you want to unassign Dr. ${selectedDoctor?.name} from this visit?`}
+          button1Title="Cancel"
+          button1Click={() => setIsUnassignModalOpen(false)}
+          button2Title="Unassign"
+          button2Click={handleUnassignClick}
+          button2Disabled={isLoading}
+          button2Loading={isLoading}
+        />
       )}
 
       {/* Delete Visit Confirmation Modal */}
       {isDeleteModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg max-w-md w-full mx-4 shadow-xl overflow-hidden">
-            <div className="bg-red-50 p-4 border-b border-red-100">
-              <div className="flex items-center">
-                <div className="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 mr-3">
-                  <FaExclamationTriangle className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-bold text-gray-900">Confirm Visit Deletion</h3>
-              </div>
-            </div>
-            <div className="p-6">
-              <p className="mb-6 text-gray-700">
-                Are you sure you want to delete this visit? This action cannot be undone.
-              </p>
-              <div className="flex justify-end gap-3">
-                <Button
-                  title="Cancel"
-                  variant="ghost"
-                  onClick={() => setIsDeleteModalOpen(false)}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 shadow-sm hover:shadow transform hover:scale-[1.02]"
-                />
-                <Button
-                  title="Delete Visit"
-                  variant="danger"
-                  onClick={handleDeleteClick}
-                  disabled={isLoading}
-                  loading={isLoading}
-                  icon={<FaTrash />}
-                  iconSize={12}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-700 shadow-sm hover:shadow transform hover:scale-[1.02]"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <Modal
+          onClose={() => setIsDeleteModalOpen(false)}
+          modalType="danger"
+          header={{
+            title: 'Confirm Visit Deletion',
+            icon: <FaTrash />,
+          }}
+          content={`Are you sure you want to delete this visit? This action cannot be undone.`}
+          button1Title="Cancel"
+          button1Click={() => setIsDeleteModalOpen(false)}
+          button2Title="Delete Visit"
+          button2Click={handleDeleteClick}
+          button2Variant="danger"
+          button2Disabled={isLoading}
+          button2Loading={isLoading}
+          button2Icon={<FaTrash />}
+          button2IconSize={12}
+        />
       )}
 
       {/* Diagnosis Details Modal */}

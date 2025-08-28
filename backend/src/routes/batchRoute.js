@@ -25,7 +25,10 @@ import {
 
 const router = express.Router();
 
-router.use(authenticate, authorize("admin", "pharmacist"));
+router.use(
+  authenticate,
+  authorize("admin", "pharmacist", "doctor", "labtechnician"),
+);
 
 // Batch Routes
 router.post("/add", validateBody(batchSchema), createBatch);

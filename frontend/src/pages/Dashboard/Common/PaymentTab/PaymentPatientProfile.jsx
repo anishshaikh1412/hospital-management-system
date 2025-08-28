@@ -70,7 +70,7 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-gray-900 bg-opacity-60 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[95vh] overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-7xl max-h-[95vh] overflow-hidden">
         {/* Header */}
         <div className="bg-blue-600 text-white p-6 flex justify-between items-center">
           <h2 id="payment-modal-title" className="text-2xl font-bold flex items-center gap-3">

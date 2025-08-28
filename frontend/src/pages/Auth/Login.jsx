@@ -21,7 +21,7 @@ const Login = () => {
       admin: '/admin/dashboard/home',
       receptionist: '/receptionist/dashboard/home',
       pharmacist: '/pharmacist/dashboard/home',
-      labtechnician: '/lab-technician/dashboard/home',
+      labtechnician: '/labtechnician/dashboard/home',
     };
 
     const redirectPath = rolePaths[role] || '/';
