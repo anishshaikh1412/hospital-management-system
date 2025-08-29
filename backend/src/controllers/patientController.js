@@ -5,7 +5,7 @@ import User from "../models/userSchema.js";
 import Visit from "../models/visitSchema.js";
 
 // register a new patient by receptionist or doctor
-export const registerPatient = async (req, res) => {
+export const addPatient = async (req, res) => {
   try {
     const {
       name,
@@ -13,27 +13,17 @@ export const registerPatient = async (req, res) => {
       gender,
       dob,
       address,
+      village,
       city,
       district,
       state,
       pinCode,
       bloodGroup,
-    } = req.body;
-    if (
-      !name ||
-      !phoneNumber ||
-      !gender ||
-      !dob ||
-      !address ||
-      !pinCode ||
-      !bloodGroup
-    ) {
-      return res.status(400).json({ message: "Please fill all the fields" });
-    }
+    } = req.body;    
 
     let patient = await Patient.findOne({ phoneNumber });
     if (patient) {
-      return res.status(400).json({ message: "Patient already exists" });
+      return res.status(400).json({ message: "Patient already exists with this phone number" });
     }
 
     patient = new Patient({
@@ -42,36 +32,16 @@ export const registerPatient = async (req, res) => {
       gender,
       dob,
       address,
+      village,
       city,
       district,
       state,
       pinCode,
       bloodGroup,
     });
-    await patient.save();
+    await patient.save();   
 
-    const feeConfig = await FeeConfig.findOne({ name: "Registration" });
-    const charge = feeConfig?.amount ?? 1000;
-
-    const newVisit = new Visit({
-      patientId: patient._id,
-      doctorIds: [],
-      visitType: "Registration",
-    });
-    await newVisit.save();
-
-    const newPayment = new Payment({
-      patientId: patient._id,
-      visitId: newVisit._id,
-      amount: charge,
-      method: "Cash",
-    });
-    await newPayment.save();
-
-    patient.activeVisitId = newVisit._id;
-    await patient.save();
-
-    res.status(201).json({ message: "Patient registered successfully" });
+    res.status(201).json({ message: "Patient added successfully" });
   } catch (error) {
     res
       .status(500)
@@ -101,12 +71,8 @@ export const deletePatient = async (req, res) => {
 // add new visit for patient
 export const addVisit = async (req, res) => {
   try {
-    const { patientId, visitType } = req.query;
-
-    if (!patientId || !visitType) {
-      return res.status(400).json({ message: "Please fill all the fields" });
-    }
-
+    const { patientId, visitType, paymentMethod } = req.query;
+   
     const patient = await Patient.findById(patientId);
     if (!patient) {
       return res.status(404).json({ message: "Patient not found" });
@@ -126,7 +92,7 @@ export const addVisit = async (req, res) => {
       patientId,
       visitId: newVisit._id,
       amount: charge,
-      method: "Cash",
+      method: paymentMethod || "Cash",
     });
     await newPayment.save();
 
@@ -145,6 +111,26 @@ export const addVisit = async (req, res) => {
       message: "Internal Server Error",
       error: error.message,
     });
+  }
+};
+
+export const getVisit = async (req, res) => {
+  try {
+    const { visitId } = req.params;
+
+    // Either use lean (already a POJO)…
+    const visit = await Visit.findById(visitId).lean();
+    if (!visit) return res.status(404).json({ success: false, message: 'Visit not found' });
+
+    const payment = await Payment.findOne({ visitId });  
+
+    return res.status(200).json({
+      success: true,
+      data: { ...visit, payment: payment ?? null },
+    });
+  } catch (err) {
+    console.error('Error fetching visit details:', err);
+    res.status(500).json({ success: false, message: 'Internal Server Error' });
   }
 };
 
@@ -176,42 +162,6 @@ export const deleteVisit = async (req, res) => {
     });
   } catch (error) {
     console.error("Error deleting visit:", error);
-    res.status(500).json({ success: false, message: "Internal Server Error" });
-  }
-};
-
-// renew patient registration
-export const renewPatient = async (req, res) => {
-  try {
-    const { patientId, doctorIds } = req.body;
-
-    const patient = await Patient.findById(patientId);
-    if (!patient) {
-      return res
-        .status(404)
-        .json({ success: false, message: "Patient not found" });
-    }
-
-    // Create a new renewal visit record
-    const renewalVisit = new Visit({
-      patientId,
-      doctorIds,
-      visitType: "Renewal",
-    });
-
-    await renewalVisit.save();
-
-    // Update patient's active visit ID & validUntil field
-    patient.activeVisitId = renewalVisit._id;
-    await patient.save();
-
-    res.status(200).json({
-      success: true,
-      message: "Patient registration renewed successfully",
-      visit: renewalVisit,
-    });
-  } catch (error) {
-    console.error("Error renewing patient registration:", error);
     res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };

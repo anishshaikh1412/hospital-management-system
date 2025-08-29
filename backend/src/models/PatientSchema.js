@@ -6,6 +6,7 @@ const patientSchema = new mongoose.Schema({
   gender: { type: String, enum: ["male", "female", "other"], required: true },
   dob: { type: Date, required: true },
   address: { type: String },
+  village: { type: String },
   city: { type: String },
   district: { type: String },
   state: { type: String },

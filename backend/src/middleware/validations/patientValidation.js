@@ -21,22 +21,18 @@ export const doctorAssignQuerySchema = z.object({
 });
 
 // Body
-export const registerPatientSchema = z.object({
+export const addPatientSchema = z.object({
   name: z.string().min(1),
   phoneNumber: z.string().min(10),
   gender: z.string(),
   dob: z.string().optional(),
-  address: z.string().min(1),
+  address: z.string().optional(),
+  village: z.string().optional(),
   city: z.string().optional(),
   district: z.string().optional(),
   state: z.string().optional(),
   pinCode: z.string().min(4),
   bloodGroup: z.string().min(1),
-});
-
-export const renewPatientSchema = z.object({
-  patientId: z.string().length(24),
-  doctorIds: z.array(z.string().length(24)),
 });
 
 export const updatePatientSchema = z.object({

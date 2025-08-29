@@ -21,7 +21,7 @@ const PatientTab = () => {
       />
       {(role === 'receptionist' || role === 'admin') && (
         <div className="p-2 space-y-4">
-          <AddPatient refresh={refresh} onPatientAdded={() => setRefresh(!refresh)} />
+          <AddPatient onPatientAdded={() => setRefresh(!refresh)} />
         </div>
       )}
       <PatientTable refresh={refresh} />

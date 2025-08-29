@@ -90,7 +90,6 @@ const Modal = ({
         className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden transform transition-all duration-300 scale-100"
       >
         {/* Header */}
-        {/* Header */}
         <div
           className={`p-4 border-b ${styles.bgColor} ${styles.borderColor} flex items-center justify-between`}
         >
@@ -119,7 +118,7 @@ const Modal = ({
 
         {/* Body */}
         <div className="p-6">
-          <p className="mb-6 text-gray-900 text-base leading-relaxed">{content}</p>
+          <p className="mb-4 text-gray-900 text-base leading-relaxed">{content}</p>
         </div>
 
         {/* Footer */}

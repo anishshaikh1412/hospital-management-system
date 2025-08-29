@@ -103,7 +103,7 @@ const AssignDoctorModal = ({ visitId, onClose, onSuccess }) => {
       aria-modal="true"
       aria-labelledby="assign-doctor-modal-title"
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-7xl max-h-[95vh] overflow-hidden">
         {/* Header */}
         <div className="bg-primaryColor/10 p-4 border-b border-primaryColor/20">
           <div className="flex justify-between items-center">

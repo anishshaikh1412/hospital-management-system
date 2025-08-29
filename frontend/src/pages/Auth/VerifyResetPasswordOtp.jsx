@@ -39,14 +39,22 @@ const VerifyResetPasswordOtp = () => {
     }
   }, [location, navigate]);
 
-  // Handle Input Change
+  // Handle Input Change - only allow numbers
   const handleInputChange = (e) => {
-    setOtp(e.target.value);
+    const value = e.target.value.replace(/\D/g, ''); // Remove all non-digits
+    if (value.length <= 6) {
+      // Limit to 6 digits for OTP
+      setOtp(value);
+    }
   };
 
   // Handle OTP Verification
   const submitHandler = async (event) => {
     event.preventDefault();
+    if (otp.length < 4) {
+      toast.error('Please enter a valid OTP');
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch(`${BASE_URL}/auth/verify-reset-password-otp`, {
@@ -94,7 +102,7 @@ const VerifyResetPasswordOtp = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12 relative overflow-hidden">
+    <section className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12 relative overflow-hidden">
       {/* Enhanced dynamic background */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-b from-blue-300 to-indigo-400 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2 opacity-20 animate-pulse"></div>
@@ -122,7 +130,7 @@ const VerifyResetPasswordOtp = () => {
         ></div>
       </div>
 
-      <div className="max-w-md w-full relative z-10">
+      <div className="max-w-lg w-full relative z-10">
         <div className="bg-white/90 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-gray-100">
           <div className="bg-gradient-to-r from-primaryColor/10 to-primaryColor/20 px-8 py-6">
             <div className="flex justify-center mb-4">
@@ -132,15 +140,28 @@ const VerifyResetPasswordOtp = () => {
             </div>
             <h2 className="text-2xl font-bold text-center text-gray-800">Verify OTP</h2>
             <p className="text-center text-gray-600 mt-2 text-sm">
-              Enter the OTP sent to <span className="font-medium">{email}</span> to reset your
-              password
+              Enter the verification code we sent to your email
             </p>
           </div>
 
           <div className="p-8">
+            {/* Email Display Section */}
+            <div className="mb-4">
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-100">
+                <div className="flex items-center justify-center space-x-3">                 
+                  <div className="text-center">
+                    <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
+                      OTP sent to
+                    </p>
+                    <p className="text-base font-semibold text-gray-800 break-all">{email}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <form onSubmit={submitHandler} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-700 block">OTP</label>
+                <label className="text-sm font-medium text-gray-700 block">Enter OTP</label>
                 <div className="relative rounded-lg shadow-sm">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <FaKey className="h-5 w-5 text-gray-400" />
@@ -152,10 +173,14 @@ const VerifyResetPasswordOtp = () => {
                     onChange={handleInputChange}
                     required
                     autoFocus
-                    className="block w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-primaryColor focus:outline-none transition-colors text-gray-900 placeholder:text-gray-500"
-                    placeholder="Enter OTP"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength="6"
+                    className="block w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-primaryColor focus:outline-none transition-colors text-gray-900 placeholder:text-gray-500 text-center text-lg font-mono tracking-widest"
+                    placeholder="000000"
                   />
                 </div>
+                <p className="text-xs text-gray-500 text-center">{otp.length}/6 digits entered</p>
               </div>
 
               <Button
@@ -163,23 +188,30 @@ const VerifyResetPasswordOtp = () => {
                 title={loading ? <HashLoader size={20} color="#fff" /> : 'Verify OTP'}
                 variant="primary"
                 className="w-full"
-                disabled={loading}
+                disabled={loading || otp.length < 4}
               />
 
               {countdown > 0 && (
-                <p className="text-center text-sm text-gray-600">
-                  Resend OTP in {countdown} seconds
-                </p>
+                <div className="text-center">
+                  <p className="text-sm text-gray-600 mb-2">Didn't receive the code?</p>
+                  <p className="text-sm text-primaryColor font-medium">
+                    Resend OTP in {countdown} seconds
+                  </p>
+                </div>
               )}
 
               {countdown === 0 && email && (
-                <Button
-                  type="button"
-                  onClick={handleResendOTP}
-                  title={loading ? <HashLoader size={20} color="#fff" /> : 'Resend OTP'}
-                  variant="ghost"
-                  className="w-full"
-                />
+                <div className="flex items-start justify-center space-x-2  text-center">
+                  <p className="text-sm text-gray-600 mb-3">Didn't receive the code?</p>
+                  <Button
+                    type="button"
+                    onClick={handleResendOTP}
+                    title={loading ? <HashLoader size={18} color="#6366f1" /> : 'Resend OTP'}
+                    variant="outline"
+                    className="w-auto text-sm font-medium"
+                    disabled={loading}
+                  />
+                </div>
               )}
 
               <p className="text-center text-sm text-gray-600">

@@ -8,7 +8,7 @@ import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
 
-const PatientTable = ({ onPatientUpdated }) => {
+const PatientTable = ({ refresh }) => {
   const [patients, setPatients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -25,7 +25,7 @@ const PatientTable = ({ onPatientUpdated }) => {
 
   useEffect(() => {
     fetchPatients();
-  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onPatientUpdated]);
+  }, [searchTerm, filters, sortBy, sortOrder, currentPage, refresh]);
 
   const fetchPatients = async () => {
     setLoading(true);

@@ -36,6 +36,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
     visitType: '',
     visitDate: new Date().toISOString().split('T')[0],
     visitNotes: '',
+    paymentMethod: '',
   });
   const [error, setError] = useState(null);
 
@@ -45,6 +46,13 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
     { value: 'Follow-up', label: 'Follow-up Visit', icon: '🔄', color: 'green' },
     { value: 'Registration', label: 'New Registration', icon: '📋', color: 'purple' },
     { value: 'Renewal', label: 'Registration Renewal', icon: '🔄', color: 'orange' },
+  ];
+
+  const paymentMethods = [
+    { value: 'Cash', label: 'Cash', icon: '💵', color: 'green' },
+    { value: 'Card', label: 'Credit/Debit Card', icon: '💳', color: 'blue' },
+    { value: 'UPI', label: 'UPI', icon: '📱', color: 'purple' },
+    { value: 'Cheque', label: 'Cheque', icon: '📝', color: 'orange' },
   ];
 
   const steps = [
@@ -74,7 +82,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
             const visitDate = new Date(latestVisit.visitDate);
             const today = new Date();
             const threeMonthsLater = new Date(visitDate);
-            threeMonthsLater.setMonth(visitDate.getMonth() + 3); // Changed from 6 to 3 months
+            threeMonthsLater.setMonth(visitDate.getMonth() + 3);
             if (today > threeMonthsLater) {
               setNeedsRenewal(true);
             }
@@ -124,8 +132,8 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
 
   const handleNext = (e) => {
     e.preventDefault();
-    if (currentStep === 2 && !formData.visitType) {
-      setError('Please select a visit type to continue');
+    if (currentStep === 2 && (!formData.visitType || !formData.paymentMethod)) {
+      setError('Please select a visit type and payment method to continue');
       return;
     }
     setCurrentStep(Math.min(currentStep + 1, 3));
@@ -139,8 +147,8 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.visitType) {
-      setError('Please select a visit type');
+    if (!formData.visitType || !formData.paymentMethod) {
+      setError('Please select a visit type and payment method');
       return;
     }
 
@@ -157,6 +165,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
           body: JSON.stringify({
             visitDate: new Date(formData.visitDate).toISOString(),
             notes: formData.visitNotes,
+            paymentMethod: formData.paymentMethod,
           }),
         }
       );
@@ -208,21 +217,24 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-70 flex items-stretch justify-center z-50 p-2 sm:p-4"
+      className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-2 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="schedule-visit-modal-title"
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-7xl max-h-[90vh] overflow-hidden">
+      <div className="bg-white rounded-xl shadow-2xl w-full max-w-7xl max-h-[95vh] overflow-hidden flex flex-col">
         <div className="bg-primaryColor/10 border-b border-primaryColor/20">
           <div className="bg-primaryColor p-4 flex justify-between items-center">
             <div className="flex items-center gap-3">
-              <FaRegCalendarCheck className="h-6 w-6 text-primaryColor" />
+              <FaRegCalendarCheck className="h-6 w-6 text-white" />
               <div>
-                <h2 id="schedule-visit-modal-title" className="text-2xl font-semibold text-white">
+                <h2
+                  id="schedule-visit-modal-title"
+                  className="text-xl font-semibold text-white sm:text-2xl"
+                >
                   Schedule New Visit
                 </h2>
-                <p className="text-base text-gray-200">Book a medical appointment</p>
+                <p className="text-sm text-gray-200">Book a medical appointment efficiently</p>
               </div>
             </div>
             <Button
@@ -233,7 +245,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
             />
           </div>
 
-          <div className="flex justify-between items-center mt-4 bg-white rounded-lg p-3 shadow-sm">
+          <div className="flex justify-between items-center mt-4 bg-white rounded-lg p-3 shadow-sm mx-4">
             {steps.map((step, index) => (
               <div key={step.id} className="flex items-center">
                 <div
@@ -266,7 +278,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
           </div>
         </div>
 
-        <div className="overflow-y-auto max-h-[calc(90vh-180px)] p-6">
+        <div className="overflow-y-auto p-4 sm:p-6 flex-grow">
           <form onSubmit={handleSubmit}>
             {currentStep === 1 && (
               <div className="space-y-6">
@@ -275,7 +287,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                   <p className="text-sm text-gray-600">Verify patient details before scheduling</p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                     <div className="flex items-center gap-2 mb-2">
                       <FaIdCard className="h-5 w-5 text-primaryColor" />
@@ -345,11 +357,11 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                       <FaNotesMedical className="inline h-4 w-4 mr-2 text-primaryColor" />
                       Visit Type <span className="text-red-500">*</span>
                     </label>
-                    <div className="grid grid-cols-1 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {visitTypes.map((type) => (
                         <div
                           key={type.value}
-                          className={`relative cursor-pointer rounded-lg border-2 p-4 hover:shadow-sm ${
+                          className={`relative cursor-pointer rounded-lg border-2 p-4 transition-shadow duration-200 hover:shadow-md ${
                             formData.visitType === type.value
                               ? `border-${type.color}-500 bg-${type.color}-50`
                               : 'border-gray-200 bg-white hover:border-gray-300'
@@ -400,7 +412,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                       value={formData.visitDate}
                       onChange={handleInputChange}
                       min={today}
-                      className="block w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white"
+                      className="block w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white transition-shadow duration-200 hover:shadow-sm"
                     />
                   </div>
 
@@ -414,9 +426,58 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                       value={formData.visitNotes}
                       onChange={handleInputChange}
                       rows={4}
-                      className="block w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white resize-none"
+                      className="block w-full px-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white resize-none transition-shadow duration-200 hover:shadow-sm"
                       placeholder="Enter any preliminary notes about this visit..."
                     />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-800 mb-2">
+                      <FaNotesMedical className="inline h-4 w-4 mr-2 text-primaryColor" />
+                      Payment Method <span className="text-red-500">*</span>
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {paymentMethods.map((method) => (
+                        <div
+                          key={method.value}
+                          className={`relative cursor-pointer rounded-lg border-2 p-4 transition-shadow duration-200 hover:shadow-md ${
+                            formData.paymentMethod === method.value
+                              ? `border-${method.color}-500 bg-${method.color}-50`
+                              : 'border-gray-200 bg-white hover:border-gray-300'
+                          }`}
+                          onClick={() => setFormData({ ...formData, paymentMethod: method.value })}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="text-xl">{method.icon}</span>
+                            <div>
+                              <h4
+                                className={`font-semibold text-sm ${
+                                  formData.paymentMethod === method.value
+                                    ? `text-${method.color}-800`
+                                    : 'text-gray-800'
+                                }`}
+                              >
+                                {method.label}
+                              </h4>
+                              <p
+                                className={`text-xs ${
+                                  formData.paymentMethod === method.value
+                                    ? `text-${method.color}-600`
+                                    : 'text-gray-500'
+                                }`}
+                              >
+                                {method.value}
+                              </p>
+                            </div>
+                          </div>
+                          {formData.paymentMethod === method.value && (
+                            <FaCheckCircle
+                              className={`absolute top-2 right-2 h-5 w-5 text-${method.color}-500`}
+                            />
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -457,7 +518,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                         <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                         <input
                           type="text"
-                          className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white"
+                          className="w-full pl-10 pr-4 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primaryColor focus:border-primaryColor bg-white transition-shadow duration-200 hover:shadow-sm"
                           placeholder="Search by name or specialization..."
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
@@ -481,9 +542,9 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                           </p>
                         </div>
                       ) : (
-                        <div className="space-y-2 max-h-48 overflow-y-auto border border-gray-200 rounded-lg p-2">
+                        <div className="space-y-2 max-h-60 overflow-y-auto border border-gray-200 rounded-lg p-2 bg-white">
                           <div
-                            className={`p-3 rounded-lg cursor-pointer hover:bg-gray-50 ${
+                            className={`p-3 rounded-lg cursor-pointer transition-shadow duration-200 hover:shadow-sm ${
                               selectedDoctor === ''
                                 ? 'bg-primaryColor/10 border border-primaryColor'
                                 : 'border border-gray-200'
@@ -510,7 +571,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                           {filteredDoctors.map((doctor) => (
                             <div
                               key={doctor._id}
-                              className={`p-3 rounded-lg cursor-pointer hover:bg-gray-50 ${
+                              className={`p-3 rounded-lg cursor-pointer transition-shadow duration-200 hover:shadow-sm ${
                                 selectedDoctor === doctor._id
                                   ? 'bg-primaryColor/10 border border-primaryColor'
                                   : 'border border-gray-200'
@@ -542,7 +603,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     </div>
 
                     {selectedDoctorObject && (
-                      <div className="bg-primaryColor/10 border border-primaryColor/20 rounded-lg p-4">
+                      <div className="bg-primaryColor/10 border border-primaryColor/20 rounded-lg p-4 mt-4">
                         <div className="flex items-center gap-2 mb-2">
                           <FaInfoCircle className="h-4 w-4 text-primaryColor" />
                           <h4 className="font-medium text-gray-800">Selected Doctor</h4>
@@ -567,7 +628,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
               </div>
             )}
 
-            <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-between">
+            <div className="p-4 bg-gray-50 border-t border-gray-200 flex justify-between mt-auto">
               {currentStep > 1 && (
                 <Button
                   title="Previous"
@@ -575,7 +636,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                   type="button"
                   onClick={handlePrevious}
                   disabled={submitting}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 rounded-lg"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 rounded-lg transition-shadow duration-200 hover:shadow-sm"
                 />
               )}
               <div className="flex gap-2">
@@ -585,7 +646,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                   type="button"
                   onClick={onClose}
                   disabled={submitting}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 rounded-lg"
+                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 text-gray-700 rounded-lg transition-shadow duration-200 hover:shadow-sm"
                 />
                 {currentStep < 3 ? (
                   <Button
@@ -594,7 +655,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     type="button"
                     onClick={handleNext}
                     disabled={isLoading || submitting}
-                    className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg"
+                    className="px-4 py-2 bg-primaryColor hover:bg-primaryColor/90 text-white rounded-lg transition-shadow duration-200 hover:shadow-sm"
                   />
                 ) : (
                   <Button
@@ -605,7 +666,7 @@ const ScheduleVisitModal = ({ patientId, onClose, onSuccess }) => {
                     loading={submitting}
                     icon={submitting ? <FaSync className="animate-spin" /> : <FaCheck />}
                     iconSize={12}
-                    className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg"
+                    className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-shadow duration-200 hover:shadow-sm"
                   />
                 )}
               </div>

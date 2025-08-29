@@ -1,8 +1,7 @@
 import express from "express";
 
 import {
-  registerPatient,
-  renewPatient,
+  addPatient,
   deletePatient,
   getPatientDetails,
   getAllPatients,
@@ -13,6 +12,7 @@ import {
   assignDoctorToPatient,
   unassignDoctorFromPatient,
   addVisit,
+  getVisit,
   deleteVisit,
 } from "../controllers/patientController.js";
 import {
@@ -21,8 +21,7 @@ import {
 } from "../controllers/patientSummaryController.js";
 import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
-  registerPatientSchema,
-  renewPatientSchema,
+  addPatientSchema,
   addVisitQuerySchema,
   addDiagnosisSchema,
   updateDiagnosisSchema,
@@ -42,17 +41,10 @@ const router = express.Router();
 router.use(authenticate);
 
 router.post(
-  "/register",
+  "/add",
   authorize("doctor", "receptionist"),
-  validateBody(registerPatientSchema),
-  registerPatient,
-);
-
-router.post(
-  "/renew",
-  authorize("doctor", "receptionist"),
-  validateBody(renewPatientSchema),
-  renewPatient,
+  validateBody(addPatientSchema),
+  addPatient,
 );
 
 router.delete(
@@ -67,6 +59,12 @@ router.post(
   authorize("doctor", "receptionist"),
   validateQuery(addVisitQuerySchema),
   addVisit,
+);
+
+router.get(
+  "/getVisit/:visitId",
+  authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
+  getVisit,
 );
 
 router.delete(

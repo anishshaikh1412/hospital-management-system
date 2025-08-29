@@ -18,6 +18,7 @@ import { Modal } from '../../../../UI/Modal';
 import AssignDoctorModal from './AssignDoctorModal';
 import DiagnosisModal from './DiagnosisModal';
 import ScheduleVisitModal from './ScheduleVisitModal';
+import VisitDetailsModal from './VisitDetailsModal';
 
 const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
   const [isUnassignModalOpen, setIsUnassignModalOpen] = useState(false);
@@ -29,6 +30,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
   const [selectedDiagnosis, setSelectedDiagnosis] = useState(null);
   const [showScheduleVisitModal, setShowScheduleVisitModal] = useState(false);
   const [showAssignDoctorModal, setShowAssignDoctorModal] = useState(false);
+  const [showVisitDetailsModal, setShowVisitDetailsModal] = useState(false);
 
   const { role } = useContext(authContext);
 
@@ -143,6 +145,10 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
     setShowDiagnosisModal(true);
   };
 
+  const openVisitDetailsModal = (visitId) => {
+    setShowVisitDetailsModal(visitId);
+  }
+
   return (
     <>
       <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-100">
@@ -190,6 +196,12 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                   >
+                    Visit Id
+                  </th>
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                  >
                     Date & Time
                   </th>
                   <th
@@ -221,6 +233,16 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
               <tbody className="bg-white divide-y divide-gray-200">
                 {visitHistory.map((visit) => (
                   <tr key={visit._id} className="hover:bg-blue-50 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm font-normal text-gray-600">
+                        <button onClick={() => openVisitDetailsModal(visit._id)}>
+                          <span className="text-blue-600 hover:underline cursor-pointer">
+                            {' '}
+                            {visit._id}{' '}
+                          </span>
+                        </button>
+                      </div>
+                    </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">
                         {formatDate(visit.visitDate)}
@@ -406,6 +428,13 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
             setShowAssignDoctorModal(false);
             onRefresh();
           }}
+        />
+      )}
+      {/* Visit Details Modal */}
+      {showVisitDetailsModal && (
+        <VisitDetailsModal
+          visitId={showVisitDetailsModal}
+          onClose={() => setShowVisitDetailsModal(false)}
         />
       )}
     </>
