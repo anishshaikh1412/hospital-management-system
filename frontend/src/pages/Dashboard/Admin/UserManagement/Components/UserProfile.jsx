@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import {
-  FaArrowLeft,
   FaCalendarAlt,
   FaCheck,
   FaEdit,
@@ -16,6 +15,7 @@ import {
 } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
+import TabHeader from '../../../../../components/Dashboard/Components/TabHeader';
 import Loading from '../../../../../components/Loader/Loading';
 import { Button } from '../../../../../components/UI/Button';
 import { Modal } from '../../../../../components/UI/Modal';
@@ -175,6 +175,11 @@ const UserProfile = () => {
   if (!userData) {
     return (
       <div className="bg-white rounded-xl shadow-lg overflow-hidden p-8">
+        <TabHeader
+          title="User Profile"
+          subtitle="View and manage user information"
+          backButton={true}
+        />
         <div className="flex flex-col items-center justify-center min-h-64">
           <svg
             className="w-16 h-16 text-gray-300"
@@ -191,14 +196,6 @@ const UserProfile = () => {
             ></path>
           </svg>
           <p className="mt-4 text-gray-500">User not found</p>
-          <Button
-            title="Go Back"
-            variant="outline"
-            size="md"
-            onClick={() => window.history.back()}
-            icon={<FaArrowLeft />}
-            iconSize={16}
-          />
         </div>
       </div>
     );
@@ -206,32 +203,12 @@ const UserProfile = () => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6">
-        <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold text-white">User Profile</h2>
-          <div className="flex gap-3">
-            <Button
-              title="Edit User"
-              variant="outline"
-              size="md"
-              onClick={openEditModal}
-              icon={<FaEdit />}
-              iconSize={16}
-              className="bg-white bg-opacity-20 text-white hover:bg-opacity-30"
-            />
-            <Button
-              title="Go Back"
-              variant="outline"
-              size="md"
-              onClick={() => window.history.back()}
-              icon={<FaArrowLeft />}
-              iconSize={16}
-              className="bg-white bg-opacity-20 text-white hover:bg-opacity-30"
-            />
-          </div>
-        </div>
-      </div>
+      {/* Header with TabHeader */}
+      <TabHeader
+        title="User Profile"
+        subtitle="View and manage user information"
+        backButton={true}
+      />
 
       {/* Edit User Modal */}
       {isEditModalOpen && (
@@ -247,7 +224,10 @@ const UserProfile = () => {
         <Modal
           modalType={`${userData.isVerified ? 'danger' : 'primary'}`}
           onClose={closeVerificationModal}
-          header={{ title: userData.isVerified ? 'Unverify User' : 'Verify User', icon: <FaExclamationTriangle /> }}
+          header={{
+            title: userData.isVerified ? 'Unverify User' : 'Verify User',
+            icon: <FaExclamationTriangle />,
+          }}
           content={`Are you sure you want to ${
             userData.isVerified ? 'unverify' : 'verify'
           } this user?`}
@@ -298,6 +278,15 @@ const UserProfile = () => {
                 </div>
               </div>
               <div className="flex flex-col md:flex-row gap-3 mt-4 md:mt-0">
+                <Button
+                  title="Edit User"
+                  variant="primary"
+                  size="md"
+                  onClick={openEditModal}
+                  icon={<FaEdit />}
+                  iconSize={16}
+                  className="bg-blue-600 hover:bg-blue-500"
+                />
                 <Button
                   title={userData.isVerified ? 'Unverify User' : 'Verify User'}
                   variant="primary"

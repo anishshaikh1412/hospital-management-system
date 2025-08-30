@@ -8,6 +8,7 @@ import { useParams } from 'react-router-dom';
 import AddDiagnosis from '../../../../components/Dashboard/Components/PatientManagement/AddDiagnosis';
 import PatientCard from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/PatientCard';
 import VisitHistory from '../../../../components/Dashboard/Components/PatientManagement/PatientProfile/VisitHistory';
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader'; // Import TabHeader
 import Loading from '../../../../components/Loader/Loading';
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
@@ -61,20 +62,26 @@ const PatientProfile = () => {
   };
 
   if (!loading && !patient) {
-    return <Loading />;
+    return (
+      <div className="space-y-4 sm:space-y-6 max-w-full mx-auto px-2 sm:px-4">
+        <TabHeader
+          title="Patient Profile"
+          subtitle="View and manage patient information"
+          backButton={true}
+        />
+        <Loading />
+      </div>
+    );
   }
 
   return (
     <div className="space-y-4 sm:space-y-6 max-w-full mx-auto px-2 sm:px-4">
-      {patient && role === 'doctor' && (
-        <div className="flex justify-end -mb-8 sm:-mb-20">
-          <Button
-            title="Add Diagnosis"
-            variant="primary"
-            onClick={() => setIsDiagnosisFormOpen(true)}
-          />
-        </div>
-      )}
+      {/* Header with TabHeader */}
+      <TabHeader
+        title="Patient Profile"
+        subtitle="View and manage patient information"
+        backButton={true}
+      />
 
       {loading && !patient ? (
         <Loading />
@@ -93,31 +100,41 @@ const PatientProfile = () => {
       ) : patient ? (
         <>
           <div className="border-b border-gray-400 py-4">
-            <nav
-              className="-mb-2px flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
-              aria-label="Tabs"
-            >
-              <Button
-                title="Patient Details"
-                variant={activeTab === 'patientDetails' ? 'primary' : 'ghost'}
-                onClick={() => setActiveTab('patientDetails')}
-                className={
-                  activeTab === 'patientDetails'
-                    ? 'border-primaryColor text-primaryColor'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }
-              />
-              <Button
-                title="Visit History"
-                variant={activeTab === 'visitHistory' ? 'primary' : 'ghost'}
-                onClick={() => setActiveTab('visitHistory')}
-                className={
-                  activeTab === 'visitHistory'
-                    ? 'border-primaryColor text-primaryColor'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }
-              />
-            </nav>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <nav
+                className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6"
+                aria-label="Tabs"
+              >
+                <Button
+                  title="Patient Details"
+                  variant={activeTab === 'patientDetails' ? 'primary' : 'ghost'}
+                  onClick={() => setActiveTab('patientDetails')}
+                  className={
+                    activeTab === 'patientDetails'
+                      ? 'border-primaryColor text-primaryColor'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }
+                />
+                <Button
+                  title="Visit History"
+                  variant={activeTab === 'visitHistory' ? 'primary' : 'ghost'}
+                  onClick={() => setActiveTab('visitHistory')}
+                  className={
+                    activeTab === 'visitHistory'
+                      ? 'border-primaryColor text-primaryColor'
+                      : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  }
+                />
+              </nav>
+              {patient && role === 'doctor' && (
+                <Button
+                  title="Add Diagnosis"
+                  variant="primary"
+                  onClick={() => setIsDiagnosisFormOpen(true)}
+                  className="bg-blue-600 hover:bg-blue-500"
+                />
+              )}
+            </div>
           </div>
 
           <div className="mt-3 sm:mt-6">

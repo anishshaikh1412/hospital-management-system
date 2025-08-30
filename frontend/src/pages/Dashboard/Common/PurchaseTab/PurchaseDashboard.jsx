@@ -54,6 +54,7 @@ const PurchaseDashboard = () => {
             title="Purchase Management Dashboard"
             subtitle="Manage and analyze purchase records efficiently."
             icon={<FaMoneyCheckAlt />}
+            backButton={true}
           />
         </div>
 

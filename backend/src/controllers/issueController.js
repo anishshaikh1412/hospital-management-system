@@ -81,18 +81,14 @@ export const getAllIssues = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: issues,
+      issues,
       statistics: {
         totalIssues: total,
         resolved: resolvedCount,
         unresolved: unresolvedCount,
       },
-      pagination: {
-        total,
-        page: parseInt(page),
-        limit: parseInt(limit),
-        pages: Math.ceil(total / parseInt(limit)),
-      },
+      totalPages: Math.ceil(total / parseInt(limit)),
+      currentPage: parseInt(page),
     });
   } catch (error) {
     console.error("Error fetching issues:", error);

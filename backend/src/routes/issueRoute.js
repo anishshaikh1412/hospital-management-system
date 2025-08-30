@@ -26,23 +26,17 @@ const router = express.Router();
 router.use(authenticate);
 
 // Create Issue
-router.post("/", validateBody(createIssueSchema), createIssue);
+router.post("/add", validateBody(createIssueSchema), createIssue);
 
 // Get All Issues
 router.get("/", getAllIssues);
 
 // Get Issue by ID
-router.get(
-  "/:id",
-
-  validateParams(issueIdParamSchema),
-  getIssueById,
-);
+router.get("/:id", validateParams(issueIdParamSchema), getIssueById);
 
 // Update Issue by ID
 router.put(
   "/:id",
-
   validateParams(issueIdParamSchema),
   validateBody(updateIssueSchema),
   updateIssue,
@@ -51,23 +45,16 @@ router.put(
 // Add Attachment to Issue
 router.post(
   "/:id/attachment",
-
   validateParams(issueIdParamSchema),
   addAttachment,
 );
 
 // Delete Issue
-router.delete(
-  "/:id",
-
-  validateParams(issueIdParamSchema),
-  deleteIssue,
-);
+router.delete("/:id", validateParams(issueIdParamSchema), deleteIssue);
 
 // Assign Issue
 router.put(
   "/:id/assign",
-
   validateParams(issueIdParamSchema),
   validateBody(assignIssueSchema),
   assignIssue,

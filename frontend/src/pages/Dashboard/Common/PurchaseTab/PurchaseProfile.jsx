@@ -1,22 +1,14 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import {
-  FaArrowLeft,
-  FaCheck,
-  FaEdit,
-  FaTimes,
-  FaTrash,
-  FaCopy,
-  FaCalculator,
-} from 'react-icons/fa';
+import { FaCheck, FaEdit, FaTimes, FaTrash, FaCopy, FaCalculator } from 'react-icons/fa';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import PurchaseEditModal from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseEditModal';
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../../components/UI/Button';
 import Loading from '../../../../components/Loader/Loading';
-
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 const ConfirmationModal = ({
   open,
   onClose,
@@ -260,15 +252,12 @@ const PurchaseProfile = () => {
     return (
       <div className="text-center py-12 bg-gray-100 min-h-screen flex items-center justify-center">
         <div>
-          <p className="text-gray-500 text-lg mb-6">Purchase order not found</p>
-          <Button
-            title="Go Back"
-            variant="outline"
-            icon={<FaArrowLeft />}
-            onClick={() => navigate(-1)}
-            className="text-blue-600 hover:bg-blue-50 rounded-lg px-6 py-3"
-            aria-label="Go back to purchases list"
+          <TabHeader
+            title="Purchase Order"
+            subtitle="View and manage purchase order details"
+            backButton={true}
           />
+          <p className="text-gray-500 text-lg mb-6">Purchase order not found</p>
         </div>
       </div>
     );
@@ -278,34 +267,25 @@ const PurchaseProfile = () => {
     calculateFinancials();
 
   return (
-    <div className="min-h-screen bg-gray-100 p-4 sm:p-6">
+    <div className="min-h-screen ">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 rounded-t-2xl shadow-xl">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <Button
-                title="Back"
-                variant="ghost"
-                icon={<FaArrowLeft />}
-                onClick={() => navigate(-1)}
-                className="text-white hover:bg-white/20 rounded-lg px-4 py-2"
-                aria-label="Go back to purchases list"
-              />
-              <h1 className="text-2xl sm:text-3xl font-bold text-white">
-                Purchase Order #{purchase.invoiceNo}
-              </h1>
-            </div>
-            <div className="flex space-x-3">
-              <Button
-                title="Edit"
-                variant="success"
-                icon={<FaEdit />}
-                onClick={() => setEditOpen(true)}
-                disabled={purchase.status === 'posted' || updating}
-                aria-label="Edit purchase order"
-              />
-            </div>
+        <div className="bg-white rounded-t-2xl shadow-xl border border-gray-200">
+          <TabHeader
+            title={`Purchase Order #${purchase.invoiceNo}`}
+            subtitle="View and manage purchase order details"
+            backButton={true}
+          />
+          <div className="px-6 py-6">
+            <Button
+              title="Edit Details"
+              variant="success"
+              icon={<FaEdit />}
+              onClick={() => setEditOpen(true)}
+              disabled={purchase.status === 'posted' || updating}
+              className="bg-green-600 hover:bg-green-700 text-white rounded-lg px-6 py-3"
+              aria-label="Edit purchase order"
+            />
           </div>
         </div>
 

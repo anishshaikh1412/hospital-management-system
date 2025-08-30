@@ -1,21 +1,64 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { toast } from 'react-hot-toast';
 import { FaCheck, FaTimes, FaUsers } from 'react-icons/fa';
-import { Button } from '../../../../../components/UI/Button';
 
-const AddUserModal = ({ newUser, setNewUser, onAddUser, onClose, loading }) => {
+import { Button } from '../../../../../components/UI/Button';
+import { BASE_URL } from '../../../../../config';
+
+const AddUserModal = ({ onClose, onSuccess }) => {
   const modalRef = useRef(null);
   const cancelButtonRef = useRef(null);
+
+  const [email, setEmail] = useState('');
+  const [role, setRole] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     cancelButtonRef.current?.focus();
   }, []);
 
+  // Close on Esc
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   const handleBackdropClick = (e) => {
     if (modalRef.current && !modalRef.current.contains(e.target)) {
-      onClose();
+      onClose?.();
     }
   };
+
+  const handleAddUser = useCallback(async () => {
+    if (!email || !role) {
+      toast.error('Please enter email and select a role.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await fetch(`${BASE_URL}/admin/addUser`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, role }),
+      });
+
+      if (!res.ok) throw new Error('Failed to add user');
+
+      toast.success('User added successfully!');
+      onSuccess?.(); // Let parent refresh if it wants to
+      onClose?.(); // Close the modal
+    } catch (err) {
+      toast.error(err.message || 'Failed to add user');
+    } finally {
+      setLoading(false);
+    }
+  }, [email, role, onClose, onSuccess]);
 
   return (
     <div
@@ -61,8 +104,8 @@ const AddUserModal = ({ newUser, setNewUser, onAddUser, onClose, loading }) => {
                 id="email"
                 type="email"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors duration-200 bg-white placeholder-gray-400"
-                value={newUser.email}
-                onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="example@hospital.com"
                 aria-required="true"
               />
@@ -75,8 +118,8 @@ const AddUserModal = ({ newUser, setNewUser, onAddUser, onClose, loading }) => {
               <select
                 id="role"
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition-colors duration-200 bg-white"
-                value={newUser.role}
-                onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
                 aria-required="true"
               >
                 <option value="">Select Role</option>
@@ -105,7 +148,7 @@ const AddUserModal = ({ newUser, setNewUser, onAddUser, onClose, loading }) => {
             title="Add User"
             variant="primary"
             size="base"
-            onClick={onAddUser}
+            onClick={handleAddUser}
             disabled={loading}
             loading={loading}
             icon={<FaCheck className="h-4 w-4" />}

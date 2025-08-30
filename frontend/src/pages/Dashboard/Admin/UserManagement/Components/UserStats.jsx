@@ -92,9 +92,9 @@ const UserStats = ({ onUserAdded }) => {
   return (
     <div className="bg-white rounded-lg shadow-lg border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="bg-gray-200 p-6 border border-gray-400">
-        <h2 className="text-2xl font-bold text-black">Staff Overview</h2>
-        <p className="text-black mt-1">Displaying current user statistics across all roles</p>
+      <div className="bg-primaryColor p-6 border border-gray-400">
+        <h2 className="text-2xl font-bold text-white">Staff Overview</h2>
+        <p className="text-white mt-1">Displaying current user statistics across all roles</p>
       </div>
 
       {isLoading ? (
@@ -102,16 +102,16 @@ const UserStats = ({ onUserAdded }) => {
       ) : (
         <div className="p-6">
           {/* Total Users Summary */}
-          <div className="mb-8 bg-blue-50 rounded-lg p-4 border border-blue-100">
+          <div className="mb-8 bg-blue-400 rounded-lg p-4 border border-blue-100">
             <div className="flex items-center">
               <div className={`bg-${roleColors.totalUsers} p-3 rounded-lg`}>
-                <FaUsers className="text-white" size={24} />
+                <FaUsers className="text-white" size={32} />
               </div>
               <div className="ml-4">
                 <h3 className="text-3xl font-bold text-gray-800">
                   {stats.totalUsers.toLocaleString()}
                 </h3>
-                <p className="text-gray-600">Total Registered Users</p>
+                <p className="text-gray-100">Total Registered Users</p>
               </div>
             </div>
           </div>

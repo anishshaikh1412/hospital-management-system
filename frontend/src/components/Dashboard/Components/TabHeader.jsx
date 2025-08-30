@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import {
+  FaArrowLeft,
   FaCalendarAlt,
   FaChartLine,
   FaCog,
@@ -8,9 +9,15 @@ import {
   FaUserMd,
   FaUsersCog,
 } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
-const TabHeader = ({ title, subtitle, icon: customIcon }) => {
-  // Map icons based on tab title for automatic icon selection
+const TabHeader = ({ title, subtitle, icon: customIcon, backButton = false }) => {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+
   const getTabIcon = () => {
     const iconMap = {
       Dashboard: <FaChartLine size={22} />,
@@ -25,7 +32,6 @@ const TabHeader = ({ title, subtitle, icon: customIcon }) => {
     return customIcon || iconMap[title] || <FaChartLine size={22} />;
   };
 
-  // Generate default subtitle based on title if none provided
   const getDefaultSubtitle = () => {
     const subtitleMap = {
       Dashboard: 'System overview and analytics',
@@ -45,9 +51,7 @@ const TabHeader = ({ title, subtitle, icon: customIcon }) => {
 
   return (
     <div className="relative">
-      {/* Main header with gradient background */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 relative overflow-hidden">
-        {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-5 rounded-bl-full"></div>
         <div className="absolute bottom-0 left-0 w-48 h-12 bg-white opacity-5 rounded-tr-full"></div>
 
@@ -64,10 +68,20 @@ const TabHeader = ({ title, subtitle, icon: customIcon }) => {
               {displaySubtitle && <p className="text-blue-100 text-sm mt-1">{displaySubtitle}</p>}
             </div>
           </div>
-          {/* Right side: Actions */}
+
+          {/* Right side: Back button (conditionally rendered) */}
+          {backButton && (
+            <button
+              onClick={handleBack}
+              className="flex items-center gap-2 px-4 py-2 bg-white bg-opacity-20 text-white rounded-lg hover:bg-opacity-30 transition-colors duration-200"
+              aria-label="Go back"
+            >
+              <FaArrowLeft size={18} />
+              <span className="text-sm font-medium">Back</span>
+            </button>
+          )}
         </div>
 
-        {/* Decorative wave at bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-6 overflow-hidden">
           <svg
             xmlns="http://www.w3.org/2000/svg"

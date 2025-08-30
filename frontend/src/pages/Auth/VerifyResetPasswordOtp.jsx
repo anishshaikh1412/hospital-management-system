@@ -148,7 +148,7 @@ const VerifyResetPasswordOtp = () => {
             {/* Email Display Section */}
             <div className="mb-4">
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-100">
-                <div className="flex items-center justify-center space-x-3">                 
+                <div className="flex items-center justify-center space-x-3">
                   <div className="text-center">
                     <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
                       OTP sent to

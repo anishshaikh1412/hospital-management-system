@@ -147,7 +147,7 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
 
   const openVisitDetailsModal = (visitId) => {
     setShowVisitDetailsModal(visitId);
-  }
+  };
 
   return (
     <>
@@ -235,12 +235,16 @@ const VisitHistory = ({ visitHistory, patientId, onRefresh }) => {
                   <tr key={visit._id} className="hover:bg-blue-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-normal text-gray-600">
-                        <button onClick={() => openVisitDetailsModal(visit._id)}>
-                          <span className="text-blue-600 hover:underline cursor-pointer">
-                            {' '}
-                            {visit._id}{' '}
-                          </span>
-                        </button>
+                        {role === 'receptionist' || role === 'admin' ? (
+                          <button onClick={() => openVisitDetailsModal(visit._id)}>
+                            <span className="text-blue-600 hover:underline cursor-pointer">
+                              {' '}
+                              {visit._id}{' '}
+                            </span>
+                          </button>
+                        ) : (
+                          <span>{visit._id}</span>
+                        )}
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">

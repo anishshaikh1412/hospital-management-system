@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaPlus } from 'react-icons/fa';
+import { FaPlus, FaTimes } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../UI/Button';
@@ -57,7 +57,7 @@ const AddIssue = ({ onIssueCreated }) => {
 
     setLoading(true);
     try {
-      const response = await fetch(`${BASE_URL}/issues`, {
+      const response = await fetch(`${BASE_URL}/issues/add`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -93,35 +93,24 @@ const AddIssue = ({ onIssueCreated }) => {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-full max-w-2xl shadow-md">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center">
-                <FaPlus className="w-5 h-5 mr-2 text-blue-600" />
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 ">
+          <div className="bg-white rounded-lg w-full max-w-4xl shadow-md">
+            <div className="bg-primaryColor flex justify-between items-center mb-6 p-6">
+              <h2 className="text-xl font-semibold text-gray-100 flex items-center">
+                <FaPlus className="w-5 h-5 mr-2 text-white" />
                 Create New Issue
               </h2>
-              <button
+              <Button
+                title="Close"
+                variant="danger"
+                size="md"
                 onClick={() => setShowModal(false)}
-                className="text-gray-500 hover:text-red-600 transition-colors"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
+                className="text-gray-600 hover:text-gray-800"
+                icon={<FaTimes />}
+              />
             </div>
 
-            <form onSubmit={submitIssue} className="space-y-4">
+            <form onSubmit={submitIssue} className="space-y-4 p-6">
               {/* Issue Title */}
               <div>
                 <label className="text-sm font-medium text-gray-700 block mb-1">Issue Title:</label>

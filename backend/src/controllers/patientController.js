@@ -19,11 +19,13 @@ export const addPatient = async (req, res) => {
       state,
       pinCode,
       bloodGroup,
-    } = req.body;    
+    } = req.body;
 
     let patient = await Patient.findOne({ phoneNumber });
     if (patient) {
-      return res.status(400).json({ message: "Patient already exists with this phone number" });
+      return res
+        .status(400)
+        .json({ message: "Patient already exists with this phone number" });
     }
 
     patient = new Patient({
@@ -39,7 +41,7 @@ export const addPatient = async (req, res) => {
       pinCode,
       bloodGroup,
     });
-    await patient.save();   
+    await patient.save();
 
     res.status(201).json({ message: "Patient added successfully" });
   } catch (error) {
@@ -72,7 +74,7 @@ export const deletePatient = async (req, res) => {
 export const addVisit = async (req, res) => {
   try {
     const { patientId, visitType, paymentMethod } = req.query;
-   
+
     const patient = await Patient.findById(patientId);
     if (!patient) {
       return res.status(404).json({ message: "Patient not found" });
@@ -114,23 +116,28 @@ export const addVisit = async (req, res) => {
   }
 };
 
+// get visit details
 export const getVisit = async (req, res) => {
   try {
     const { visitId } = req.params;
 
-    // Either use lean (already a POJO)…
     const visit = await Visit.findById(visitId).lean();
-    if (!visit) return res.status(404).json({ success: false, message: 'Visit not found' });
+    if (!visit)
+      return res
+        .status(404)
+        .json({ success: false, message: "Visit not found" });
 
-    const payment = await Payment.findOne({ visitId });  
+    const payment = await Payment.findOne({ visitId });
+
+    const data = { ...visit, payment: payment ?? null };
 
     return res.status(200).json({
       success: true,
-      data: { ...visit, payment: payment ?? null },
+      data: data,
     });
   } catch (err) {
-    console.error('Error fetching visit details:', err);
-    res.status(500).json({ success: false, message: 'Internal Server Error' });
+    console.error("Error fetching visit details:", err);
+    res.status(500).json({ success: false, message: "Internal Server Error" });
   }
 };
 

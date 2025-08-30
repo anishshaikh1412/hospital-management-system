@@ -2,16 +2,16 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaArrowLeft, FaBox, FaEdit } from 'react-icons/fa';
+import { FaBox, FaEdit } from 'react-icons/fa';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import BatchTable from '../../../../components/Dashboard/Components/ProductManagement/ProductBatches';
 import ProductDetail from '../../../../components/Dashboard/Components/ProductManagement/ProductDetails';
 import ProductEditModal from '../../../../components/Dashboard/Components/ProductManagement/ProductEditModal';
+import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import Loading from '../../../../components/Loader/Loading';
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
-
 const ProductDetails = ({ onItemUpdated }) => {
   const { id: itemId } = useParams();
   const navigate = useNavigate();
@@ -66,8 +66,13 @@ const ProductDetails = ({ onItemUpdated }) => {
 
   if (!item) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-8 text-center">
+      <div className="min-h-screen flex items-center justify-center ">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-lg p-4 text-center">
+          <TabHeader
+            title="Product Details"
+            subtitle="View and manage product information"
+            backButton={true}
+          />
           <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <FaBox className="w-10 h-10 text-gray-400" />
           </div>
@@ -75,14 +80,6 @@ const ProductDetails = ({ onItemUpdated }) => {
           <p className="text-gray-600 mb-8">
             The product you're looking for doesn't exist or may have been removed.
           </p>
-          <Button
-            title="Back to Products"
-            variant="primary"
-            onClick={() => navigate(-1)}
-            icon={<FaArrowLeft />}
-            iconSize={14}
-            className="w-full"
-          />
         </div>
       </div>
     );
@@ -90,35 +87,26 @@ const ProductDetails = ({ onItemUpdated }) => {
 
   return (
     <div className="min-h-screen">
-      <div className="max-w-7xl mx-auto p-0">
-        <div className="bg-gray-50 rounded-2xl shadow-sm border border-gray-200 mb-6">
-          <div className="p-6 border-b border-gray-100">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <button
-                  onClick={() => navigate(-1)}
-                  className="flex-shrink-0 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-xl flex items-center justify-center transition-colors duration-200"
-                >
-                  <FaArrowLeft className="w-4 h-4 text-gray-600" />
-                </button>
-                <div>
-                  <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
-                    <FaBox className="w-6 h-6 text-primaryColor" />
-                    {item.name}
-                  </h1>
-                  <p className="text-gray-500 mt-1">Product ID: #{itemId}</p>
-                </div>
-              </div>
-              <Button
-                title="Edit Product"
-                variant="primary"
-                onClick={() => setIsModalOpen(true)}
-                icon={<FaEdit />}
-                iconSize={14}
-                className="flex-shrink-0"
-              />
-            </div>
-          </div>
+      <div className="max-w-7xl p-2 mx-auto">
+        {/* Header with TabHeader and Edit Button */}
+        <div className="bg-gray-50 rounded-t-2xl shadow-sm border border-gray-200 mb-6">
+          <TabHeader
+            title="Product Details"
+            subtitle={`Manage details for ${item.name} (ID: #${itemId})`}
+            backButton={true}
+          />
+        </div>
+        <div className="px-2 pb-6">
+          <Button
+            title="Edit Product"
+            variant="primary"
+            onClick={() => setIsModalOpen(true)}
+            icon={<FaEdit />}
+            iconSize={14}
+            className="-blue-600 hover:bg-blue-500"
+          />
+        </div>
+        <div className="bg-gray-50 rounded-b-2xl shadow-sm border border-gray-200 mb-6">
           <ProductDetail item={item} getStockStatus={getStockStatus} />
         </div>
         <BatchTable productId={itemId} />
