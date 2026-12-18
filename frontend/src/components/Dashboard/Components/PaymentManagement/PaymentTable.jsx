@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useEffect, useState, useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaCalendarAlt, FaEye, FaMoneyBillWave } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
@@ -8,6 +8,7 @@ import { Button } from '../../../../components/UI/Button';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import { formatDate, formatIndianRupee, getBadge } from '../../../UI/TableUtils';
 const PaymentTable = ({ onPaymentSelect }) => {
   const [payments, setPayments] = useState([]);
@@ -30,9 +31,10 @@ const PaymentTable = ({ onPaymentSelect }) => {
   const [totalItems, setTotalItems] = useState(0);
   const { role } = useContext(authContext);
 
+  const fetchPaymentsEvent = useEventCallback((...args) => fetchPayments(...args));
   useEffect(() => {
-    fetchPayments();
-  }, [filters, searchTerm, sortBy, sortOrder, currentPage]);
+    fetchPaymentsEvent();
+  }, [filters, searchTerm, sortBy, sortOrder, currentPage, fetchPaymentsEvent]);
 
   const fetchPayments = async () => {
     setLoading(true);
@@ -92,7 +94,7 @@ const PaymentTable = ({ onPaymentSelect }) => {
     { key: 'limit', label: 'Show', type: 'select', options: ['5', '10', '25', '50'] },
   ];
 
-  const renderRow = (payment, index) => (
+  const renderRow = (payment, _index) => (
     <tr key={payment._id} className="hover:bg-gray-50 transition duration-150">
       <td className="px-6 py-4">
         <div className="flex items-center">

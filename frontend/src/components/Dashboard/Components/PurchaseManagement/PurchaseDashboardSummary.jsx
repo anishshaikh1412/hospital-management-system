@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaShoppingCart, FaCalendarDay, FaCalendarWeek } from 'react-icons/fa';
+import { FaCalendarDay, FaCalendarWeek, FaShoppingCart } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
 

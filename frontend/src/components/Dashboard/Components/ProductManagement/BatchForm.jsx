@@ -8,7 +8,7 @@ import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 import Loading from '../../../Loader/Loading';
 
-const BatchForm = ({ formData, onNext, submitForm }) => {
+const BatchForm = ({ formData, onNext }) => {
   const [batchData, setBatchData] = useState({
     productId: formData.productId,
     storeCode: '',

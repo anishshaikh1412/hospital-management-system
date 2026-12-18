@@ -201,7 +201,7 @@ export const updatePurchaseStatus = async (req, res) => {
       );
       const batches = await Promise.all(batchPromises);
       purchase.items.forEach((item, index) => {
-        item.batchId = batches[index][0]._id;
+        item.batchId = batches.at(index)[0]._id;
       });
     }
 

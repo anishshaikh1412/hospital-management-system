@@ -13,6 +13,7 @@ import { toast } from 'react-hot-toast';
 import { FaCalendarAlt, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import Loading from '../../../Loader/Loading';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
@@ -51,10 +52,11 @@ const DailyPaymentGraph = () => {
     return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
   };
 
+  const fetchWeeklyPaymentsEvent = useEventCallback((...args) => fetchWeeklyPayments(...args));
   useEffect(() => {
-    fetchWeeklyPayments();
+    fetchWeeklyPaymentsEvent();
     setWeekNumber(getWeekNumberInYear(currentWeek.start));
-  }, [currentWeek]);
+  }, [currentWeek, fetchWeeklyPaymentsEvent]);
 
   const fetchWeeklyPayments = async () => {
     setLoading(true);

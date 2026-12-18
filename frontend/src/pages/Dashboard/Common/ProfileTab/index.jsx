@@ -340,9 +340,9 @@ const Profile = () => {
                       <div className="relative pl-6 sm:pl-8 md:pl-0">
                         <div className="hidden md:block absolute top-0 left-20 sm:left-24 bottom-0 w-1 bg-blue-200 rounded"></div>
 
-                        {combinedUser.education.map((edu, index) => (
+                        {combinedUser.education.map((edu) => (
                           <div
-                            key={index}
+                            key={edu._id ?? JSON.stringify(edu)}
                             className="flex flex-col md:flex-row mb-4 sm:mb-6 relative"
                           >
                             <div className="md:w-40 sm:md:w-48 mb-3 sm:mb-4 md:mb-0 flex-shrink-0 flex flex-col items-center md:text-right">
@@ -405,9 +405,9 @@ const Profile = () => {
                       <div className="relative pl-6 sm:pl-8 md:pl-0">
                         <div className="hidden md:block absolute top-0 left-20 sm:left-24 bottom-0 w-1 bg-blue-200 rounded"></div>
 
-                        {combinedUser.experience.map((exp, index) => (
+                        {combinedUser.experience.map((exp) => (
                           <div
-                            key={index}
+                            key={exp._id ?? JSON.stringify(exp)}
                             className="flex flex-col md:flex-row mb-4 sm:mb-6 relative"
                           >
                             <div className="md:w-40 sm:md:w-48 mb-3 sm:mb-4 md:mb-0 flex-shrink-0 flex flex-col items-center md:text-right">
@@ -444,9 +444,9 @@ const Profile = () => {
                               )}
                               {exp.skills && exp.skills.length > 0 && (
                                 <div className="mt-3 sm:mt-4 flex flex-wrap gap-1 sm:gap-2">
-                                  {exp.skills.map((skill, skillIndex) => (
+                                  {exp.skills.map((skill) => (
                                     <span
-                                      key={skillIndex}
+                                      key={skill}
                                       className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-100 text-gray-700 rounded-full text-xs sm:text-sm"
                                     >
                                       {skill}

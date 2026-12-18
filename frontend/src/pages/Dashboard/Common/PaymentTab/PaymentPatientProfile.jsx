@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import Loading from '../../../../components/Loader/Loading';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const formatIndianRupee = (amount) => {
   // eslint-disable-next-line no-undef
@@ -35,11 +36,12 @@ const PaymentPatientProfile = ({ paymentId, onClose }) => {
   const navigate = useNavigate();
   const { role } = useContext(authContext);
 
+  const fetchPaymentDetailsEvent = useEventCallback((...args) => fetchPaymentDetails(...args));
   useEffect(() => {
     if (paymentId) {
-      fetchPaymentDetails();
+      fetchPaymentDetailsEvent();
     }
-  }, [paymentId]);
+  }, [paymentId, fetchPaymentDetailsEvent]);
 
   const fetchPaymentDetails = async () => {
     setLoading(true);

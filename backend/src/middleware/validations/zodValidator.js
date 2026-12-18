@@ -51,7 +51,17 @@ const createValidator = (key, schema, options = {}) => {
 
   return (req, res, next) => {
     try {
-      req[key] = executeValidation(key, schema, req[key], opts);
+      if (key === "body")
+        req.body = executeValidation(key, schema, req.body, opts);
+      else if (key === "params")
+        req.params = executeValidation(key, schema, req.params, opts);
+      else if (key === "query")
+        req.query = executeValidation(key, schema, req.query, opts);
+      else if (key === "headers")
+        req.headers = executeValidation(key, schema, req.headers, opts);
+      else if (key === "cookies")
+        req.cookies = executeValidation(key, schema, req.cookies, opts);
+      else throw new Error("Unsupported request validation target");
       next();
     } catch (err) {
       handleZodError(err, res, opts.errorMessage);

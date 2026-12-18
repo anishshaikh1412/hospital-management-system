@@ -3,6 +3,7 @@ import { toast } from 'react-hot-toast';
 import { FaCalendarAlt } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const DateRangePurchases = () => {
   const [purchases, setPurchases] = useState([]);
@@ -23,11 +24,14 @@ const DateRangePurchases = () => {
     hasNext: false,
   });
 
+  const fetchPurchasesByDateRangeEvent = useEventCallback((...args) =>
+    fetchPurchasesByDateRange(...args)
+  );
   useEffect(() => {
     if (filters.startDate && filters.endDate) {
-      fetchPurchasesByDateRange();
+      fetchPurchasesByDateRangeEvent();
     }
-  }, [filters]);
+  }, [filters, fetchPurchasesByDateRangeEvent]);
 
   const fetchPurchasesByDateRange = async () => {
     setLoading(true);

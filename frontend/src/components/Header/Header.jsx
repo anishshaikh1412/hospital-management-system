@@ -71,8 +71,8 @@ function Header() {
           {/* ----------- Navigation ----------- */}
           <div className="navigation" ref={menuRef} onClick={toggleMenu}>
             <ul className="menu flex items-center gap-[2.7rem]">
-              {navLinks.map((link, index) => (
-                <li key={index}>
+              {navLinks.map((link) => (
+                <li key={link.path}>
                   <span onClick={() => handleScrollToTop(link.path)} className="cursor-pointer">
                     <NavLink
                       to={link.path}

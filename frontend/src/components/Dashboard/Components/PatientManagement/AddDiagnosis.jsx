@@ -55,7 +55,7 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
       const prescriptionText = selectedItems
         .map(
           (item) =>
-            `${item.name} (${item.quantity} ${item.quantity > 1 ? 'units' : 'unit'}) - Take ${item.timings.join(', ')}${item.instructions ? ` - ${item.instructions}` : ''}`
+            `${item.name} (${item.quantity} ${item.quantity > 1 ? 'units' : 'unit'}) - Take ${item.timings.join(', ')}${item.instructions ? ' - ' + item.instructions : ''}`
         )
         .join('\n');
       setFormData((prev) => ({ ...prev, prescription: prescriptionText }));
@@ -374,9 +374,9 @@ const AddDiagnosis = ({ visitId, onDiagnosisAdded }) => {
             </div>
             {formData.labTests.length > 0 ? (
               <ul className="space-y-2">
-                {formData.labTests.map((test, index) => (
+                {formData.labTests.map((test) => (
                   <li
-                    key={index}
+                    key={test}
                     className="flex items-center justify-between bg-blue-50 p-2 rounded-lg border border-blue-100"
                   >
                     <span className="text-sm text-gray-700">{test}</span>

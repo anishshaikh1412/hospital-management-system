@@ -536,10 +536,10 @@ export const getAllPatients = async (req, res) => {
       let intersection = patientIdSets[0];
       for (let i = 1; i < patientIdSets.length; i++) {
         intersection = new Set(
-          [...intersection].filter((id) => patientIdSets[i].has(id)),
+          [...intersection].filter((id) => patientIdSets.at(i).has(id)),
         );
       }
-      filter._id = { $in: Array.from(intersection) };
+      filter._id = { $in: [...intersection] };
 
       if (filter._id.$in.length === 0) {
         return res.status(200).json({

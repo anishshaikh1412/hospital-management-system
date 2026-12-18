@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaShoppingCart, FaUsers, FaBox, FaArrowUp } from 'react-icons/fa';
+import { FaArrowUp, FaBox, FaShoppingCart, FaUsers } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const PurchaseStatsOverview = () => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(false);
   const [selectedPeriod, setSelectedPeriod] = useState('month');
 
+  const fetchStatsEvent = useEventCallback((...args) => fetchStats(...args));
   useEffect(() => {
-    fetchStats();
-  }, [selectedPeriod]);
+    fetchStatsEvent();
+  }, [selectedPeriod, fetchStatsEvent]);
 
   const fetchStats = async () => {
     setLoading(true);

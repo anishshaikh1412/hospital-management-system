@@ -1,21 +1,22 @@
 /* eslint-disable no-undef */
 /* eslint-disable react/prop-types */
-import { useEffect, useRef } from 'react';
 import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
+import { useEffect, useRef } from 'react';
 import {
-  FaPrescriptionBottleAlt,
-  FaTimes,
+  FaCalendarAlt,
   FaDownload,
-  FaHospital,
-  FaPhone,
   FaEnvelope,
+  FaHospital,
   FaMapMarkerAlt,
+  FaMedkit,
+  FaPhone,
+  FaPrescriptionBottleAlt,
   FaPrint,
   FaShare,
-  FaMedkit,
-  FaCalendarAlt,
+  FaTimes,
 } from 'react-icons/fa';
+
 import { Button } from '../../../../../components/UI/Button';
 
 const PrescriptionModal = ({ prescription, doctorId, diagnosedAt, onClose }) => {
@@ -277,11 +278,9 @@ const PrescriptionModal = ({ prescription, doctorId, diagnosedAt, onClose }) => 
       try {
         await navigator.share(shareData);
       } catch (error) {
-        console.log('Error sharing:', error);
         handleDownloadPrescription();
       }
     } else {
-      const pdfUrl = URL.createObjectURL(pdfBlob);
       try {
         await navigator.clipboard.writeText(
           `Prescription generated on ${new Date().toLocaleDateString()}`
@@ -435,9 +434,9 @@ const PrescriptionModal = ({ prescription, doctorId, diagnosedAt, onClose }) => 
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-blue-100">
-                  {prescriptionData.map((item, index) => (
+                  {prescriptionData.map((item) => (
                     <tr
-                      key={index}
+                      key={item._id ?? item.productId ?? item.name}
                       className="hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 transition-colors duration-200"
                     >
                       <td className="px-6 py-4 whitespace-nowrap">

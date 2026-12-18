@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const PatientTable = ({ refresh }) => {
   const [patients, setPatients] = useState([]);
@@ -23,9 +24,10 @@ const PatientTable = ({ refresh }) => {
   const navigate = useNavigate();
   const { role } = useContext(authContext);
 
+  const fetchPatientsEvent = useEventCallback((...args) => fetchPatients(...args));
   useEffect(() => {
-    fetchPatients();
-  }, [searchTerm, filters, sortBy, sortOrder, currentPage, refresh]);
+    fetchPatientsEvent();
+  }, [searchTerm, filters, sortBy, sortOrder, currentPage, refresh, fetchPatientsEvent]);
 
   const fetchPatients = async () => {
     setLoading(true);

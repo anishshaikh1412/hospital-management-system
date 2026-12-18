@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaChartLine, FaUsers, FaArrowUp } from 'react-icons/fa';
+import { FaArrowUp, FaChartLine, FaUsers } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const PurchaseAnalytics = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -14,9 +15,10 @@ const PurchaseAnalytics = () => {
     storeCode: '',
   });
 
+  const fetchAnalyticsEvent = useEventCallback((...args) => fetchAnalytics(...args));
   useEffect(() => {
-    fetchAnalytics();
-  }, [filters]);
+    fetchAnalyticsEvent();
+  }, [filters, fetchAnalyticsEvent]);
 
   const fetchAnalytics = async () => {
     setLoading(true);

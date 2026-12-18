@@ -7,10 +7,10 @@ import {
   FaBoxes,
   FaBoxOpen,
   FaCheck,
+  FaCheckCircle,
   FaPlus,
   FaShoppingCart,
   FaTimes,
-  FaCheckCircle,
 } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 
@@ -287,9 +287,9 @@ const AddItem = () => {
 
                 {/* Step Indicator Dots */}
                 <div className="flex items-center space-x-2">
-                  {steps.map((_, index) => (
+                  {steps.map((stepInfo, index) => (
                     <div
-                      key={index}
+                      key={stepInfo.title}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         index + 1 <= step
                           ? 'bg-gradient-to-r from-blue-500 to-indigo-600 w-8'

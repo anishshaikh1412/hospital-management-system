@@ -7,6 +7,7 @@ import HashLoader from 'react-spinners/HashLoader';
 import { Button } from '../../components/UI/Button.jsx';
 import { BASE_URL } from '../../config.js';
 import { authContext } from '../../context/AuthContext.jsx';
+import { useEventCallback } from '../../hooks/useEventCallback';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -28,14 +29,15 @@ const Login = () => {
     navigate(redirectPath, { replace: true });
   };
 
+  const redirectToDashboardEvent = useEventCallback((...args) => redirectToDashboard(...args));
   useEffect(() => {
     if (!isLoading && token && role) {
       const currentPath = location.pathname;
       if (currentPath.startsWith('/auth')) {
-        redirectToDashboard(role);
+        redirectToDashboardEvent(role);
       }
     }
-  }, [isLoading, token, role]);
+  }, [isLoading, token, role, location.pathname, redirectToDashboardEvent]);
 
   const handleInputChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));

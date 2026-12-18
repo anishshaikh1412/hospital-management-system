@@ -1,11 +1,12 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaSave, FaTimes, FaNotesMedical, FaPlus, FaTrashAlt } from 'react-icons/fa';
+import { FaNotesMedical, FaPlus, FaSave, FaTimes, FaTrashAlt } from 'react-icons/fa';
+
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
-const EditDiagnosisModal = ({ diagnosis, visitId, onClose, onSuccess }) => {
+const EditDiagnosisModal = ({ diagnosis, onClose, onSuccess }) => {
   const [formData, setFormData] = useState({
     symptoms: diagnosis.symptoms || '',
     diagnosis: diagnosis.diagnosis || '',
@@ -202,9 +203,9 @@ const EditDiagnosisModal = ({ diagnosis, visitId, onClose, onSuccess }) => {
               </div>
               {formData.labTests.length > 0 ? (
                 <ul className="space-y-2">
-                  {formData.labTests.map((test, index) => (
+                  {formData.labTests.map((test) => (
                     <li
-                      key={index}
+                      key={test}
                       className="flex items-center justify-between bg-blue-50 p-2 rounded-lg border border-blue-100"
                     >
                       <span className="text-sm text-gray-700">{test}</span>

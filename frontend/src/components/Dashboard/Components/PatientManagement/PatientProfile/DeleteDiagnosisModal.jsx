@@ -1,7 +1,8 @@
 /* eslint-disable react/prop-types */
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaTimes, FaTrash } from 'react-icons/fa';
+
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 

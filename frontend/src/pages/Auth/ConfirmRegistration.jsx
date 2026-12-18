@@ -4,8 +4,8 @@ import { FaKey, FaUserCircle } from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
-import { BASE_URL } from '../../config.js';
 import { Button } from '../../components/UI/Button.jsx';
+import { BASE_URL } from '../../config.js';
 
 const ConfirmRegistration = () => {
   const location = useLocation();

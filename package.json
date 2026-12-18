@@ -12,39 +12,24 @@
     "install-client": "cd frontend && npm install",
     "build-client": "cd frontend && npm run build",
     "start-client": "cd frontend && npm run dev",
-    "lint-all": "node lint-all.js",
-    "prepare": "husky install",
-    "commit-force": "HUSKY=0 git commit -m",
-    "push-force": "HUSKY=0 git push"
-  },
-  "lint-staged": {
-    "backend/**/*.js": [
-      "npm --prefix backend run lint",
-      "npm --prefix backend run format"
-    ],
-    "frontend/**/*.js": [
-      "npm --prefix frontend run lint",
-      "npm --prefix frontend run format"
-    ]
+    "lint-all": "node scripts/verify.cjs --lint",
+    "prepare": "husky",
+    "check:staged": "lint-staged",
+    "check:push": "npm --prefix backend test",
+    "verify": "node scripts/verify.cjs"
   },
   "keywords": [],
   "author": "Rahil Vahora",
   "license": "MIT",
   "description": "A healthcare application with a frontend and backend",
-  "dependencies": {
-    "chart.js": "^4.4.7",
-    "react-chartjs-2": "^5.2.0",
-    "react-toastify": "^11.0.5"
-  },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
-    "boxen": "^8.0.1",
-    "chalk": "^5.4.1",
     "concurrently": "^9.1.2",
-    "figlet": "^1.8.1",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "ora": "^8.2.0"
-  }
+    "prettier": "^3.5.3",
+    "typescript": "5.9.3"
+  },
+  "private": true
 }

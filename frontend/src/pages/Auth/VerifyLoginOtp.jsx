@@ -4,9 +4,10 @@ import { FaKey, FaUserCircle } from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
+import { Button } from '../../components/UI/Button.jsx';
 import { BASE_URL } from '../../config.js';
 import { authContext } from '../../context/AuthContext.jsx';
-import { Button } from '../../components/UI/Button.jsx';
+import { useEventCallback } from '../../hooks/useEventCallback';
 
 const VerifyLoginOtp = () => {
   const [otp, setOtp] = useState('');
@@ -38,11 +39,12 @@ const VerifyLoginOtp = () => {
     navigate(redirectPath, { replace: true });
   };
 
+  const redirectToDashboardEvent = useEventCallback((...args) => redirectToDashboard(...args));
   useEffect(() => {
     if (!isLoading && token && role) {
-      redirectToDashboard(role);
+      redirectToDashboardEvent(role);
     }
-  }, [isLoading, token, role]);
+  }, [isLoading, token, role, redirectToDashboardEvent]);
 
   const handleInputChange = (e) => {
     const value = e.target.value.replace(/\D/g, '');

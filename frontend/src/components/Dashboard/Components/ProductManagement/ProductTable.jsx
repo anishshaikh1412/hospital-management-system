@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import { Table } from '../../../UI/TableComponents';
 
 const ProductTable = ({ onProductUpdated }) => {
@@ -23,9 +24,10 @@ const ProductTable = ({ onProductUpdated }) => {
   const navigate = useNavigate();
   const { role } = useContext(authContext);
 
+  const fetchProductsEvent = useEventCallback((...args) => fetchProducts(...args));
   useEffect(() => {
-    fetchProducts();
-  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onProductUpdated]);
+    fetchProductsEvent();
+  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onProductUpdated, fetchProductsEvent]);
 
   const fetchProducts = async () => {
     setLoading(true);
