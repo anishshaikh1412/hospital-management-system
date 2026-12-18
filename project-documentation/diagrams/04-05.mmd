@@ -1,0 +1,25 @@
+flowchart TD
+    L(["Login as doctor"]) --> H["Dashboard home (blank page)"]
+    H --> P1["Patients → full patient list<br/>(no 'my patients' filter)"]
+    P1 --> P2["Open patient profile"]
+    P2 --> P3["Read visit history,<br/>earlier diagnoses, lab reports"]
+    P3 --> D1["Add Diagnosis for this visit"]
+
+    D1 --> D2["Symptoms"]
+    D2 --> D3["Diagnosis"]
+    D3 --> D4["Prescription (required)<br/>built from the product catalogue:<br/>quantity · timings · instructions"]
+    D4 --> D5{"Lab tests needed?"}
+    D5 -->|yes| D6["Add labTests[]<br/>status = Pending"]
+    D5 -->|no| D7["Notes"]
+    D6 --> D7
+    D7 --> S["Save — stored on the visit<br/>with doctorId + diagnosedAt"]
+    S --> PDF["Print / export the<br/>prescription as a PDF"]
+
+    S --> W{"Awaiting a result?"}
+    W -->|yes| R1["Lab technician completes the test"]
+    R1 --> R2["Edit the diagnosis<br/>once the report is in"]
+    W -->|no| F["Patient goes to the pharmacy"]
+    R2 --> F
+
+    H --> I1["Issues → raise / track"]
+    F & PDF & I1 --> E(["Logout"])

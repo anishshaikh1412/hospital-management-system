@@ -1,0 +1,20 @@
+stateDiagram-v2
+    direction LR
+    [*] --> TypeChosen: receptionist opens a visit
+
+    state TypeChosen {
+        [*] --> Registration
+        Registration: Registration — first-time patient
+        Renewal: Renewal — sets validUntil = +3 months
+        Checkup: Checkup — routine consultation
+        FollowUp: Follow-up — review of an earlier visit
+        Emergency: Emergency — urgent care
+    }
+
+    TypeChosen --> FeeLookup: read FeeConfig by visitType
+    FeeLookup --> Priced: amount found
+    FeeLookup --> Fallback: no FeeConfig row
+    Fallback --> Priced: default 100
+    Priced --> PaymentCreated: Payment { amount, method, paidAt }
+    PaymentCreated --> Clinical: visit ready for the doctor
+    Clinical --> [*]

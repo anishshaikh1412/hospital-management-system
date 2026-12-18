@@ -1,0 +1,22 @@
+flowchart TD
+    L(["Login as pharmacist"]) --> H["Dashboard (currently blank)"]
+    H --> C{"Task"}
+
+    C -->|"Dispense"| D1["Patients → find the patient"]
+    D1 --> D2["Open the visit → read the prescription"]
+    D2 --> D3["Products / Batches → check stock & expiry"]
+    D3 --> D4{"In stock?"}
+    D4 -->|yes| D5["Hand over the medicine"]
+    D4 -->|no| D6["Raise a purchase / flag low stock"]
+    D5 -.->|"not recorded anywhere"| D7["isFulfilled stays false"]
+
+    C -->|"Stock"| S1["Products → browse / edit catalogue"]
+    S1 --> S2["Open a product → its batches,<br/>expiry, qty, MRP"]
+    S2 --> S3["Add Item / Stats buttons:<br/>no route for this role<br/>→ blank dashboard"]
+
+    C -->|"Buying"| B1["Suppliers · Purchases · analytics<br/>authorized on the API,<br/>no screen for this role"]
+
+    C -->|"Spend"| X1["Expenses — API only,<br/>no screen anywhere"]
+
+    C -->|"Tickets"| I1["Issues → raise / track"]
+    D6 & D7 & S3 & B1 & X1 & I1 --> E(["Logout"])

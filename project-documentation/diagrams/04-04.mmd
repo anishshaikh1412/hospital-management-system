@@ -1,0 +1,28 @@
+flowchart TD
+    L(["Login as receptionist"]) --> H["Dashboard home (blank page)"]
+    H --> Q{"Patient at the desk?"}
+
+    Q -->|"New"| N1["Patients → Add Patient"]
+    N1 --> N2["name · phone (unique) · gender · dob<br/>address · village · city · district<br/>state · pin code · blood group"]
+    N2 --> V1
+
+    Q -->|"Returning"| R1["Search by name or phone"]
+    R1 --> R2["Open patient profile<br/>see past visits & diagnoses"]
+    R2 --> V1
+
+    V1["Schedule Visit"] --> V2{"Visit type"}
+    V2 --> V3["Registration / Renewal / Checkup<br/>Follow-up / Emergency"]
+    V3 --> V4["System reads FeeConfig → amount"]
+    V4 --> V5["Choose payment method<br/>Cash · Card · UPI · Insurance · Check"]
+    V5 --> V6["Visit + Payment created together<br/>(method not persisted — always Cash)"]
+
+    V6 --> A1["Pick a doctor in the same modal,<br/>or later from the visit history"]
+    A1 --> A2["PATCH /patients/assign?doctorId&visitId"]
+    A2 --> A3["Doctor is attached to that visit"]
+
+    H --> P1["Payments → today's collection"]
+    P1 --> P2["Filter by date, patient, method"]
+    P2 --> P3["Daily and monthly graphs"]
+
+    H --> I1["Issues → raise / track"]
+    A3 & P3 & I1 --> E(["Logout"])

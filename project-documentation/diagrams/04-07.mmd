@@ -1,0 +1,18 @@
+flowchart TD
+    L(["Login as lab technician"]) --> H["Dashboard (currently blank)"]
+    H --> C{"Task"}
+
+    C -->|"Tests"| T1["Patients → find the patient"]
+    T1 --> T2["Open the visit → read labTests[]"]
+    T2 --> T3["Run the test in the lab"]
+    T3 --> T4{"Record the result?"}
+    T4 -->|"no endpoint yet"| T5["Doctor must edit the diagnosis<br/>to attach the report"]
+    T5 --> T6["labTest.status → Completed"]
+
+    C -->|"Lab stock"| S1["Products → reagents, consumables, equipment"]
+    S1 --> S2["Batches → qty, expiry, low stock"]
+    S2 --> S3["Suppliers → maintain"]
+    S3 --> S4["Purchases → order, post, analytics"]
+
+    C -->|"Tickets"| I1["Issues → raise / track"]
+    T6 & S4 & I1 --> E(["Logout"])

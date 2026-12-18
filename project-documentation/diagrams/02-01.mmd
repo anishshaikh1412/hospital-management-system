@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph Staff["Staff users — the only people who log in"]
+        A["Admin"]
+        R["Receptionist"]
+        D["Doctor"]
+        P["Pharmacist"]
+        L["Lab Technician"]
+    end
+
+    subgraph Public["Public visitors"]
+        V["Website visitor<br/>(no account)"]
+    end
+
+    SPA["React SPA<br/>Vite + React Router + Tailwind<br/>frontend/"]
+    API["Express REST API<br/>/api/v1/*<br/>backend/"]
+    DB[("MongoDB<br/>14 Mongoose models")]
+    MAIL["SMTP / Nodemailer<br/>OTP + notification e-mail"]
+    CLOUD["Cloudinary<br/>image + file upload"]
+
+    A & R & D & P & L -->|"role dashboard"| SPA
+    V -->|"home, services, doctors, contact"| SPA
+    SPA -->|"fetch with httpOnly cookies<br/>credentials: include"| API
+    API --> DB
+    API --> MAIL
+    SPA -.->|"direct upload"| CLOUD
+
+    PT(["Patient<br/>a record, not a user"])
+    R -.->|"registers / updates"| PT
+    PT -.-> DB

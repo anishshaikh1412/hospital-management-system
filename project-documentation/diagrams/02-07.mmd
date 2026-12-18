@@ -1,0 +1,41 @@
+sequenceDiagram
+    autonumber
+    participant PT as Patient (walks in)
+    participant RC as Receptionist
+    participant SYS as System
+    participant DR as Doctor
+    participant LT as Lab Technician
+    participant PH as Pharmacist
+
+    PT->>RC: arrives at reception
+    RC->>SYS: POST /patients/add<br/>name, phone, gender, dob, address, blood group
+    Note over SYS: phoneNumber is unique —<br/>a returning patient is found, not re-created
+
+    RC->>SYS: POST /patients/addVisit?patientId&visitType&paymentMethod
+    SYS->>SYS: read FeeConfig for visitType<br/>(fallback 100)
+    SYS->>SYS: create Visit
+    SYS->>SYS: create Payment { amount, method, visitId }
+    Note over RC,SYS: the method picked on screen is sent in the body<br/>but read from the query — every payment is stored as Cash
+    SYS-->>RC: visit created, fee collected
+
+    RC->>SYS: PATCH /patients/assign?doctorId&visitId
+    Note over SYS: the doctor is pushed onto visit.doctors[] —<br/>assignment belongs to the VISIT, not the patient
+    SYS-->>DR: the visit now carries this doctor
+
+    DR->>SYS: GET /patients/details — history, past diagnoses
+    DR->>SYS: POST /patients/diagnosis/add<br/>visitId, symptoms, diagnosis, prescription, labTests[]
+    Note over SYS: diagnosis is a subdocument of the Visit —<br/>labTests[] is a list of test NAMES, created as Pending
+
+    alt lab tests were ordered
+        LT->>SYS: GET /patients/getVisit/:visitId
+        LT->>SYS: record result / upload report file
+        Note over LT,SYS: labTest.status Pending → Completed<br/>(no dedicated endpoint yet — see gaps)
+        LT-->>DR: report available on the visit
+    end
+
+    PH->>SYS: GET /patients — read prescription for the visit
+    PH->>SYS: GET /products, /batches — check stock and expiry
+    PH-->>PT: dispense medicine
+    Note over PH,SYS: prescribedMedicines[].isFulfilled exists on the schema<br/>but has no endpoint or screen yet
+
+    RC->>SYS: GET /payments, /patients/stats/date — day close

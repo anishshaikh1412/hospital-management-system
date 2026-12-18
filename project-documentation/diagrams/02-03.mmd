@@ -1,0 +1,22 @@
+flowchart TD
+    A(["Admin → Users → Add User"]) --> B["POST /admin/addUser<br/>{ email, role }"]
+    B --> C{"E-mail already<br/>in Auth?"}
+    C -->|yes| C1["400 — user already exists"] --> A
+    C -->|no| D["Sign invite JWT { email, role }<br/>expires in 1 hour"]
+    D --> E["Mail registrationInvite.html with<br/>FRONTEND_URL/auth/register?token=…"]
+    E --> F(["Invitee opens the link"])
+    F --> G{"Token present<br/>and not expired?"}
+    G -->|no| G1["Sign-up refused —<br/>no invitation, no account"] --> F
+    G -->|yes| H["jwtDecode on the client<br/>pre-fills e-mail + role"]
+    H --> I["Invitee fills name, password,<br/>phone, gender, photo"]
+    I --> J["POST /auth/register"]
+    J --> K{"E-mail or phone<br/>already used?"}
+    K -->|yes| K1["409 — already exists"] --> I
+    K -->|no| L["Create Auth (bcrypt password)<br/>+ User (role)<br/>isVerified = false"]
+    L --> M["Mail a 6-digit OTP<br/>otpRegistration.html"]
+    M --> N(["/auth/confirm-registration"])
+    N --> O{"OTP valid and<br/>within 10 minutes?"}
+    O -->|no| O1["400 — invalid / expired OTP"] --> N
+    O -->|yes| P["isVerified = true<br/>otpVerified = true"]
+    P --> Q["Mail successRegistration.html"] --> R(["/auth/login"])
+    P -.->|"admin can also toggle this"| S["PATCH /admin/user/:id/verify"]

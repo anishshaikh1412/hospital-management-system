@@ -1,0 +1,13 @@
+flowchart TD
+    S(["/auth/login-with-otp"]) --> R["POST /auth/request-login-otp"]
+    R --> C{"Verified user?"}
+    C -->|no| E1["404 — not found / not verified"] --> S
+    C -->|yes| W{"Unexpired OTP<br/>already sent?"}
+    W -->|yes| E2["429 — wait before requesting again"]
+    W -->|no| M["Hash + store OTP, e-mail it"]
+    E2 --> RS["POST /auth/resend-login-otp"] --> M
+    M --> V(["/auth/verify-login-otp"])
+    V --> P["POST /auth/verify-login-otp"]
+    P --> OK{"OTP valid?"}
+    OK -->|no| E3["400 — invalid / expired"] --> V
+    OK -->|yes| T["Set auth cookies"] --> D["Role dashboard"]

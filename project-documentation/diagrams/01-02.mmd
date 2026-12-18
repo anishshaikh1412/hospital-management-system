@@ -1,0 +1,182 @@
+erDiagram
+    AUTH ||--|| USER : "authId (unique)"
+    USER ||--o| USERDETAILS : "userDetailsId"
+    USER ||--o{ ISSUE : "createdBy / assignedTo / resolvedBy"
+    USER ||--o{ BATCH : createdBy
+    USER ||--o{ PURCHASE : createdBy
+    USER ||--o{ SUPPLIER : createdBy
+    USER ||--o{ INVENTORY : addedBy
+    USER ||--o{ FEECONFIG : lastUpdatedBy
+    USER }o--o{ PATIENT : "assignedDoctor[].doctorId"
+    USER }o--o{ VISIT : "doctors[].doctorId"
+
+    PATIENT ||--o{ VISIT : patientId
+    PATIENT ||--o{ PAYMENT : patientId
+    VISIT ||--|| PAYMENT : visitId
+    VISIT ||--o{ DIAGNOSIS : "diagnoses[] (subdoc)"
+    DIAGNOSIS ||--o{ LABTEST : "labTests[] (subdoc)"
+    VISIT ||--o{ PRESCRIBEDMEDICINE : "prescribedMedicines[] (subdoc)"
+
+    PRODUCT ||--o{ BATCH : productId
+    PRODUCT ||--o{ PURCHASEITEM : productId
+    BATCH ||--o{ PURCHASEITEM : batchId
+    SUPPLIER ||--o{ PURCHASE : supplierId
+    PURCHASE ||--|{ PURCHASEITEM : "items[] (subdoc)"
+    FEECONFIG ||..|| VISIT : "prices visitType"
+
+    AUTH {
+        string email UK
+        string password "bcrypt"
+        string otp "bcrypt hash"
+        date otpExpires "10 min"
+        bool otpVerified
+        bool isVerified
+    }
+    USER {
+        objectId authId UK
+        string name
+        string email UK
+        string phoneNumber UK
+        string role "admin|doctor|pharmacist|labtechnician|receptionist"
+        string gender
+        date dob
+        string photo
+    }
+    USERDETAILS {
+        objectId userId UK
+        date dob
+        string address_city_district_state
+        number pinCode
+        string bio
+        array education
+        array experiences
+    }
+    PATIENT {
+        string name
+        string phoneNumber UK
+        string gender
+        date dob
+        string village_city_district_state
+        number pinCode
+        string bloodGroup
+        array assignedDoctor
+    }
+    VISIT {
+        objectId patientId
+        array doctors
+        string visitType "Checkup|Emergency|Follow-up|Registration|Renewal"
+        date visitDate
+        date validUntil "Renewal = +3 months"
+    }
+    DIAGNOSIS {
+        objectId doctorId
+        string symptoms
+        string diagnosis
+        string prescription "required"
+        string notes
+        date diagnosedAt
+    }
+    LABTEST {
+        string testName
+        string status "Pending|Completed"
+        string reportFile "URL"
+        objectId uploadedBy
+        date uploadedAt
+    }
+    PRESCRIBEDMEDICINE {
+        objectId medicineId
+        string dosage
+        number quantity
+        string duration
+        string instructions
+        bool isFulfilled
+        object payment
+    }
+    PAYMENT {
+        objectId patientId
+        objectId visitId
+        number amount
+        string method "Cash|Card|UPI|Insurance|Check"
+        date paidAt
+    }
+    FEECONFIG {
+        string visitType UK
+        number amount
+        objectId lastUpdatedBy
+        date lastUpdatedAt
+    }
+    PRODUCT {
+        string sku UK
+        string name
+        string productType "medicine|consumable|equipment"
+        string uom
+        number gstPct
+        string brand
+        string manufacturer
+        number minLevel
+        bool isActive
+    }
+    BATCH {
+        objectId productId
+        string storeCode
+        string batchNo
+        string serialNo
+        date mfgDate
+        date expiryDate
+        number mrpPerUom
+        number purchaseRate
+        number qty
+    }
+    SUPPLIER {
+        string name
+        object contact
+        string gstin UK
+        bool isActive
+    }
+    PURCHASE {
+        string invoiceNo UK
+        date invoiceDate
+        string invoiceUrl
+        objectId supplierId
+        number subtotal "computed"
+        number discount
+        number grandTotal "computed"
+        string status "draft|posted|cancelled"
+    }
+    PURCHASEITEM {
+        objectId productId
+        objectId batchId
+        string storeCode
+        number qty
+        number purchaseRate
+    }
+    INVENTORY {
+        string name
+        string type
+        string brand
+        number stock
+        string unit
+        date expiryDate
+        number pricePerUnit
+        number MRPPerUnit
+        number totalCost
+        string supplier "free text"
+    }
+    ISSUE {
+        string title
+        string description
+        string category
+        string priority "Low|Medium|High|Critical"
+        string status "Open|In Progress|Resolved|Closed"
+        array comments
+        array attachments
+        bool isResolved
+        date resolvedAt
+    }
+    DOCTOR {
+        string email UK
+        string specialization
+        array timeSlots
+        array appointments
+        string isApproved
+    }

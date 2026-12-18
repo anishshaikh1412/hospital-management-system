@@ -1,0 +1,35 @@
+flowchart TB
+    subgraph CLIENT["Client — frontend/src"]
+        PG["pages/ — route screens"]
+        CMP["components/ — tables, modals, forms, graphs"]
+        LAY["layout/ — Layout, DashboardLayout"]
+        RTE["routes/ — Router + per-role route files + ProtectedRoute"]
+        CTX["context/AuthContext.jsx — session state"]
+        HK["hooks/useFetchData.jsx"]
+        UTL["utils/ — date, time, Cloudinary upload"]
+        CFG["config.js — VITE_BACKEND_URL"]
+    end
+
+    subgraph SERVER["Server — backend/src"]
+        IDX["index.js — app bootstrap, security stack, route mounting"]
+        RT["routes/ — 13 Express routers"]
+        MW["middleware/<br/>auth · validations · rateLimit · error"]
+        CT["controllers/ — 14 controllers, business logic"]
+        MD["models/ — 14 Mongoose schemas"]
+        SV["services/ — emailService, sendEmail, templates"]
+        UT["utils/ — token, setAuth, sendResponse, pagination"]
+        CF["config/ — db.js, corsOptions.js"]
+    end
+
+    DB[("MongoDB")]
+    SMTP["SMTP"]
+
+    PG --> CMP
+    RTE --> LAY --> PG
+    CTX --> RTE
+    PG --> HK -->|"fetch, credentials: include"| IDX
+    IDX --> MW --> RT --> CT
+    CT --> MD --> DB
+    CT --> SV --> SMTP
+    CT --> UT
+    CF --> DB

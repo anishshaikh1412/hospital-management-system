@@ -1,0 +1,47 @@
+sequenceDiagram
+    autonumber
+    participant U as User (browser)
+    participant RT as Router.jsx +<br/>ProtectedRoute
+    participant CTX as AuthContext
+    participant EX as Express<br/>security stack
+    participant AU as authenticate
+    participant AZ as authorize(...roles)
+    participant ZV as Zod validator
+    participant C as Controller
+    participant M as Mongoose model
+    participant DB as MongoDB
+
+    U->>RT: open /doctor/dashboard/patients
+    RT->>CTX: read { token, role, isLoading }
+    alt no session yet
+        CTX->>EX: GET /api/v1/users/profile (cookies)
+        EX-->>CTX: { role, name, email } or 401
+    end
+    alt role not in allowedRoles
+        RT-->>U: redirect to /auth/login
+    end
+    RT-->>U: render dashboard shell
+
+    U->>EX: GET /api/v1/patients (credentials: include)
+    EX->>EX: cors · helmet · xss-clean · mongo-sanitize · hpp · rate-limit
+    EX->>AU: cookie accessToken
+    alt missing or expired
+        AU-->>U: 401 Unauthorized
+        U->>EX: POST /api/v1/auth/refresh-token
+        EX-->>U: new accessToken cookie
+        U->>EX: retry original request
+    end
+    AU->>AZ: req.userId, req.role
+    alt role not allowed for this route
+        AZ-->>U: 403 Not authorized with your role
+    end
+    AZ->>ZV: validate body / params / query
+    alt invalid
+        ZV-->>U: 400 with field errors
+    end
+    ZV->>C: typed request
+    C->>M: query / write
+    M->>DB: BSON
+    DB-->>M: documents
+    M-->>C: documents
+    C-->>U: sendSuccess / sendError JSON
