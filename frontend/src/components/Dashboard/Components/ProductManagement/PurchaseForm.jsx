@@ -5,6 +5,7 @@ import { toast } from 'react-hot-toast';
 import { FaPlus, FaSearch } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import Loading from '../../../Loader/Loading';
 import { Button } from '../../../UI/Button';
 
@@ -18,7 +19,7 @@ const PurchaseForm = ({ formData, onComplete }) => {
   const [suppliers, setSuppliers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [selectedSupplier, setSelectedSupplier] = useState(null);
+
   const [purchaseData, setPurchaseData] = useState({
     invoiceNo: '',
     invoiceDate: new Date().toISOString().split('T')[0],
@@ -99,9 +100,10 @@ const PurchaseForm = ({ formData, onComplete }) => {
     }
   }, 300);
 
+  const fetchSuppliersEvent = useEventCallback((...args) => fetchSuppliers(...args));
   useEffect(() => {
-    fetchSuppliers(searchTerm);
-  }, [searchTerm]);
+    fetchSuppliersEvent(searchTerm);
+  }, [searchTerm, fetchSuppliersEvent]);
 
   const handleCreateSupplier = async (e) => {
     e.preventDefault();
@@ -178,22 +180,6 @@ const PurchaseForm = ({ formData, onComplete }) => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleSelectSupplier = (supplier) => {
-    setPurchaseData((prev) => ({ ...prev, supplierId: supplier._id }));
-    setSelectedSupplier(supplier);
-    toast.success(`Selected supplier: ${supplier.name}`);
-
-    // **FIX:** Clear search term and results to close the dropdown
-    setSearchTerm('');
-    setSuppliers([]);
-  };
-
-  const handleClearSupplier = () => {
-    setSelectedSupplier(null);
-    setPurchaseData((prev) => ({ ...prev, supplierId: null }));
-    setSearchTerm('');
   };
 
   const handlePurchaseChange = (key, value) => {

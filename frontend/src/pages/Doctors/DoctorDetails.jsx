@@ -4,7 +4,6 @@ import { useParams } from 'react-router-dom';
 import starIcon from '../../assets/images/Star.png';
 import Error from '../../components/Error/Error';
 import Loader from '../../components/Loader/Loading';
-
 import { BASE_URL } from './../../config';
 import DoctorAbout from './DoctorAbout';
 import Feedback from './Feedback';

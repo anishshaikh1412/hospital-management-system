@@ -41,7 +41,7 @@ export const addUser = async (req, res) => {
 // Admin updates the user details
 export const updateUser = async (req, res) => {
   const userId = req.params.id || req.query.id;
-  console.log("Updating user with ID:", userId);
+
   const {
     name,
     email,

@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { FaSave, FaTimes } from 'react-icons/fa';
 
-import { BASE_URL } from '../../../../config';
 import { Button } from '../../../../components/UI/Button';
+import { BASE_URL } from '../../../../config';
 
 const PurchaseEditModal = ({ open, onClose, purchase, onSave }) => {
   const [form, setForm] = useState({
@@ -212,7 +212,10 @@ const PurchaseEditModal = ({ open, onClose, purchase, onSave }) => {
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-4">Items</h3>
             {form.items.map((item, index) => (
-              <div key={index} className="border border-gray-200 rounded-lg p-4 mb-4 bg-gray-50">
+              <div
+                key={item._id ?? item.batchId?._id ?? item.batchId}
+                className="border border-gray-200 rounded-lg p-4 mb-4 bg-gray-50"
+              >
                 <p className="text-sm font-medium text-gray-700 mb-2">
                   Product: {item.productId?.name || 'N/A'} (SKU: {item.productId?.sku || 'N/A'})
                 </p>
@@ -250,13 +253,15 @@ const PurchaseEditModal = ({ open, onClose, purchase, onSave }) => {
                       value={item.qty || ''}
                       onChange={(e) => handleItemChange(index, 'qty', Number(e.target.value))}
                       placeholder="Enter quantity"
-                      className={`w-full px-4 py-3 border ${errors[`items[${index}].qty`] ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm`}
+                      className={`w-full px-4 py-3 border ${errors['items[' + index + '].qty'] ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm`}
                       disabled={saving}
                       min="1"
                       required
                     />
-                    {errors[`items[${index}].qty`] && (
-                      <p className="text-red-500 text-xs mt-1">{errors[`items[${index}].qty`]}</p>
+                    {errors['items[' + index + '].qty'] && (
+                      <p className="text-red-500 text-xs mt-1">
+                        {errors['items[' + index + '].qty']}
+                      </p>
                     )}
                   </div>
                   <div>
@@ -270,15 +275,15 @@ const PurchaseEditModal = ({ open, onClose, purchase, onSave }) => {
                         handleItemChange(index, 'purchaseRate', Number(e.target.value))
                       }
                       placeholder="Enter purchase rate"
-                      className={`w-full px-4 py-3 border ${errors[`items[${index}].purchaseRate`] ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm`}
+                      className={`w-full px-4 py-3 border ${errors['items[' + index + '].purchaseRate'] ? 'border-red-500' : 'border-gray-300'} rounded-lg focus:ring-2 focus:ring-blue-500 shadow-sm`}
                       disabled={saving}
                       min="0"
                       step="0.01"
                       required
                     />
-                    {errors[`items[${index}].purchaseRate`] && (
+                    {errors['items[' + index + '].purchaseRate'] && (
                       <p className="text-red-500 text-xs mt-1">
-                        {errors[`items[${index}].purchaseRate`]}
+                        {errors['items[' + index + '].purchaseRate']}
                       </p>
                     )}
                   </div>

@@ -11,7 +11,7 @@ import { BASE_URL } from '../../config';
 const Doctors = () => {
   const [query, setQuery] = useState('');
   // eslint-disable-next-line no-unused-vars
-  const [debounceQuery, setDebounceQuery] = useState('');
+  const [, setDebounceQuery] = useState('');
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -122,9 +122,9 @@ const Doctors = () => {
 
               {suggestions.length > 0 && (
                 <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-lg z-10">
-                  {suggestions.map((suggestion, index) => (
+                  {suggestions.map((suggestion) => (
                     <div
-                      key={index}
+                      key={suggestion}
                       onClick={() => handleKeywordClick(suggestion)}
                       className="px-4 py-3 hover:bg-gray-50 cursor-pointer text-left flex items-center justify-between"
                     >
@@ -138,9 +138,9 @@ const Doctors = () => {
 
             {selectedSpecialties.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-4">
-                {selectedSpecialties.map((specialty, index) => (
+                {selectedSpecialties.map((specialty) => (
                   <span
-                    key={index}
+                    key={specialty}
                     className="bg-primaryColor bg-opacity-10 text-primaryColor px-3 py-1 rounded-full flex items-center"
                   >
                     {specialty}

@@ -1,5 +1,5 @@
 import debounce from 'lodash/debounce';
-import { useCallback, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   FaCheck,
   FaChevronLeft,
@@ -326,12 +326,13 @@ const Table = ({
   emptySubMessage,
 }) => {
   const [inputValue, setInputValue] = useState(searchTerm); // Separate state for input
-  const debouncedSearch = useCallback(
-    debounce((term) => {
-      setSearchTerm(term);
-      setIsSearching(false);
-      setCurrentPage(1);
-    }, 500), // Set debounce to 500ms
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((term) => {
+        setSearchTerm(term);
+        setIsSearching(false);
+        setCurrentPage(1);
+      }, 500), // Set debounce to 500ms
     [setSearchTerm, setIsSearching, setCurrentPage]
   );
 

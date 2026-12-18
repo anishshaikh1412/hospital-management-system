@@ -20,6 +20,7 @@ import Loading from '../../../../../components/Loader/Loading';
 import { Button } from '../../../../../components/UI/Button';
 import { Modal } from '../../../../../components/UI/Modal';
 import { BASE_URL } from '../../../../../config';
+import { useEventCallback } from '../../../../../hooks/useEventCallback';
 import UserEditModal from './UserEditModal';
 
 const UserProfile = () => {
@@ -33,9 +34,10 @@ const UserProfile = () => {
 
   const notProvided = 'Not provided';
 
+  const fetchUserDataEvent = useEventCallback((...args) => fetchUserData(...args));
   useEffect(() => {
-    fetchUserData();
-  }, [id]);
+    fetchUserDataEvent();
+  }, [id, fetchUserDataEvent]);
 
   const fetchUserData = async () => {
     setLoading(true);

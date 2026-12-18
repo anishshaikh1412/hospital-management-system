@@ -171,7 +171,7 @@ const SidePanel = ({ ticketPrice = 0 }) => {
   if (loading) return <Loading />;
   if (error) return <Error errMessage={error} />;
 
-  const RenderCalendar = () =>
+  const renderCalendar = () =>
     calendarVisible && (
       <Calendar
         onChange={handleDateChange}
@@ -201,12 +201,12 @@ const SidePanel = ({ ticketPrice = 0 }) => {
       >
         Book Appointment
       </button>
-      <RenderCalendar />
+      {renderCalendar()}
       <div className="mt-4">
         {filteredSlots.length > 0 ? (
-          filteredSlots.map((slot, index) => (
+          filteredSlots.map((slot) => (
             <div
-              key={index}
+              key={slot._id ?? JSON.stringify(slot)}
               className={`p-3 mb-3 rounded-md cursor-pointer ${slotClasses(slot)} flex justify-between items-center`}
               onClick={() => handleSlotSelect(slot)}
             >

@@ -87,9 +87,9 @@ const FeedbackForm = () => {
         <form onSubmit={handleSubmitReview} className="mt-6">
           <h3 className="text-lg font-semibold mb-4 text-gray-800">Please share your feedback</h3>
           <div>
-            {[...Array(5)].map((_, index) => (
+            {[0, 1, 2, 3, 4].map((score, index) => (
               <button
-                key={index + 1}
+                key={score}
                 type="button"
                 className={`${
                   index + 1 <= (hover || rating) ? 'text-yellow-500' : 'text-gray-400'

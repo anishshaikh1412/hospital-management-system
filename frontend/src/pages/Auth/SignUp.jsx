@@ -24,12 +24,12 @@ const SignUp = () => {
   });
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [photoUploading, setPhotoUploading] = useState(false);
+  const [, setPhotoUploading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [genderError, setGenderError] = useState('');
-  const [uploadStatus, setUploadStatus] = useState(null);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [, setUploadStatus] = useState(null);
+  const [, setSelectedFile] = useState(null);
   const [previewURL, setPreviewURL] = useState('');
 
   const location = useLocation();

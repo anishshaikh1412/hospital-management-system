@@ -12,16 +12,18 @@ import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
 import Loading from '../../../../components/Loader/Loading';
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 const ProductDetails = ({ onItemUpdated }) => {
   const { id: itemId } = useParams();
-  const navigate = useNavigate();
+  useNavigate();
   const [item, setItem] = useState(null);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const fetchItemDetailsEvent = useEventCallback((...args) => fetchItemDetails(...args));
   useEffect(() => {
-    fetchItemDetails();
-  }, [itemId, onItemUpdated]);
+    fetchItemDetailsEvent();
+  }, [itemId, onItemUpdated, fetchItemDetailsEvent]);
 
   const fetchItemDetails = async () => {
     setLoading(true);

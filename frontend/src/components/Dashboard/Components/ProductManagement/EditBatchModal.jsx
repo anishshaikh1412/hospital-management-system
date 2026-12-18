@@ -6,7 +6,7 @@ import { FaBox, FaRupeeSign, FaSync } from 'react-icons/fa';
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
 
-const EditBatchModal = ({ batchId, productId, initialData, onClose, onUpdate }) => {
+const EditBatchModal = ({ batchId, initialData, onClose, onUpdate }) => {
   const [editFormData, setEditFormData] = useState({});
   const [submitting, setSubmitting] = useState(false);
 

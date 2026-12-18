@@ -6,8 +6,9 @@ import { FaExclamationTriangle, FaEye, FaSync } from 'react-icons/fa';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
-import { formatDate, getBadge } from '../../../UI/TableUtils';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import { Button } from '../../../UI/Button';
+import { formatDate, getBadge } from '../../../UI/TableUtils';
 import IssueProfile from './IssueProfile';
 
 const IssueTable = ({ refresh }) => {
@@ -25,16 +26,17 @@ const IssueTable = ({ refresh }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
-  const [showIssueProfile, setShowIssueProfile] = useState(false);
+  const [, setShowIssueProfile] = useState(false);
 
   const OpenIssueProfile = (issue) => {
     setSelectedIssue(issue);
     setShowIssueProfile(true);
   };
 
+  const fetchIssuesEvent = useEventCallback((...args) => fetchIssues(...args));
   useEffect(() => {
-    fetchIssues();
-  }, [refresh, searchTerm, filters, sortBy, sortOrder, currentPage]);
+    fetchIssuesEvent();
+  }, [refresh, searchTerm, filters, sortBy, sortOrder, currentPage, fetchIssuesEvent]);
 
   const fetchIssues = async () => {
     setLoading(true);

@@ -4,8 +4,8 @@ import FaqItem from './FaqItem';
 const FaqList = () => {
   return (
     <ul className="mt-[38px]">
-      {faqs.map((item, index) => (
-        <FaqItem key={index} item={item} />
+      {faqs.map((item) => (
+        <FaqItem key={item.question} item={item} />
       ))}
     </ul>
   );

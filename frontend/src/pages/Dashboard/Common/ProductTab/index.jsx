@@ -9,7 +9,7 @@ import { authContext } from '../../../../context/AuthContext';
 
 const ProductTab = () => {
   const { role } = useContext(authContext);
-  const [refresh, setRefresh] = useState(false);
+  const [refresh] = useState(false);
   const navigate = useNavigate();
 
   return (

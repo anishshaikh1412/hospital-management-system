@@ -8,6 +8,7 @@ import { Table } from '../../../../../components/UI/TableComponents';
 import { formatDate, getBadge } from '../../../../../components/UI/TableUtils';
 import { BASE_URL } from '../../../../../config';
 import { authContext } from '../../../../../context/AuthContext';
+import { useEventCallback } from '../../../../../hooks/useEventCallback';
 
 const UserTable = ({ onUserAdded }) => {
   const [users, setUsers] = useState([]);
@@ -23,9 +24,10 @@ const UserTable = ({ onUserAdded }) => {
   const [totalItems, setTotalItems] = useState(0);
   const { role } = useContext(authContext);
 
+  const fetchUsersEvent = useEventCallback((...args) => fetchUsers(...args));
   useEffect(() => {
-    fetchUsers();
-  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onUserAdded]);
+    fetchUsersEvent();
+  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onUserAdded, fetchUsersEvent]);
 
   const fetchUsers = async () => {
     setLoading(true);

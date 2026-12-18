@@ -20,17 +20,6 @@ const emailSchema = z
   .transform((val) => val.trim().toLowerCase());
 
 /**
- * Common validator for regex-based search (name, email)
- * @type {z.ZodString}
- */
-const searchStringSchema = z
-  .string()
-  .min(1, "Search term must not be empty")
-  .max(100, "Search term must be at most 100 characters")
-  .regex(/^[a-zA-Z0-9@.\-_ ]*$/, "Search term contains invalid characters")
-  .optional();
-
-/**
  * Common validator for pagination
  * @type {z.ZodObject}
  */

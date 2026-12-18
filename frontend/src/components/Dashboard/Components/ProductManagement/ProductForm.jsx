@@ -7,10 +7,11 @@ import { toast } from 'react-hot-toast';
 import { FaPlus, FaSearch } from 'react-icons/fa';
 
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import Loading from '../../../Loader/Loading';
 import { Button } from '../../../UI/Button';
 
-const ProductForm = ({ formData, onNext, submitForm }) => {
+const ProductForm = ({ onNext }) => {
   const UOM = ['tablet', 'capsule', 'ml', 'g', 'box', 'piece', 'unit', 'bottle'];
   const ProductType = ['medicine', 'consumable', 'equipment'];
   const [searchTerm, setSearchTerm] = useState('');
@@ -60,7 +61,7 @@ const ProductForm = ({ formData, onNext, submitForm }) => {
         credentials: 'include',
       });
       const { success, data } = await response.json();
-      console.log('Products API Response:', data); // Debug API response
+      // Debug API response
       if (success) {
         setProducts(data);
       } else {
@@ -74,13 +75,14 @@ const ProductForm = ({ formData, onNext, submitForm }) => {
     }
   }, 300);
 
+  const fetchProductsEvent = useEventCallback((...args) => fetchProducts(...args));
   useEffect(() => {
     if (searchTerm) {
-      fetchProducts(searchTerm);
+      fetchProductsEvent(searchTerm);
     } else {
       setProducts([]);
     }
-  }, [searchTerm]);
+  }, [searchTerm, fetchProductsEvent]);
 
   const handleCreateProduct = async (e) => {
     e.preventDefault();

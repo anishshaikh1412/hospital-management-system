@@ -1,21 +1,23 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaBox, FaRupeeSign, FaTags, FaShoppingCart, FaEdit } from 'react-icons/fa';
+import { FaBox, FaEdit, FaRupeeSign, FaShoppingCart, FaTags } from 'react-icons/fa';
 
 import { Button } from '../../../../components/UI/Button';
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import Loading from '../../../Loader/Loading';
 
-const BatchDetailsModal = ({ batchId, productId, onClose, onOpenEdit }) => {
+const BatchDetailsModal = ({ batchId, onClose, onOpenEdit }) => {
   const [batchData, setBatchData] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchBatchDetailsEvent = useEventCallback((...args) => fetchBatchDetails(...args));
   useEffect(() => {
     if (batchId) {
-      fetchBatchDetails();
+      fetchBatchDetailsEvent();
     }
-  }, [batchId]);
+  }, [batchId, fetchBatchDetailsEvent]);
 
   const fetchBatchDetails = async () => {
     setLoading(true);

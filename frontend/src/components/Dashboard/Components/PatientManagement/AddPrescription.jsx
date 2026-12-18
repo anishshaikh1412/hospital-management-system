@@ -1,8 +1,9 @@
-/* eslint-disable react/prop-types */
 import { debounce } from 'lodash';
-import { useCallback, useEffect, useRef, useState } from 'react';
+/* eslint-disable react/prop-types */
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-hot-toast'; // Added for success feedback
-import { FaPlus, FaSearch, FaTimes, FaCheckCircle, FaTrashAlt } from 'react-icons/fa';
+import { FaCheckCircle, FaPlus, FaSearch, FaTimes, FaTrashAlt } from 'react-icons/fa';
+
 import { BASE_URL } from '../../../../config';
 import { Button } from '../../../UI/Button';
 
@@ -49,11 +50,12 @@ const AddPrescriptionModal = ({ onClose, onAddItem, initialItem }) => {
   const getId = (obj) => obj?._id ?? obj?.id ?? obj?.productId ?? obj?.sku ?? obj?.uuid ?? null;
 
   // Debounce search term changes
-  const debouncedSearch = useCallback(
-    debounce((term) => {
-      setDebouncedSearchTerm(term);
-      setIsSearching(false);
-    }, 700),
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((term) => {
+        setDebouncedSearchTerm(term);
+        setIsSearching(false);
+      }, 700),
     []
   );
 

@@ -1,14 +1,14 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaCheck, FaEdit, FaTimes, FaTrash, FaCopy, FaCalculator } from 'react-icons/fa';
+import { FaCalculator, FaCheck, FaCopy, FaEdit, FaTimes, FaTrash } from 'react-icons/fa';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import PurchaseEditModal from '../../../../components/Dashboard/Components/PurchaseManagement/PurchaseEditModal';
-import { BASE_URL } from '../../../../config';
-import { Button } from '../../../../components/UI/Button';
-import Loading from '../../../../components/Loader/Loading';
 import TabHeader from '../../../../components/Dashboard/Components/TabHeader';
+import Loading from '../../../../components/Loader/Loading';
+import { Button } from '../../../../components/UI/Button';
+import { BASE_URL } from '../../../../config';
 const ConfirmationModal = ({
   open,
   onClose,
@@ -485,8 +485,11 @@ const PurchaseProfile = () => {
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
                   {itemCalculations.length > 0 ? (
-                    itemCalculations.map((item, idx) => (
-                      <tr key={idx} className="hover:bg-blue-50 transition">
+                    itemCalculations.map((item) => (
+                      <tr
+                        key={item._id ?? item.batchId?._id ?? item.batchId}
+                        className="hover:bg-blue-50 transition"
+                      >
                         <td className="px-3 py-4 text-sm text-gray-900">
                           <div className="font-medium">{item.productId?.name || 'N/A'}</div>
                           <div className="text-xs text-gray-500">

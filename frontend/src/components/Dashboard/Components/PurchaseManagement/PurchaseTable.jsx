@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const PurchaseTable = ({ onPurchaseUpdated }) => {
   const [purchases, setPurchases] = useState([]);
@@ -27,9 +28,10 @@ const PurchaseTable = ({ onPurchaseUpdated }) => {
   const navigate = useNavigate();
   const { role } = useContext(authContext);
 
+  const fetchPurchasesEvent = useEventCallback((...args) => fetchPurchases(...args));
   useEffect(() => {
-    fetchPurchases();
-  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onPurchaseUpdated]);
+    fetchPurchasesEvent();
+  }, [searchTerm, filters, sortBy, sortOrder, currentPage, onPurchaseUpdated, fetchPurchasesEvent]);
 
   const fetchPurchases = async () => {
     setLoading(true);

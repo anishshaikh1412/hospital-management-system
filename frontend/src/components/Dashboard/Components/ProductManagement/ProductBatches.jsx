@@ -1,14 +1,15 @@
 /* eslint-disable react/prop-types */
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaBox, FaExclamationTriangle, FaCheckCircle, FaClock } from 'react-icons/fa';
+import { FaBox, FaCheckCircle, FaClock, FaExclamationTriangle } from 'react-icons/fa';
 import { Link, useParams } from 'react-router-dom';
 
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
 import { authContext } from '../../../../context/AuthContext';
-import BatchStats from './BatchStats';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 import BatchDetailsModal from './BatchDetailsModal';
+import BatchStats from './BatchStats';
 import EditBatchModal from './EditBatchModal';
 
 const ProductBatch = ({ productId }) => {
@@ -32,9 +33,10 @@ const ProductBatch = ({ productId }) => {
   const [editBatchData, setEditBatchData] = useState(null);
   const { role } = useContext(authContext);
 
+  const fetchBatchesEvent = useEventCallback((...args) => fetchBatches(...args));
   useEffect(() => {
-    fetchBatches();
-  }, [finalProductId]);
+    fetchBatchesEvent();
+  }, [finalProductId, fetchBatchesEvent]);
 
   const fetchBatches = async () => {
     setLoading(true);

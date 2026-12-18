@@ -23,7 +23,7 @@ const BreadcrumbNavigation = ({ role, location, navigate }) => {
         </button>
         {breadcrumbParts.length > 0 &&
           breadcrumbParts.map((part, index) => (
-            <div key={index} className="flex items-center">
+            <div key={breadcrumbParts.slice(0, index + 1).join('/')} className="flex items-center">
               <FaChevronRight className="mx-1 sm:mx-2 text-gray-400 w-2 h-2 sm:w-2.5 sm:h-2.5" />
               <span
                 className={`text-xs sm:text-sm ${index === breadcrumbParts.length - 1 ? 'font-semibold text-blue-600' : 'text-gray-500 hover:text-blue-600 transition-colors duration-200'}`}

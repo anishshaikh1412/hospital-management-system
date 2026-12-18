@@ -5,6 +5,7 @@ import { FaEnvelope, FaHospital, FaUserPlus } from 'react-icons/fa';
 
 import { Table } from '../../../../components/UI/TableComponents';
 import { BASE_URL } from '../../../../config';
+import { useEventCallback } from '../../../../hooks/useEventCallback';
 
 const DoctorTable = ({ refresh }) => {
   const [doctors, setDoctors] = useState([]);
@@ -21,9 +22,10 @@ const DoctorTable = ({ refresh }) => {
   const [departments, setDepartments] = useState([]);
   const [specializations, setSpecializations] = useState([]);
 
+  const fetchDoctorsEvent = useEventCallback((...args) => fetchDoctors(...args));
   useEffect(() => {
-    fetchDoctors();
-  }, [refresh, searchTerm, filters, sortBy, sortOrder, currentPage]);
+    fetchDoctorsEvent();
+  }, [refresh, searchTerm, filters, sortBy, sortOrder, currentPage, fetchDoctorsEvent]);
 
   const fetchDoctors = async () => {
     setLoading(true);

@@ -15,7 +15,7 @@ import Loading from '../../../../../components/Loader/Loading';
 import { Button } from '../../../../../components/UI/Button';
 import { BASE_URL } from '../../../../../config';
 
-const UserStats = ({ onUserAdded }) => {
+const UserStats = () => {
   const [stats, setStats] = useState({
     totalUsers: 0,
     totalDoctors: 0,
@@ -121,9 +121,9 @@ const UserStats = ({ onUserAdded }) => {
 
           {/* Stats Grid for other roles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {statCards.slice(1).map((stat, index) => (
+            {statCards.slice(1).map((stat) => (
               <div
-                key={index}
+                key={stat.label}
                 className="bg-white rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden"
               >
                 <div className={`bg-${stat.color}-100 p-4 flex items-center justify-between`}>
