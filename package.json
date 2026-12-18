@@ -22,11 +22,6 @@
   "author": "Rahil Vahora",
   "license": "MIT",
   "description": "A healthcare application with a frontend and backend",
-  "dependencies": {
-    "chart.js": "^4.4.7",
-    "react-chartjs-2": "^5.2.0",
-    "react-toastify": "^11.0.5"
-  },
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
