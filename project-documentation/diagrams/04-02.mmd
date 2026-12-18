@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Frontend["Frontend — navigation only"]
+        A["Login response<br/>{ role }"] --> B["AuthContext"]
+        B --> C["Sidebar shows<br/>menuItems[role]"]
+        B --> D["ProtectedRoute<br/>allowedRoles.includes(role)"]
+        D -->|no| E["Redirect to /auth/login"]
+    end
+    subgraph Backend["Backend — the real gate"]
+        F["Cookie accessToken"] --> G["authenticate<br/>sets req.role from the JWT"]
+        G --> H["authorize('admin', …)"]
+        H -->|"role not listed"| I["403 Not authorized with your role"]
+        H -->|allowed| J["Controller"]
+    end
+    D -->|yes| K["Render screen"] --> F

@@ -1,0 +1,13 @@
+flowchart LR
+    S(["Products → Add Item"]) --> P1["Step 1 — Product<br/>ProductForm"]
+    P1 --> P1a{"Product already<br/>in the catalogue?"}
+    P1a -->|"search finds it"| P2
+    P1a -->|no| P1b["POST /products/add<br/>SKU · name · type · UOM · GST · minLevel"]
+    P1b --> P2["Step 2 — Batch<br/>BatchForm"]
+    P2 --> P2a["POST /batches/add<br/>batchNo · serialNo · mfg · expiry<br/>qty · purchaseRate · mrpPerUom · storeCode"]
+    P2a --> P3["Step 3 — Purchase<br/>PurchaseForm"]
+    P3 --> P3a{"Supplier exists?"}
+    P3a -->|no| P3b["POST /suppliers/add"]
+    P3a -->|yes| P3c
+    P3b --> P3c["POST /purchases/add<br/>invoiceNo · invoiceDate · items[] · discount"]
+    P3c --> D(["Stock on hand, with an invoice behind it"])

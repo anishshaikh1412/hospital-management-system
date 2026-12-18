@@ -1,0 +1,22 @@
+flowchart TD
+    SUP["Supplier<br/>name · GSTIN · contact"] --> PO
+    PROD["Product (catalogue)<br/>SKU · UOM · GST% · minLevel<br/>type: medicine / consumable / equipment"] --> PO
+
+    PO["Purchase invoice<br/>invoiceNo · invoiceDate · items[]"]
+    PO --> ST{"status"}
+    ST -->|draft| DR["Draft — editable"]
+    ST -->|posted| POST["Posted — stock accepted"]
+    ST -->|cancelled| CAN["Cancelled"]
+    DR --> POST
+    DR --> CAN
+    POST --> BATCH["Batch<br/>batchNo · serialNo · mfgDate<br/>expiryDate · qty · purchaseRate · mrpPerUom"]
+
+    BATCH --> STOCK["Stock on hand<br/>per product per store"]
+    STOCK --> LOW{"qty below<br/>product.minLevel?"}
+    LOW -->|yes| ALERT["Low-stock list<br/>GET /batches/low-stock"]
+    STOCK --> EXP{"expiryDate near?"}
+    EXP -->|yes| EALERT["Expiry watch<br/>batch metrics"]
+    STOCK --> DISPENSE["Dispensed against<br/>a prescription"]
+
+    PO --> TOT["subtotal = Σ qty × purchaseRate<br/>grandTotal = subtotal − discount<br/>(computed pre-validate)"]
+    TOT --> ANALYTICS["Purchase analytics<br/>/purchases/analytics · /stats · /dashboard"]

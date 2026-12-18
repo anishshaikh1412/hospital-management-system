@@ -1,0 +1,8 @@
+flowchart LR
+    A(["/auth/forgot-password"]) --> B["POST /auth/forgot-password<br/>e-mail OTP"]
+    B --> C(["/auth/verify-reset-password-otp"])
+    C --> D["POST /auth/verify-reset-password-otp<br/>otpVerified = true"]
+    D --> E(["/auth/reset-password"])
+    E --> F["POST /auth/reset-password<br/>bcrypt new password"]
+    F --> G["Confirmation e-mail"] --> H(["/auth/login"])
+    B -.->|"no e-mail received"| R["POST /auth/resend-reset-password-otp"] -.-> C

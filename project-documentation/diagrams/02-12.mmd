@@ -1,0 +1,17 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Open: any logged-in user<br/>POST /issues/add
+    Open --> InProgress: picked up
+    InProgress --> Resolved: fix recorded<br/>resolvedBy + resolvedAt
+    Open --> Resolved: fixed immediately
+    Resolved --> Closed: confirmed
+    Resolved --> InProgress: reopened
+    Closed --> [*]
+
+    note right of Open
+        category: Technical, HR, Facility,
+        Patient Complaint, Security, Billing,
+        Laboratory, Pharmacy, Reception, Ward,
+        Administration, Finance, Insurance, …
+        priority: Low | Medium | High | Critical
+    end note

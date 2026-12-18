@@ -1,0 +1,36 @@
+flowchart TB
+    AUTH[" Authentication"] --> USR[" User & Profile"]
+    USR --> ADM[" Admin / User Management"]
+    ADM --> FEE[" Fee Configuration"]
+
+    subgraph Clinical["Clinical core"]
+        PAT[" Patient"] --> VIS[" Visit"]
+        VIS --> DIAG[" Diagnosis"]
+        DIAG --> LABT[" Lab Tests"]
+        DIAG --> RX[" Prescription"]
+    end
+
+    subgraph Money["Money"]
+        PAY[" Payments"]
+        EXP[" Expenses"]
+    end
+
+    subgraph Supply["Stock & supply chain"]
+        PRODM[" Products"] --> BAT[" Batches"]
+        SUPP[" Suppliers"] --> PUR[" Purchases"]
+        PUR --> BAT
+        INV[" Inventory (legacy)"]
+    end
+
+    ISS[" Issues"]
+    DOCDIR[" Doctor Directory"]
+
+    AUTH -.->|"guards every module"| Clinical
+    AUTH -.-> Money
+    AUTH -.-> Supply
+    AUTH -.-> ISS
+    FEE -->|"prices"| VIS
+    VIS -->|"auto-creates"| PAY
+    INV -->|"is the data source for"| EXP
+    RX -.->|"dispensed from"| BAT
+    DOCDIR -->|"used to assign"| VIS

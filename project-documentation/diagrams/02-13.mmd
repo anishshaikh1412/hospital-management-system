@@ -1,0 +1,9 @@
+flowchart TD
+    C["Create issue<br/>title · description · category · priority"] --> VIS{"Who can see it?"}
+    VIS -->|"role = admin"| ALL["All issues in the hospital"]
+    VIS -->|"any other role"| OWN["Only issues where<br/>createdBy = me"]
+    ALL --> ASSIGN["PUT /issues/:id/assign<br/>assign to a user"]
+    ALL --> UPD["PUT /issues/:id<br/>status · priority · comments"]
+    OWN --> UPD
+    UPD --> ATT["POST /issues/:id/attachment<br/>file URL"]
+    UPD --> DEL["DELETE /issues/:id"]

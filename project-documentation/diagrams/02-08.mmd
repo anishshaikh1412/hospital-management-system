@@ -1,0 +1,13 @@
+flowchart LR
+    N(["New patient"]) --> REG["Registered<br/>Patient document"]
+    REG --> VIS["Visit open<br/>+ Payment created"]
+    VIS --> ASG["Doctor assigned to the visit"]
+    ASG --> DIA["Diagnosis recorded<br/>symptoms · prescription"]
+    DIA --> LAB{"Lab tests<br/>ordered?"}
+    LAB -->|yes| LP["Lab test: Pending"]
+    LP --> LC["Lab test: Completed<br/>report attached"]
+    LC --> RX["Prescription ready"]
+    LAB -->|no| RX
+    RX --> DISP["Medicine dispensed"]
+    DISP --> CLOSE(["Visit complete<br/>in patient history"])
+    CLOSE -.->|"returns later"| VIS

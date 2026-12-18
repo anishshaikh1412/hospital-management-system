@@ -1,0 +1,26 @@
+flowchart TD
+    L(["Login as admin"]) --> H["Dashboard home (blank page)"]
+    H --> C{"Pick a tab in the sidebar"}
+
+    C -->|"Staff"| U1["Users → list, search"]
+    U1 --> U2["Invite user by e-mail + role<br/>→ 1-hour registration link"]
+    U1 --> U3["Verify / un-verify"]
+    U1 --> U4["Edit or delete a user"]
+    U1 --> U5["Workforce stats"]
+
+    C -->|"Pricing"| F1["Settings → Fee Management"]
+    F1 --> F2["Set fee per visit type<br/>Registration · Renewal · Checkup<br/>Follow-up · Emergency"]
+    F2 --> F3["Every new visit is priced from here"]
+
+    C -->|"Oversight"| O1["Patients → history, diagnoses"]
+    O1 --> O2["Payments → filters, daily & monthly graphs"]
+
+    C -->|"Stock & supply"| S1["Products → catalogue"]
+    S1 --> S2["Batches → quantity, expiry, low stock"]
+    S1 --> S3["Purchases → invoices, draft/posted/cancelled"]
+    S3 --> S4["Purchase analytics"]
+
+    C -->|"Tickets"| I1["Issues → all issues in the hospital"]
+    I1 --> I2["Assign, update status, resolve"]
+
+    U5 & F3 & O2 & S4 & I2 --> E(["Logout"])

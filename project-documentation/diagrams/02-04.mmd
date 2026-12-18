@@ -1,0 +1,16 @@
+flowchart TD
+    S(["/auth/login"]) --> P["POST /auth/login<br/>e-mail + password"]
+    P --> F{"Auth record found?"}
+    F -->|no| E1["404 — user not found"] --> S
+    F -->|yes| VER{"isVerified?"}
+    VER -->|no| E2["403 — not verified, contact support"] --> S
+    VER -->|yes| PW{"bcrypt password match?"}
+    PW -->|no| E3["400 — invalid credentials"] --> S
+    PW -->|yes| T["Sign accessToken (1d) + refreshToken (7d)<br/>set httpOnly cookies"]
+    T --> RESP["200 — { role }"]
+    RESP --> NAV{"role"}
+    NAV -->|admin| DA["/admin/dashboard"]
+    NAV -->|doctor| DD["/doctor/dashboard"]
+    NAV -->|receptionist| DR["/receptionist/dashboard"]
+    NAV -->|pharmacist| DP["/pharmacist/dashboard"]
+    NAV -->|labtechnician| DL["/labtechnician/dashboard"]

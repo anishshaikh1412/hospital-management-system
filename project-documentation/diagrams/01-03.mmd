@@ -1,0 +1,10 @@
+flowchart LR
+    LOGIN["Successful login"] --> AT["accessToken<br/>JWT { id, role }<br/>expires 1d"]
+    LOGIN --> RT["refreshToken<br/>JWT { id }<br/>expires 7d"]
+    AT --> CK1["Cookie: httpOnly, secure, sameSite=none<br/>maxAge 1 day"]
+    RT --> CK2["Cookie: httpOnly, secure, sameSite=none<br/>maxAge 7 days"]
+    CK1 --> REQ["Every API call"]
+    REQ --> VER["authenticate verifies with<br/>ACCESS_SECRET_KEY"]
+    VER --> ROLE["req.userId, req.role"]
+    CK2 --> REF["POST /auth/refresh-token<br/>verified with REFRESH_SECRET_KEY"]
+    REF --> AT
