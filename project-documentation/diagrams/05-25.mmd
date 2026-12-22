@@ -1,0 +1,10 @@
+flowchart TD
+A[Issue list or detail] --> B{Admin, creator or assigned access?}
+B -->|No| C[Denied]
+B -->|Yes| D[Read or update allowed fields and comments]
+D --> E{Attachment?}
+E -->|Owner or admin with file| F[Append stored attachment]
+E -->|Assignee only| C
+D --> G[Refresh with resolved versus isResolved caveat]
+F --> G
+A -->|Back| H[Posted content remains]

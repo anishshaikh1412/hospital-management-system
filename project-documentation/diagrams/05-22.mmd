@@ -1,0 +1,10 @@
+flowchart TD
+A[Purchase status request] --> B{Current cancelled or reposting posted?}
+B -->|Yes| C[Reject]
+B -->|No| D{Target posted?}
+D -->|Yes| E[Transaction creates and links batches]
+E --> F{Commit succeeds?}
+F -->|No| G[Abort transaction writes]
+F -->|Yes| H[Purchase and stock committed]
+D -->|No| I[Save status without reversing stock]
+I --> J[Posted-to-other guard gap; no safe reversal]

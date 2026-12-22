@@ -1,0 +1,9 @@
+flowchart TD
+A[Patient list or registration] --> B{Read or mutate?}
+B -->|Read with any staff role| C[Patient details]
+B -->|Doctor or receptionist mutation| D{Valid fields and unique phone?}
+D -->|No| E[Correct errors or find duplicate]
+E --> A
+D -->|Yes| F[Saved patient profile only]
+F --> C
+C --> G[Separate visit action]

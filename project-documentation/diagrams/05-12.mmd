@@ -1,0 +1,9 @@
+flowchart TD
+A[Visit assignment context] --> B{Receptionist and valid doctor/visit?}
+B -->|No| C[Denied or validation error]
+B -->|Yes| D{Assign or unassign?}
+D -->|Assign| E[Append only if not already present]
+D -->|Unassign| F[Remove matching doctor entry]
+E --> G[Refresh current doctors]
+F --> G
+A -->|Cancel| H[No assignment change]

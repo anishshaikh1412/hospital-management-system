@@ -1,0 +1,10 @@
+flowchart TD
+A[Doctor dashboard] --> B[Choose Mine or Clinic and period]
+B --> C{Query and doctor access valid?}
+C -->|No| D[Recoverable error]
+C -->|Yes| E[Overview, trends and visit-type requests]
+E --> F{Requests succeed?}
+F -->|No| D
+D -->|Refresh| B
+F -->|Yes| G[Read-only KPIs and charts]
+G -->|Change filter| B

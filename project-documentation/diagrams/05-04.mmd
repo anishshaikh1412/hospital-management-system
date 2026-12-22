@@ -1,0 +1,12 @@
+flowchart TD
+N0["Forgot-password request"]
+N1["Validate OTP and reset eligibility"]
+N2["Submit valid new password"]
+N3["Return to login"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N1 -->|Invalid or unavailable| R["Correct fields, scope or dependency"]
+R --> N0
+N0 -->|Back or Cancel before action| X["Return without submitting"]
+N3 -->|Back or refresh| Y["Saved state remains; reload current record"]

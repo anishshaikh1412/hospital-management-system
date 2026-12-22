@@ -1,0 +1,8 @@
+flowchart TD
+A[Existing visit diagnosis form] --> B{Authenticated doctor and valid fields?}
+B -->|No| A
+B -->|Yes| C[Append authored diagnosis]
+C --> D[Store prescription text and pending test names]
+D --> E[Refresh visit]
+A -->|Cancel before submit| F[No new diagnosis]
+C -->|Uncertain response| G[Read visit before repeating]

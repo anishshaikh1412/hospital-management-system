@@ -1,0 +1,8 @@
+flowchart TD
+A[Purchase form] --> B{Existing purchase posted?}
+B -->|Yes| C[Block ordinary update or delete]
+B -->|No| D[Validate products and invoice fields]
+D --> E[Save draft transaction]
+E --> F[No Batch rows until separate posting]
+A -->|Cancel before submit| G[No new purchase]
+E -->|Close| H[Saved draft remains]
