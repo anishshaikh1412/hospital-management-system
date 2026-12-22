@@ -1,0 +1,9 @@
+flowchart TD
+A[Open domain or nested modal] --> B{Submit or dismiss?}
+B -->|Cancel, X, Escape or backdrop handler| C[Close local view]
+B -->|Submit| D[Server action in flight]
+D --> E{Response known?}
+E -->|Yes| F[Handle result and refresh]
+E -->|No or modal closed| G[Server may still finish]
+G --> H[Refetch current record before retry]
+C --> I[Saved effects are not undone]

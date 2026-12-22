@@ -1,0 +1,9 @@
+flowchart TD
+A[Login choice] --> B{Password or OTP?}
+B -->|Password| C[Validate credentials and verification]
+B -->|OTP| D[Request, resend under cooldown and verify]
+C --> E[Issue token and role workspace]
+D --> E
+E --> F{Refresh or logout?}
+F -->|Refresh valid| E
+F -->|Logout| A

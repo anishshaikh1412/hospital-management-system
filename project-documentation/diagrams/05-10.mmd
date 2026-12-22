@@ -1,0 +1,11 @@
+flowchart TD
+A[Visit wizard local choices] --> B{Type and form valid?}
+B -->|No or Previous| A
+B -->|Yes| C[Server fee and Cash fallback]
+C --> D[Save Visit]
+D --> E[Save Payment]
+E --> F[Update activeVisitId]
+F --> G[Refresh history]
+D -->|Later write fails| H[Inspect partial state before retry]
+E -->|Later write fails| H
+A -->|Close before submit| I[Discard local choices]

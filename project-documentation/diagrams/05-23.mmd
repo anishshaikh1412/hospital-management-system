@@ -1,0 +1,12 @@
+flowchart TD
+N0["Purchase or stock dashboard"]
+N1["Validate role and period filters"]
+N2["Aggregate matching purchase or batch records"]
+N3["Read trends and return to list"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N1 -->|Invalid or unavailable| R["Correct fields, scope or dependency"]
+R --> N0
+N0 -->|Back or Cancel before action| X["Return without submitting"]
+N3 -->|Back or refresh| Y["Saved state remains; reload current record"]

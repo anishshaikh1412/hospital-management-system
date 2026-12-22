@@ -1,0 +1,9 @@
+flowchart TD
+A[Admin invitation] --> B{Valid account and fixed role?}
+B -->|No| A
+B -->|Yes| C[Registration email token]
+C --> D{Token valid within one hour?}
+D -->|No| E[Invitation recovery]
+D -->|Yes| F[Register and confirm OTP]
+F --> G[Verified staff account]
+C -->|Close| H[Issued invitation remains]

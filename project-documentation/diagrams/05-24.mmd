@@ -1,0 +1,12 @@
+flowchart TD
+N0["Legacy inventory or expense view"]
+N1["Validate legacy role and query"]
+N2["Mutate legacy record or read its cost aggregates"]
+N3["Keep separate from new purchase and batch ledger"]
+N0 --> N1
+N1 --> N2
+N2 --> N3
+N1 -->|Invalid or unavailable| R["Correct fields, scope or dependency"]
+R --> N0
+N0 -->|Back or Cancel before action| X["Return without submitting"]
+N3 -->|Back or refresh| Y["Saved state remains; reload current record"]
