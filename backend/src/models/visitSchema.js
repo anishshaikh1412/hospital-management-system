@@ -119,6 +119,8 @@ visitSchema.index({ patientId: 1, visitDate: -1 });
 
 visitSchema.index({ "doctors.doctorId": 1, visitDate: -1 });
 
+visitSchema.index({ "diagnoses.doctorId": 1, visitDate: -1 });
+
 visitSchema.index({ visitType: 1, visitDate: -1 });
 
 visitSchema.index({
