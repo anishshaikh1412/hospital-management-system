@@ -33,9 +33,17 @@ const DOUGHNUT_COLORS = ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', 
 
 const fetchJson = async (url) => {
   const response = await fetch(url, { credentials: 'include' });
-  const payload = await response.json().catch(() => ({}));
+  const text = await response.text();
+  let payload = {};
+  try {
+    payload = text ? JSON.parse(text) : {};
+  } catch {
+    payload = {};
+  }
   if (!response.ok) {
-    throw new Error(payload.message || 'Failed to load dashboard graph data');
+    throw new Error(
+      payload.message || text || `Failed to load dashboard graph data (${response.status})`
+    );
   }
   return payload.data;
 };
@@ -124,6 +132,7 @@ const AdminDashboard = () => {
     endDate: getTodayIso(),
   });
   const [threshold, setThreshold] = useState(10);
+  const [appliedThreshold, setAppliedThreshold] = useState(10);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [graphData, setGraphData] = useState({
@@ -132,6 +141,13 @@ const AdminDashboard = () => {
     patients: null,
     inventory: null,
   });
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setAppliedThreshold(threshold);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [threshold]);
 
   const loadGraphs = useCallback(async () => {
     setLoading(true);
@@ -144,7 +160,7 @@ const AdminDashboard = () => {
       endDate: appliedRange.endDate,
     };
     const commonQuery = buildGraphQuery(rangeArgs);
-    const inventoryQuery = buildGraphQuery(rangeArgs, { threshold });
+    const inventoryQuery = buildGraphQuery(rangeArgs, { threshold: appliedThreshold });
 
     try {
       const [payments, expenses, patients, inventory] = await Promise.all([
@@ -161,7 +177,7 @@ const AdminDashboard = () => {
     } finally {
       setLoading(false);
     }
-  }, [mode, year, appliedRange.startDate, appliedRange.endDate, threshold]);
+  }, [mode, year, appliedRange.startDate, appliedRange.endDate, appliedThreshold]);
 
   useEffect(() => {
     loadGraphs();
@@ -174,6 +190,13 @@ const AdminDashboard = () => {
     }
     if (startDate > endDate) {
       toast.error('Start date cannot be after end date');
+      return;
+    }
+    const startMs = new Date(`${startDate}T00:00:00.000Z`).getTime();
+    const endMs = new Date(`${endDate}T00:00:00.000Z`).getTime();
+    const rangeDays = Math.floor((endMs - startMs) / (24 * 60 * 60 * 1000)) + 1;
+    if (rangeDays > 366) {
+      toast.error('Date range cannot exceed 366 days');
       return;
     }
     setAppliedRange({ startDate, endDate });
