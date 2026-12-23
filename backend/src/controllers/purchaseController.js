@@ -44,27 +44,23 @@ const paginateQuery = async (model, query, page, limit, sort, projection) => {
 };
 
 export const createPurchase = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
   try {
     const purchaseData = { ...req.body, createdBy: req.userId };
     // Validate productIds
     for (const item of purchaseData.items) {
-      const product = await Product.findById(item.productId).session(session);
-      if (!product) throw new Error(`Product not found: ${item.productId}`);
+      const product = await Product.findById(item.productId);
+      if (!product) {
+        return sendError(res, 404, `Product not found: ${item.productId}`);
+      }
     }
-    const purchase = await Purchase.create([purchaseData], { session });
-    await session.commitTransaction();
-    res.status(201).json({
+    const purchase = await Purchase.create(purchaseData);
+    return res.status(201).json({
       success: true,
       message: "Purchase order created successfully",
-      data: purchase[0],
+      data: purchase,
     });
   } catch (error) {
-    await session.abortTransaction();
-    sendError(res, 500, "Failed to create purchase order", error);
-  } finally {
-    session.endSession();
+    return sendError(res, 500, "Failed to create purchase order", error);
   }
 };
 

@@ -1,5 +1,3 @@
-import mongoose from "mongoose";
-
 import { Batch } from "../models/batchSchema.js";
 import { Product } from "../models/productSchema.js";
 import { Purchase } from "../models/purchaseSchema.js";
@@ -43,27 +41,21 @@ const paginateQuery = async (model, query, page, limit, sort, projection) => {
 };
 
 export const createBatch = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
   try {
     const { productId } = req.body;
-    const product = await Product.findById(productId).session(session);
+    const product = await Product.findById(productId);
     if (!product) {
-      throw new Error("Product not found");
+      return sendError(res, 404, "Product not found");
     }
     const batchData = { ...req.body, createdBy: req.userId };
-    const batch = await Batch.create([batchData], { session });
-    await session.commitTransaction();
-    res.status(201).json({
+    const batch = await Batch.create(batchData);
+    return res.status(201).json({
       success: true,
       message: "Batch created successfully",
-      data: batch[0],
+      data: batch,
     });
   } catch (error) {
-    await session.abortTransaction();
-    sendError(res, 500, "Failed to create batch", error);
-  } finally {
-    session.endSession();
+    return sendError(res, 500, "Failed to create batch", error);
   }
 };
 
