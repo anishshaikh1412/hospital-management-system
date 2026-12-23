@@ -38,6 +38,7 @@ export const register = async (req, res) => {
       role,
       phoneNumber,
       gender,
+      dob,
       specialization,
       department,
     } = req.body;
@@ -69,16 +70,22 @@ export const register = async (req, res) => {
       isVerified: false,
     });
 
-    await User.create({
-      authId: savedAuth._id,
-      email: emailNorm,
-      phoneNumber,
-      name,
-      role,
-      gender,
-      specialization,
-      department,
-    });
+    try {
+      await User.create({
+        authId: savedAuth._id,
+        email: emailNorm,
+        phoneNumber,
+        name,
+        role,
+        gender,
+        dob: new Date(`${dob}T00:00:00.000Z`),
+        specialization,
+        department,
+      });
+    } catch (userError) {
+      await Auth.findByIdAndDelete(savedAuth._id);
+      throw userError;
+    }
 
     await sendOtpEmail(emailNorm, "Confirm Your Registration", otp);
 
