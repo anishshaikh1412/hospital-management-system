@@ -123,7 +123,9 @@ const DashboardFiltersBar = ({
             min="0"
             max="10000"
             value={threshold}
-            onChange={(e) => setThreshold(Math.max(0, Number(e.target.value) || 0))}
+            onChange={(e) =>
+              setThreshold(Math.min(10000, Math.max(0, Number(e.target.value) || 0)))
+            }
             className="w-28 rounded-lg border border-gray-300 px-3 py-1.5 text-sm text-gray-700"
           />
         </div>
