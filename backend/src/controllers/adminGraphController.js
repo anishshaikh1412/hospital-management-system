@@ -380,7 +380,10 @@ export const getInventoryGraph = async (req, res) => {
                 $sum: {
                   $cond: [
                     {
-                      $and: [{ $gt: ["$qty", 0] }, { $lte: ["$qty", threshold] }],
+                      $and: [
+                        { $gt: ["$qty", 0] },
+                        { $lte: ["$qty", threshold] },
+                      ],
                     },
                     1,
                     0,
