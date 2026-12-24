@@ -1,6 +1,7 @@
 /* eslint-disable no-undef */
 /* eslint-disable react/prop-types */
 import { useEffect, useRef } from 'react';
+import { toast } from 'react-hot-toast';
 import {
   FaCalendarAlt,
   FaDownload,
@@ -21,6 +22,7 @@ import {
   generatePrescriptionPDF,
   HOSPITAL_INFO,
   parsePrescription,
+  printPrescriptionPDF,
 } from '../../../../../utils/prescriptionPdf';
 
 const PrescriptionModal = ({
@@ -71,14 +73,10 @@ const PrescriptionModal = ({
   };
 
   const handlePrintPrescription = () => {
-    const { doc } = generatePrescriptionPDF(pdfDetails);
-    const pdfBlob = doc.output('blob');
-    const pdfUrl = URL.createObjectURL(pdfBlob);
-
-    const printWindow = window.open(pdfUrl);
-    printWindow?.addEventListener('load', () => {
-      printWindow.print();
-    });
+    const opened = printPrescriptionPDF(pdfDetails);
+    if (!opened) {
+      toast.error('Please allow pop-ups to print the prescription.');
+    }
   };
 
   const handleSharePrescription = async () => {
@@ -265,13 +263,13 @@ const PrescriptionModal = ({
                         key={`${item.medicine}-${item.quantity}-${item.dosage}`}
                         className="hover:bg-gradient-to-r hover:from-blue-50 hover:to-blue-100 transition-colors duration-200"
                       >
-                        <td className="px-6 py-4 whitespace-nowrap">
+                        <td className="px-6 py-4 break-words">
                           <div className="text-sm font-bold text-gray-900">{item.medicine}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
+                        <td className="px-6 py-4 break-words">
                           <div className="text-sm text-gray-700 font-medium">{item.quantity}</div>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-6 py-4 break-words">
                           <div className="text-sm text-gray-700 leading-relaxed">{item.dosage}</div>
                         </td>
                       </tr>

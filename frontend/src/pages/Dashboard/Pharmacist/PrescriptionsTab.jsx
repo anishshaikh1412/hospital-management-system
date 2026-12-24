@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaDownload, FaEye, FaPrescriptionBottleAlt, FaSearch, FaSyncAlt } from 'react-icons/fa';
+import {
+  FaDownload,
+  FaEye,
+  FaPrescriptionBottleAlt,
+  FaPrint,
+  FaSearch,
+  FaSyncAlt,
+} from 'react-icons/fa';
 
 import PrescriptionModal from '../../../components/Dashboard/Components/PatientManagement/PatientProfile/PrescriptionModal';
 import Loading from '../../../components/Loader/Loading';
 import { BASE_URL } from '../../../config';
-import { downloadPrescriptionPDF } from '../../../utils/prescriptionPdf';
+import { downloadPrescriptionPDF, printPrescriptionPDF } from '../../../utils/prescriptionPdf';
 
 const formatDisplayDate = (value) => {
   if (!value) return 'N/A';
@@ -40,7 +47,7 @@ const fetchPrescriptions = async ({ page, search }) => {
   return payload.data;
 };
 
-const PrescriptionRow = ({ item, onView, onDownload }) => (
+const PrescriptionRow = ({ item, onView, onDownload, onPrint }) => (
   <tr className="hover:bg-gray-50 transition-colors">
     <td className="px-5 py-4">
       <p className="text-sm font-semibold text-gray-900">{item.patientName}</p>
@@ -75,6 +82,14 @@ const PrescriptionRow = ({ item, onView, onDownload }) => (
         >
           <FaDownload className="h-3.5 w-3.5" />
           Download PDF
+        </button>
+        <button
+          type="button"
+          onClick={() => onPrint(item)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100"
+        >
+          <FaPrint className="h-3.5 w-3.5" />
+          Print
         </button>
       </div>
     </td>
@@ -139,6 +154,17 @@ const PrescriptionsTab = () => {
       toast.success('Prescription PDF downloaded');
     } catch {
       toast.error('Failed to generate prescription PDF');
+    }
+  };
+
+  const handlePrint = (item) => {
+    try {
+      const opened = printPrescriptionPDF(item);
+      if (!opened) {
+        toast.error('Please allow pop-ups to print the prescription.');
+      }
+    } catch {
+      toast.error('Failed to prepare prescription for printing');
     }
   };
 
@@ -217,6 +243,7 @@ const PrescriptionsTab = () => {
                     item={item}
                     onView={setSelectedPrescription}
                     onDownload={handleDownload}
+                    onPrint={handlePrint}
                   />
                 ))}
               </tbody>
