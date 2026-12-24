@@ -157,10 +157,7 @@ const drawDetailsCard = (doc, details, pageWidth, margin) => {
 
   doc.setFontSize(9.5);
   const leftRow1 = doc.splitTextToSize(String(details.patientName || 'N/A'), colWidth - 18).length;
-  const leftRow2 = doc.splitTextToSize(
-    String(details.patientId || 'N/A'),
-    colWidth - 22
-  ).length;
+  const leftRow2 = doc.splitTextToSize(String(details.patientId || 'N/A'), colWidth - 22).length;
   const leftRow3 = details.diagnosis
     ? doc.splitTextToSize(String(details.diagnosis), colWidth - 22).length
     : 0;
