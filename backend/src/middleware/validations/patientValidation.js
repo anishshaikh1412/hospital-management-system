@@ -78,6 +78,14 @@ export const updateDiagnosisSchema = z.object({
     .optional(),
 });
 
+export const getPrescriptionsQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    search: z.string().trim().max(100).optional(),
+  })
+  .strict({ message: "Unknown fields are not allowed" });
+
 export const getLabTestsQuerySchema = z
   .object({
     page: z.coerce.number().int().min(1).default(1),
