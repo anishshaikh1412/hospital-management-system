@@ -62,7 +62,16 @@ const fetchLabGraphs = async (query) => {
   return payload.data;
 };
 
-const createBarOptions = (yLabel) => ({
+const CATEGORY_COLORS = [
+  'rgba(37, 99, 235, 0.8)',
+  'rgba(16, 185, 129, 0.8)',
+  'rgba(245, 158, 11, 0.8)',
+  'rgba(239, 68, 68, 0.8)',
+  'rgba(139, 92, 246, 0.8)',
+  'rgba(6, 182, 212, 0.8)',
+];
+
+const createBarOptions = (yLabel, stacked = false) => ({
   responsive: true,
   maintainAspectRatio: false,
   plugins: {
@@ -70,8 +79,13 @@ const createBarOptions = (yLabel) => ({
     tooltip: { mode: 'index', intersect: false },
   },
   scales: {
-    x: { grid: { display: false }, ticks: { color: '#6B7280', maxRotation: 45, autoSkip: true } },
+    x: {
+      stacked,
+      grid: { display: false },
+      ticks: { color: '#6B7280', maxRotation: 45, autoSkip: true },
+    },
     y: {
+      stacked,
       beginAtZero: true,
       title: { display: true, text: yLabel, color: '#4B5563', font: { weight: 'bold', size: 11 } },
       ticks: { color: '#6B7280', precision: 0 },
@@ -355,6 +369,17 @@ const LabTechnicianDashboard = () => {
   };
 
   const topTests = data?.topTests || [];
+  const categorySeries = data?.categorySeries || [];
+  const categorizedData = {
+    labels: (data?.series || []).map((item) => item.label),
+    datasets: categorySeries.map((seriesItem, idx) => ({
+      label: seriesItem.name,
+      data: seriesItem.data,
+      backgroundColor: CATEGORY_COLORS[idx % CATEGORY_COLORS.length],
+      borderRadius: 3,
+    })),
+  };
+
   const topTestsData = {
     labels: topTests.map((item) => item.testName),
     datasets: [
@@ -417,6 +442,21 @@ const LabTechnicianDashboard = () => {
               <Doughnut data={statusData} options={doughnutOptions} />
             </GraphCard>
           </div>
+
+          {categorySeries.length > 0 && (
+            <div className="mt-6">
+              <GraphCard
+                title={
+                  mode === 'range'
+                    ? 'Daily Lab Reports by Category'
+                    : 'Monthly Lab Reports by Category'
+                }
+                subtitle={`Stacked test count breakdown · ${periodLabel}`}
+              >
+                <Bar data={categorizedData} options={createBarOptions('Reports', true)} />
+              </GraphCard>
+            </div>
+          )}
 
           {topTests.length > 0 && (
             <div className="mt-6">

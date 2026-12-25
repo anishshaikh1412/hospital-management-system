@@ -4,6 +4,7 @@ import test from "node:test";
 import express from "express";
 
 import {
+  buildCategorySeries,
   buildLabBuckets,
   buildLabReportPath,
   escapeRegExp,
@@ -165,5 +166,19 @@ test("lab graph query validation and bucket helpers work accurately", () => {
     startDate: "2026-12-01",
     endDate: "2026-12-03",
   });
-  assert.equal(buildLabBuckets(dayRange).length, 3);
+  const dayBuckets = buildLabBuckets(dayRange);
+  assert.equal(dayBuckets.length, 3);
+
+  const categorySeries = buildCategorySeries(
+    dayBuckets,
+    [
+      { _id: { date: "2026-12-01", testName: "CBC" }, count: 2 },
+      { _id: { date: "2026-12-03", testName: "Sugar" }, count: 1 },
+    ],
+    ["CBC", "Sugar"],
+  );
+  assert.deepEqual(categorySeries, [
+    { name: "CBC", data: [2, 0, 0] },
+    { name: "Sugar", data: [0, 0, 1] },
+  ]);
 });

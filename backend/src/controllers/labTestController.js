@@ -83,6 +83,16 @@ export const fillLabSeries = (buckets, rows) => {
   });
 };
 
+export const buildCategorySeries = (buckets, rows, categories) => {
+  const countMap = new Map(
+    rows.map((row) => [`${row._id.date}::${row._id.testName}`, row.count]),
+  );
+  return categories.map((name) => ({
+    name,
+    data: buckets.map(({ key }) => countMap.get(`${key}::${name}`) || 0),
+  }));
+};
+
 export const escapeRegExp = (value = "") =>
   String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -406,6 +416,24 @@ export const getLabGraphs = async (req, res) => {
             { $sort: { count: -1, _id: 1 } },
             { $limit: 6 },
           ],
+          byCategory: [
+            {
+              $group: {
+                _id: {
+                  date: {
+                    $dateToString: {
+                      format: range.dateFormat,
+                      date: "$labDate",
+                      timezone: "UTC",
+                    },
+                  },
+                  testName: "$diagnoses.labTests.testName",
+                },
+                count: { $sum: 1 },
+              },
+            },
+            { $sort: { "_id.date": 1 } },
+          ],
         },
       },
     ]);
@@ -423,6 +451,12 @@ export const getLabGraphs = async (req, res) => {
       testName: item._id,
       count: item.count,
     }));
+    const categories = topTests.map((item) => item.testName);
+    const categorySeries = buildCategorySeries(
+      buckets,
+      facetResult?.byCategory || [],
+      categories,
+    );
 
     const rangeMeta =
       range.mode === "year"
@@ -438,6 +472,8 @@ export const getLabGraphs = async (req, res) => {
       summary: { totalTests, completedTests, pendingTests, completionRate },
       series,
       topTests,
+      categories,
+      categorySeries,
     });
   } catch (error) {
     return sendError(res, 500, "Failed to fetch lab graph data", error);
