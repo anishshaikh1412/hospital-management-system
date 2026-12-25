@@ -2,6 +2,7 @@ import express from "express";
 
 import {
   downloadLabReport,
+  getLabGraphs,
   getLabTests,
   uploadLabReport,
 } from "../controllers/labTestController.js";
@@ -34,6 +35,7 @@ import {
   doctorAssignQuerySchema,
   updatePatientSchema,
   idParamSchema,
+  getLabGraphQuerySchema,
   getLabTestsQuerySchema,
   labTestIdParamSchema,
 } from "../middleware/validations/patientValidation.js";
@@ -84,6 +86,15 @@ router.get(
   "/details",
   authorize("doctor", "receptionist", "labtechnician", "admin", "pharmacist"),
   getPatientDetails,
+);
+
+router.get(
+  "/lab-tests/graphs",
+  authorize("labtechnician", "doctor", "admin"),
+  validateQuery(getLabGraphQuerySchema, {
+    errorMessage: "Invalid lab graph query parameters",
+  }),
+  getLabGraphs,
 );
 
 router.get(
