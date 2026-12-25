@@ -10,6 +10,7 @@ import InventoryStats from '../pages/Dashboard/Common/ProductTab/ProductDashboar
 import ProductDetails from '../pages/Dashboard/Common/ProductTab/ProductDetails';
 import Profile from '../pages/Dashboard/Common/ProfileTab';
 import LabTechnicianDashboard from '../pages/Dashboard/LabTechnician/LabTechnicianDashboard';
+import LabTestsTab from '../pages/Dashboard/LabTechnician/LabTestsTab';
 import ProtectedRoute from './ProtectedRoute';
 const AdminRoutes = () => {
   return (
@@ -26,7 +27,7 @@ const AdminRoutes = () => {
         <Route path="dashboard/home" element={<LabTechnicianDashboard />} />
         <Route path="dashboard/patients" element={<PatientTab />} />
         <Route path="dashboard/patients/:id" element={<PatientProfile />} />
-        <Route path="dashboard/tests" element={<div>Manage Tests</div>} />
+        <Route path="dashboard/tests" element={<LabTestsTab />} />
         <Route path="dashboard/products" element={<ProductTab />} />
         <Route path="dashboard/products/:id" element={<ProductDetails />} />
         <Route path="dashboard/products/stats" element={<InventoryStats />} />

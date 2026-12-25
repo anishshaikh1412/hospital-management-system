@@ -77,3 +77,18 @@ export const updateDiagnosisSchema = z.object({
     )
     .optional(),
 });
+
+export const getLabTestsQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(10),
+    status: z.enum(["Pending", "Completed"]).optional(),
+    search: z.string().trim().max(100).optional(),
+  })
+  .strict({ message: "Unknown fields are not allowed" });
+
+export const labTestIdParamSchema = z
+  .object({
+    testId: z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid lab test ID"),
+  })
+  .strict({ message: "Unknown fields are not allowed" });
