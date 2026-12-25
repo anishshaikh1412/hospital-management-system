@@ -1,0 +1,8 @@
+flowchart TD
+A[Public page or protected link] --> B{Protected route?}
+B -->|No| C[Public presentation]
+B -->|Yes| D{Loaded valid token and role?}
+D -->|No| E[Login with return context]
+E --> D
+D -->|Yes| F[Allowed workspace]
+C -->|Back| A

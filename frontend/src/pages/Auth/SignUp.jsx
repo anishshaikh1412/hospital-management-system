@@ -2,7 +2,16 @@
 import { jwtDecode } from 'jwt-decode';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaCamera, FaEnvelope, FaEye, FaEyeSlash, FaLock, FaPhone, FaUser } from 'react-icons/fa';
+import {
+  FaCalendarAlt,
+  FaCamera,
+  FaEnvelope,
+  FaEye,
+  FaEyeSlash,
+  FaLock,
+  FaPhone,
+  FaUser,
+} from 'react-icons/fa';
 import { useLocation, useNavigate } from 'react-router-dom';
 import HashLoader from 'react-spinners/HashLoader';
 
@@ -18,6 +27,7 @@ const SignUp = () => {
     password: '',
     photo: null,
     gender: '',
+    dob: '',
     role: '',
     specialization: '',
     department: '',
@@ -131,10 +141,13 @@ const SignUp = () => {
         body: JSON.stringify(formData),
       });
 
-      const { message } = await res.json();
-      if (!res.ok) throw new Error(message);
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const detailedError = result.errors?.[0]?.message || result.message;
+        throw new Error(detailedError || 'Registration failed');
+      }
 
-      toast.success(message);
+      toast.success(result.message);
       setTimeout(() => navigate('/auth/confirm-registration', { state: { email } }), 1500);
     } catch (err) {
       toast.error(err.message);
@@ -328,10 +341,32 @@ const SignUp = () => {
                       <option value="">Select Gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
-                      <option value="others">Others</option>
+                      <option value="other">Other</option>
                     </select>
                   </div>
                   {genderError && <p className="mt-2 text-sm text-red-600">{genderError}</p>}
+                </div>
+
+                {/* Date of Birth Input */}
+                <div className="space-y-2">
+                  <label htmlFor="signup-dob" className="text-sm font-medium text-gray-700 block">
+                    Date of Birth*
+                  </label>
+                  <div className="relative rounded-lg shadow-sm">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                      <FaCalendarAlt className="h-5 w-5 text-gray-400" />
+                    </div>
+                    <input
+                      id="signup-dob"
+                      type="date"
+                      name="dob"
+                      value={formData.dob}
+                      onChange={handleInputChange}
+                      max={new Date().toISOString().slice(0, 10)}
+                      required
+                      className="block w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-primaryColor focus:outline-none transition-colors text-gray-900 placeholder:text-gray-500"
+                    />
+                  </div>
                 </div>
 
                 {/* Specialization Input */}

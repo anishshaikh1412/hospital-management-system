@@ -1,0 +1,9 @@
+flowchart TD
+A[Supplier action] --> B{Save or delete?}
+B -->|Save valid| C[Persist supplier]
+B -->|Delete| D{Referenced by purchases?}
+D -->|Yes| E[Block deletion]
+D -->|No| F[Hard delete]
+C --> G[Refresh list]
+F --> G
+A -->|Cancel| H[Existing supplier unchanged]

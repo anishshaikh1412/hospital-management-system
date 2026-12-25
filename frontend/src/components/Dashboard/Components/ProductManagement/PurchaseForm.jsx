@@ -14,6 +14,221 @@ const inputClasses =
 const errorInputClasses = 'border-red-500';
 const defaultInputClasses = 'border-gray-300';
 
+const ADDRESS_KEYS = new Set(['street', 'city', 'state', 'country', 'postalCode']);
+
+const updateSupplierField = (prev, key, value, nestedKey) => {
+  if (nestedKey && ADDRESS_KEYS.has(nestedKey)) {
+    return {
+      ...prev,
+      contact: {
+        ...prev.contact,
+        address: { ...prev.contact.address, [nestedKey]: value },
+      },
+    };
+  }
+  if (nestedKey) {
+    return {
+      ...prev,
+      contact: { ...prev.contact, [nestedKey]: value },
+    };
+  }
+  return { ...prev, [key]: value };
+};
+
+const validatePurchaseFields = (purchaseData) => {
+  const newErrors = {};
+  if (!purchaseData.invoiceNo) newErrors.invoiceNo = 'Invoice number is required';
+  if (!purchaseData.invoiceDate) newErrors.invoiceDate = 'Invoice date is required';
+  if (!purchaseData.supplierId) newErrors.supplierId = 'Supplier is required';
+  if (purchaseData.discount < 0) newErrors.discount = 'Discount cannot be negative';
+  const subtotal = purchaseData.items.reduce((acc, item) => acc + item.qty * item.purchaseRate, 0);
+  if (purchaseData.discount > subtotal) {
+    newErrors.discount = 'Discount cannot exceed subtotal';
+  }
+  return newErrors;
+};
+
+const validateSupplierFields = (supplierData) => {
+  const newErrors = {};
+  if (!supplierData.name) newErrors.name = 'Supplier name is required';
+  if (supplierData.contact.email && !/\S+@\S+\.\S+/.test(supplierData.contact.email)) {
+    newErrors.email = 'Invalid email';
+  }
+  if (
+    supplierData.gstin &&
+    !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(supplierData.gstin)
+  ) {
+    newErrors.gstin = 'Invalid GSTIN';
+  }
+  return newErrors;
+};
+
+const buildSupplierPayload = (supplierData) => {
+  const { address, email, phoneNumber } = supplierData.contact;
+  const cleanedAddress = Object.fromEntries(
+    Object.entries(address).filter(([, val]) => val && val.trim() !== '')
+  );
+  const contact = {
+    ...(email.trim() && { email: email.trim() }),
+    ...(phoneNumber.trim() && { phoneNumber: phoneNumber.trim() }),
+    ...(Object.keys(cleanedAddress).length > 0 && { address: cleanedAddress }),
+  };
+
+  return {
+    name: supplierData.name.trim(),
+    ...(Object.keys(contact).length > 0 && { contact }),
+    ...(supplierData.gstin.trim() && { gstin: supplierData.gstin.trim().toUpperCase() }),
+    isActive: supplierData.isActive,
+  };
+};
+
+const SupplierOption = ({ supplier, isSelected, onSelect }) => (
+  <button
+    type="button"
+    className={`w-full text-left p-3 border-b border-gray-200 last:border-b-0 transition ${
+      isSelected ? 'bg-blue-50 border-l-4 border-l-blue-600' : 'hover:bg-gray-50'
+    }`}
+    onClick={() => onSelect(supplier._id)}
+  >
+    <div className="flex items-center justify-between">
+      <p className="font-semibold text-gray-900">{supplier.name}</p>
+      {isSelected && (
+        <span className="text-xs font-medium text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+          Selected
+        </span>
+      )}
+    </div>
+    <p className="text-sm text-gray-600">
+      GSTIN: {supplier.gstin || 'N/A'} | Email: {supplier.contact?.email || supplier.email || 'N/A'}
+    </p>
+  </button>
+);
+
+const SupplierCreateForm = ({ supplierData, errors, loading, onChange, onSubmit, onCancel }) => (
+  <form id="step-supplier-form" onSubmit={onSubmit} className="space-y-6">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">
+          Supplier Name <span className="text-red-500">*</span>
+        </label>
+        <input
+          type="text"
+          value={supplierData.name}
+          onChange={(e) => onChange('name', e.target.value)}
+          placeholder="Enter supplier name"
+          className={`w-full px-4 py-3 border ${
+            errors.name ? 'border-red-500' : 'border-gray-300'
+          } rounded-lg focus:ring-2 focus:ring-blue-500`}
+          required
+        />
+        {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">Email</label>
+        <input
+          type="email"
+          value={supplierData.contact.email}
+          onChange={(e) => onChange('contact', e.target.value, 'email')}
+          placeholder="Enter email"
+          className={`w-full px-4 py-3 border ${
+            errors.email ? 'border-red-500' : 'border-gray-300'
+          } rounded-lg focus:ring-2 focus:ring-blue-500`}
+        />
+        {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">Phone Number</label>
+        <input
+          type="text"
+          value={supplierData.contact.phoneNumber}
+          onChange={(e) => onChange('contact', e.target.value, 'phoneNumber')}
+          placeholder="Enter phone number"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">GSTIN</label>
+        <input
+          type="text"
+          value={supplierData.gstin}
+          onChange={(e) => onChange('gstin', e.target.value)}
+          placeholder="Enter GSTIN"
+          className={`w-full px-4 py-3 border ${
+            errors.gstin ? 'border-red-500' : 'border-gray-300'
+          } rounded-lg focus:ring-2 focus:ring-blue-500`}
+        />
+        {errors.gstin && <p className="text-red-500 text-xs mt-1">{errors.gstin}</p>}
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">Street</label>
+        <input
+          type="text"
+          value={supplierData.contact.address.street}
+          onChange={(e) => onChange('contact', e.target.value, 'street')}
+          placeholder="Enter street"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">City</label>
+        <input
+          type="text"
+          value={supplierData.contact.address.city}
+          onChange={(e) => onChange('contact', e.target.value, 'city')}
+          placeholder="Enter city"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">State</label>
+        <input
+          type="text"
+          value={supplierData.contact.address.state}
+          onChange={(e) => onChange('contact', e.target.value, 'state')}
+          placeholder="Enter state"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">Country</label>
+        <input
+          type="text"
+          value={supplierData.contact.address.country}
+          onChange={(e) => onChange('contact', e.target.value, 'country')}
+          placeholder="Enter country"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+      <div>
+        <label className="text-sm font-medium text-gray-700 block mb-1">Postal Code</label>
+        <input
+          type="text"
+          value={supplierData.contact.address.postalCode}
+          onChange={(e) => onChange('contact', e.target.value, 'postalCode')}
+          placeholder="Enter postal code"
+          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+    <div className="flex flex-wrap items-center gap-3 mt-4">
+      <button
+        type="button"
+        onClick={onCancel}
+        className="rounded-xl border-2 border-blue-500 px-6 py-3 text-sm font-semibold text-blue-600 hover:bg-gray-100"
+      >
+        Back to Search
+      </button>
+      <button
+        type="submit"
+        disabled={loading}
+        className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-blue-700 disabled:opacity-60"
+      >
+        {loading ? 'Saving...' : 'Save Supplier'}
+      </button>
+    </div>
+  </form>
+);
+
 const PurchaseForm = ({ formData, onComplete }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [suppliers, setSuppliers] = useState([]);
@@ -48,37 +263,6 @@ const PurchaseForm = ({ formData, onComplete }) => {
   });
   const [errors, setErrors] = useState({});
 
-  const validatePurchaseForm = () => {
-    const newErrors = {};
-    if (!purchaseData.invoiceNo) newErrors.invoiceNo = 'Invoice number is required';
-    if (!purchaseData.invoiceDate) newErrors.invoiceDate = 'Invoice date is required';
-    if (!purchaseData.supplierId) newErrors.supplierId = 'Supplier is required';
-    if (purchaseData.discount < 0) newErrors.discount = 'Discount cannot be negative';
-    const subtotal = purchaseData.items.reduce(
-      (acc, item) => acc + item.qty * item.purchaseRate,
-      0
-    );
-    if (purchaseData.discount > subtotal) {
-      newErrors.discount = 'Discount cannot exceed subtotal';
-    }
-    return newErrors;
-  };
-
-  const validateSupplierForm = () => {
-    const newErrors = {};
-    if (!supplierData.name) newErrors.name = 'Supplier name is required';
-    if (supplierData.contact.email && !/\S+@\S+\.\S+/.test(supplierData.contact.email)) {
-      newErrors.email = 'Invalid email';
-    }
-    if (
-      supplierData.gstin &&
-      !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(supplierData.gstin)
-    ) {
-      newErrors.gstin = 'Invalid GSTIN';
-    }
-    return newErrors;
-  };
-
   const fetchSuppliers = debounce(async (search) => {
     setLoading(true);
     try {
@@ -107,7 +291,7 @@ const PurchaseForm = ({ formData, onComplete }) => {
 
   const handleCreateSupplier = async (e) => {
     e.preventDefault();
-    const formErrors = validateSupplierForm();
+    const formErrors = validateSupplierFields(supplierData);
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
       return;
@@ -119,12 +303,22 @@ const PurchaseForm = ({ formData, onComplete }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify(supplierData),
+        body: JSON.stringify(buildSupplierPayload(supplierData)),
       });
-      const { success, data, message } = await response.json();
-      if (!success) throw new Error(message || 'Failed to create supplier');
+      const result = await response.json();
+      if (!result.success) {
+        if (result.errors?.length) {
+          toast.error(result.errors[0].message || result.message || 'Invalid supplier data');
+        } else {
+          toast.error(result.message || 'Failed to create supplier');
+        }
+        return;
+      }
+      const createdSupplier = result.data;
       toast.success('Supplier created successfully');
-      setPurchaseData((prev) => ({ ...prev, supplierId: data._id }));
+      setSuppliers((prev) => [createdSupplier, ...prev]);
+      setPurchaseData((prev) => ({ ...prev, supplierId: createdSupplier._id }));
+      setErrors((prev) => ({ ...prev, supplierId: null }));
       setShowCreateForm(false);
     } catch (error) {
       toast.error(error.message || 'Error creating supplier');
@@ -136,9 +330,12 @@ const PurchaseForm = ({ formData, onComplete }) => {
 
   const handleCreatePurchase = async (e) => {
     e.preventDefault();
-    const formErrors = validatePurchaseForm();
+    const formErrors = validatePurchaseFields(purchaseData);
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
+      if (formErrors.supplierId) {
+        toast.error(formErrors.supplierId);
+      }
       return;
     }
 
@@ -188,16 +385,10 @@ const PurchaseForm = ({ formData, onComplete }) => {
   };
 
   const handleSupplierChange = (key, value, nestedKey) => {
-    if (nestedKey) {
-      setSupplierData((prev) => ({
-        ...prev,
-        contact: { ...prev.contact, [nestedKey]: value },
-      }));
-    } else {
-      setSupplierData((prev) => ({ ...prev, [key]: value }));
-    }
-    if (errors[key] || errors[nestedKey])
+    setSupplierData((prev) => updateSupplierField(prev, key, value, nestedKey));
+    if (errors[key] || errors[nestedKey]) {
       setErrors((prev) => ({ ...prev, [key]: null, [nestedKey]: null }));
+    }
   };
 
   return (
@@ -218,23 +409,20 @@ const PurchaseForm = ({ formData, onComplete }) => {
           {loading ? (
             <Loading />
           ) : suppliers.length > 0 ? (
-            <div className="max-h-64 overflow-y-auto">
+            <div className="max-h-64 overflow-y-auto rounded-lg border border-gray-200">
               {suppliers.map((supplier) => (
-                <div
+                <SupplierOption
                   key={supplier._id}
-                  className="p-3 border-b border-gray-200 hover:bg-gray-50 cursor-pointer"
-                  onClick={() => handlePurchaseChange('supplierId', supplier._id)}
-                >
-                  <p className="font-semibold">{supplier.name}</p>
-                  <p className="text-sm text-gray-600">
-                    GSTIN: {supplier.gstin || 'N/A'} | Email: {supplier.contact?.email || 'N/A'}
-                  </p>
-                </div>
+                  supplier={supplier}
+                  isSelected={purchaseData.supplierId === supplier._id}
+                  onSelect={(id) => handlePurchaseChange('supplierId', id)}
+                />
               ))}
             </div>
           ) : (
             <p className="text-gray-600">No suppliers found. Create a new one below.</p>
           )}
+          {errors.supplierId && <p className="text-red-500 text-xs">{errors.supplierId}</p>}
           <Button
             title="Create New Supplier"
             variant="outline"
@@ -244,118 +432,14 @@ const PurchaseForm = ({ formData, onComplete }) => {
           />
         </div>
       ) : (
-        <form id="step-supplier-form" onSubmit={handleCreateSupplier} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">
-                Supplier Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={supplierData.name}
-                onChange={(e) => handleSupplierChange('name', e.target.value)}
-                placeholder="Enter supplier name"
-                className={`w-full px-4 py-3 border ${
-                  errors.name ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
-                required
-              />
-              {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Email</label>
-              <input
-                type="email"
-                value={supplierData.contact.email}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'email')}
-                placeholder="Enter email"
-                className={`w-full px-4 py-3 border ${
-                  errors.email ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
-              />
-              {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Phone Number</label>
-              <input
-                type="text"
-                value={supplierData.contact.phoneNumber}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'phoneNumber')}
-                placeholder="Enter phone number"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">GSTIN</label>
-              <input
-                type="text"
-                value={supplierData.gstin}
-                onChange={(e) => handleSupplierChange('gstin', e.target.value)}
-                placeholder="Enter GSTIN"
-                className={`w-full px-4 py-3 border ${
-                  errors.gstin ? 'border-red-500' : 'border-gray-300'
-                } rounded-lg focus:ring-2 focus:ring-blue-500`}
-              />
-              {errors.gstin && <p className="text-red-500 text-xs mt-1">{errors.gstin}</p>}
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Street</label>
-              <input
-                type="text"
-                value={supplierData.contact.address.street}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'street')}
-                placeholder="Enter street"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">City</label>
-              <input
-                type="text"
-                value={supplierData.contact.address.city}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'city')}
-                placeholder="Enter city"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">State</label>
-              <input
-                type="text"
-                value={supplierData.contact.address.state}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'state')}
-                placeholder="Enter state"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Country</label>
-              <input
-                type="text"
-                value={supplierData.contact.address.country}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'country')}
-                placeholder="Enter country"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-gray-700 block mb-1">Postal Code</label>
-              <input
-                type="text"
-                value={supplierData.contact.address.postalCode}
-                onChange={(e) => handleSupplierChange('contact', e.target.value, 'postalCode')}
-                placeholder="Enter postal code"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-              />
-            </div>
-          </div>
-          <Button
-            title="Back to Search"
-            variant="outline"
-            onClick={() => setShowCreateForm(false)}
-            className="mt-4"
-          />
-        </form>
+        <SupplierCreateForm
+          supplierData={supplierData}
+          errors={errors}
+          loading={loading}
+          onChange={handleSupplierChange}
+          onSubmit={handleCreateSupplier}
+          onCancel={() => setShowCreateForm(false)}
+        />
       )}
       {!showCreateForm && (
         <form id="step-3-form" onSubmit={handleCreatePurchase} className="space-y-6 mt-6">

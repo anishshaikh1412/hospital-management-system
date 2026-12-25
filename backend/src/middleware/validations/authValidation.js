@@ -40,6 +40,25 @@ const stringFieldSchema = (fieldName) =>
     .max(100, `${fieldName} must be at most 100 characters`)
     .transform((val) => val.trim());
 
+const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+const dobSchema = z
+  .string()
+  .trim()
+  .refine((val) => {
+    if (!isoDateRegex.test(val)) return false;
+    const [year, month, day] = val.split("-").map(Number);
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    if (
+      parsed.getUTCFullYear() !== year ||
+      parsed.getUTCMonth() !== month - 1 ||
+      parsed.getUTCDate() !== day
+    ) {
+      return false;
+    }
+    return parsed <= new Date();
+  }, "Date of birth must be a valid past YYYY-MM-DD date");
+
 export const registerSchema = z.object({
   name: stringFieldSchema("Name"),
   email: emailSchema,
@@ -47,6 +66,7 @@ export const registerSchema = z.object({
   role: roleEnum,
   phoneNumber: phoneNumberSchema,
   gender: genderEnum,
+  dob: dobSchema,
 });
 
 export const loginSchema = z

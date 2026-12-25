@@ -1,0 +1,10 @@
+flowchart TD
+A[Issue action] --> B{Dedicated assign or delete?}
+B -->|Assign| C{Admin?}
+C -->|No| D[Deny]
+C -->|Yes| E[Resolve user by ID, email then first role match]
+B -->|Delete| F{Owner or admin confirms?}
+F -->|No| G[Keep issue or deny]
+F -->|Yes| H[Hard delete]
+E --> I[Save assignment and refresh scope]
+I --> J[Generic update has broader assignedTo permission]
