@@ -24,6 +24,7 @@ import {
   getStatsByDate,
   getStatsByYear,
 } from "../controllers/patientSummaryController.js";
+import { getPrescriptions } from "../controllers/prescriptionController.js";
 import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   addPatientSchema,
