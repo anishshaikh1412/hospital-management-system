@@ -12,6 +12,12 @@ import {
   getFeeByVisitType,
   upsertFee,
 } from "../controllers/adminController.js";
+import {
+  getExpensesGraph,
+  getInventoryGraph,
+  getPatientsGraph,
+  getPaymentsGraph,
+} from "../controllers/adminGraphController.js";
 import { authenticate, authorize } from "../middleware/auth/authMiddleware.js";
 import {
   addUserBodySchema,
@@ -22,6 +28,8 @@ import {
   getFeesQuerySchema,
   getFeeByVisitTypeParamsSchema,
   upsertFeeBodySchema,
+  adminGraphQuerySchema,
+  adminInventoryGraphQuerySchema,
 } from "../middleware/validations/adminValidation.js";
 import {
   validateBody,
@@ -109,6 +117,39 @@ router.put(
     errorMessage: "Invalid fee configuration",
   }),
   upsertFee,
+);
+
+// Dashboard graphs
+router.get(
+  "/graphs/payments",
+  validateQuery(adminGraphQuerySchema, {
+    errorMessage: "Invalid graph query parameters",
+  }),
+  getPaymentsGraph,
+);
+
+router.get(
+  "/graphs/expenses",
+  validateQuery(adminGraphQuerySchema, {
+    errorMessage: "Invalid graph query parameters",
+  }),
+  getExpensesGraph,
+);
+
+router.get(
+  "/graphs/patients",
+  validateQuery(adminGraphQuerySchema, {
+    errorMessage: "Invalid graph query parameters",
+  }),
+  getPatientsGraph,
+);
+
+router.get(
+  "/graphs/inventory",
+  validateQuery(adminInventoryGraphQuerySchema, {
+    errorMessage: "Invalid inventory graph query parameters",
+  }),
+  getInventoryGraph,
 );
 
 export default router;

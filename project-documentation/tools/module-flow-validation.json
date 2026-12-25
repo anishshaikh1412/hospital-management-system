@@ -1,0 +1,150 @@
+{
+  "project": "One Healthcare",
+  "generated_at_utc": "2026-12-21T14:08:33.064264+00:00",
+  "baseline_commit": "6395822772efa6e5f1198fcd0c64621b6f490ec0",
+  "scope": "Current working tree, including existing uncommitted source edits",
+  "module_sections": 29,
+  "diagrams_rendered": 29,
+  "local_markdown_links_checked": 116,
+  "local_html_links_checked": 148,
+  "broken_links": [],
+  "broken_images": 0,
+  "html_horizontal_overflow_px": 0,
+  "pdf_pages": 32,
+  "pdf_sha256": "1f981b14f7fa5bd6e70431fd4b3f73b99223a1aff3f066a498b5159dca60a985",
+  "source_sha256": "f1bf381181d0339d9b1c17ae73729b5ca390c6e918c5859661ceb6a409e3e093",
+  "pdf_text_outside_page_bounds": [],
+  "application_tests_rerun": false,
+  "production_verified": false,
+  "visual_review": {
+    "completed": true,
+    "coverage": "All 32 final pages inspected in contact sheets; representative complex flow inspected at higher resolution. Checked diagram-to-module matching, arrows, clipping, tables, page starts and footer placement.",
+    "pdf_pages_reviewed": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
+      22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
+    ],
+    "text_below_5pt": []
+  },
+  "diagram_sources_match_markdown": true,
+  "existing_application_changes_preserved": true,
+  "existing_tracked_documentation_preserved": true,
+  "exporter_python_compilation": "passed",
+  "module_inventory": [
+    {
+      "number": 1,
+      "title": "Public website, contact paths and protected entry"
+    },
+    {
+      "number": 2,
+      "title": "Admin invitation, registration and verification"
+    },
+    {
+      "number": 3,
+      "title": "Password login, OTP login, refresh and logout"
+    },
+    {
+      "number": 4,
+      "title": "Forgot-password, OTP verification and reset"
+    },
+    {
+      "number": 5,
+      "title": "Role routing, dashboard shell and placeholders"
+    },
+    {
+      "number": 6,
+      "title": "Own profile, details and edit"
+    },
+    {
+      "number": 7,
+      "title": "Admin user directory, edit, verification and deletion"
+    },
+    {
+      "number": 8,
+      "title": "Fee configuration and visit-type lookup"
+    },
+    {
+      "number": 9,
+      "title": "Patient search, registration and profile edit"
+    },
+    {
+      "number": 10,
+      "title": "Visit wizard, payment selection and creation gap"
+    },
+    {
+      "number": 11,
+      "title": "Visit history, details and renewal validity"
+    },
+    {
+      "number": 12,
+      "title": "Receptionist doctor directory and visit assignment"
+    },
+    {
+      "number": 13,
+      "title": "Doctor diagnosis creation and lab requests"
+    },
+    {
+      "number": 14,
+      "title": "Diagnosis detail, author-only editing and deletion"
+    },
+    {
+      "number": 15,
+      "title": "Prescription preview, print and PDF"
+    },
+    {
+      "number": 16,
+      "title": "Visit and patient hard deletion"
+    },
+    {
+      "number": 17,
+      "title": "Payments list, detail and date/year reports"
+    },
+    {
+      "number": 18,
+      "title": "Suppliers, search, edit and guarded delete"
+    },
+    {
+      "number": 19,
+      "title": "Products, detail, search and stock metrics"
+    },
+    {
+      "number": 20,
+      "title": "Batch creation, quantity edits and detail"
+    },
+    {
+      "number": 21,
+      "title": "Purchase draft, invoice items and editing"
+    },
+    {
+      "number": 22,
+      "title": "Purchase posting, cancellation and missing reversal guard"
+    },
+    {
+      "number": 23,
+      "title": "Purchase analytics and inventory dashboards"
+    },
+    {
+      "number": 24,
+      "title": "Legacy inventory and expense reporting boundary"
+    },
+    {
+      "number": 25,
+      "title": "Issue creation, scoped list, comments and attachments"
+    },
+    {
+      "number": 26,
+      "title": "Issue assignment and deletion"
+    },
+    {
+      "number": 27,
+      "title": "Doctor dashboard mine/clinic and date trends"
+    },
+    {
+      "number": 28,
+      "title": "Patient summaries and role-specific home limits"
+    },
+    {
+      "number": 29,
+      "title": "Modal stack, error recovery and integration boundaries"
+    }
+  ]
+}

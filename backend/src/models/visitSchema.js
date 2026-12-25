@@ -18,6 +18,11 @@ const labTestSchema = new mongoose.Schema({
     validate: {
       validator: function (v) {
         if (!v) return true;
+        if (
+          /^\/api\/v1\/patients\/lab-tests\/[0-9a-fA-F]{24}\/report$/.test(v)
+        ) {
+          return true;
+        }
         return /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(
           v,
         );
@@ -118,6 +123,8 @@ visitSchema.pre("save", async function (next) {
 visitSchema.index({ patientId: 1, visitDate: -1 });
 
 visitSchema.index({ "doctors.doctorId": 1, visitDate: -1 });
+
+visitSchema.index({ "diagnoses.doctorId": 1, visitDate: -1 });
 
 visitSchema.index({ visitType: 1, visitDate: -1 });
 

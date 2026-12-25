@@ -1,0 +1,11 @@
+flowchart TD
+A[Diagnosis detail] --> B{Edit, delete or prescription?}
+B -->|Edit| C{Author doctor?}
+C -->|No| D[Deny mutation]
+C -->|Yes| E[Save changes]
+B -->|Delete| F[Author check and explicit confirmation]
+F --> G[Remove diagnosis]
+B -->|Prescription| H[Preview or PDF only]
+E --> A
+H -->|Close| A
+F -->|Cancel| A

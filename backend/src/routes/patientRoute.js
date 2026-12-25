@@ -1,6 +1,11 @@
 import express from "express";
 
 import {
+  downloadLabReport,
+  getLabTests,
+  uploadLabReport,
+} from "../controllers/labTestController.js";
+import {
   addPatient,
   deletePatient,
   getPatientDetails,
@@ -30,7 +35,8 @@ import {
   doctorAssignQuerySchema,
   updatePatientSchema,
   idParamSchema,
-  getPrescriptionsQuerySchema,
+  getLabTestsQuerySchema,
+  labTestIdParamSchema,
 } from "../middleware/validations/patientValidation.js";
 import {
   validateBody,
@@ -82,12 +88,31 @@ router.get(
 );
 
 router.get(
-  "/prescriptions",
-  authorize("pharmacist", "admin", "doctor"),
-  validateQuery(getPrescriptionsQuerySchema, {
-    errorMessage: "Invalid prescription query parameters",
+  "/lab-tests",
+  authorize("labtechnician", "doctor", "admin"),
+  validateQuery(getLabTestsQuerySchema, {
+    errorMessage: "Invalid lab test query parameters",
   }),
-  getPrescriptions,
+  getLabTests,
+);
+
+router.post(
+  "/lab-tests/:testId/report",
+  authorize("labtechnician", "admin"),
+  validateParams(labTestIdParamSchema, {
+    errorMessage: "Invalid lab test ID",
+  }),
+  express.raw({ type: "application/pdf", limit: "5mb" }),
+  uploadLabReport,
+);
+
+router.get(
+  "/lab-tests/:testId/report",
+  authorize("labtechnician", "doctor", "admin"),
+  validateParams(labTestIdParamSchema, {
+    errorMessage: "Invalid lab test ID",
+  }),
+  downloadLabReport,
 );
 
 router.get(

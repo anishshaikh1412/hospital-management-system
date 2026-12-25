@@ -1,0 +1,9 @@
+flowchart TD
+A[Patient or visit delete confirmation] --> B{Confirm and authorized?}
+B -->|Cancel| C[Keep records]
+B -->|Yes| D[Sequential hard deletion]
+D --> E{All writes succeed?}
+E -->|No| F[Inspect partial remaining state]
+E -->|Yes| G[Refresh remaining history]
+G --> H[No Back restore or payment refund]
+G --> I[Visit delete may leave stale activeVisitId]

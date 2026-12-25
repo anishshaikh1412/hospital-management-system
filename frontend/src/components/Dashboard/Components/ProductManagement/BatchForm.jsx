@@ -43,7 +43,7 @@ const BatchForm = ({ formData, onNext }) => {
   };
 
   const formatDateToISO = (dateString) => {
-    if (!dateString) return ''; // Return empty string for optional fields
+    if (!dateString) return undefined; // Omit optional empty date fields
     return new Date(dateString).toISOString(); // Convert YYYY-MM-DD to ISO 8601
   };
 

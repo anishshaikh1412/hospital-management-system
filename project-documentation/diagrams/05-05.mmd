@@ -1,0 +1,8 @@
+flowchart TD
+A[Dashboard route] --> B{Exact role allowed?}
+B -->|No| C[Login or access denial]
+B -->|Yes| D{Implemented route?}
+D -->|Yes| E[Module view and API-specific guards]
+D -->|No| F[Placeholder or wildcard home]
+F -->|Back to supported module| A
+E -->|Sidebar or Back| A
